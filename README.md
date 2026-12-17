@@ -51,29 +51,26 @@ No sideways scrolling at 1.3x or 2x text on any page at 360px wide. Keyboard: sk
 
 ### A. Put the code on GitHub (once)
 
-1. On github.com, create an **empty public** repository (no README), e.g. `mobisavingtechnologies/undeleter-website`.
-   GitHub Pages is free only for public repositories on a free plan.
-2. Push this folder:
-   ```bash
-   git remote add origin https://github.com/<owner>/undeleter-website.git
-   git push -u origin main
-   ```
+1. Done: the code lives at `https://github.com/noortaaj/Undeleter-Website` (branch `main`, pushed 17 December 2026).
+   The repository is **private**. On a free GitHub plan, Pages only works for public repositories, so either make it
+   public (Settings > General > Danger Zone > Change visibility) or use a paid plan.
+2. Push changes with `git push` as usual.
 3. Repository **Settings > Pages > Build and deployment > Source: GitHub Actions**.
    The workflow in `.github/workflows/deploy.yml` runs on every push to `main`.
 
 Optional preview before the domain exists: set repository variables (Settings > Secrets and variables > Actions > Variables)
-`SITE_URL=https://<owner>.github.io` and `BASE_PATH=/undeleter-website`, then re-run the workflow.
+`SITE_URL=https://noortaaj.github.io` and `BASE_PATH=/Undeleter-Website` (the path is case-sensitive), then re-run the workflow.
 The site stays noindex while `PUBLIC_LAUNCHED` is unset. Delete both variables once the domain is connected.
 
 ### B. Connect undeleter.app
 
 1. Buy `undeleter.app` at any registrar. (.app requires HTTPS; GitHub Pages provides the certificate.)
-2. GitHub: account or organisation **Settings > Pages > Verified domains**, add `undeleter.app` and create the TXT record it shows.
+2. GitHub: your account **Settings > Pages > Verified domains**, add `undeleter.app` and create the TXT record it shows.
    This stops anyone else claiming the domain on GitHub Pages.
 3. DNS at the registrar, for the apex `undeleter.app`:
    - A: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
    - AAAA: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
-   - CNAME `www` to `<owner>.github.io`
+   - CNAME `www` to `noortaaj.github.io`
 4. Repository **Settings > Pages > Custom domain**: `undeleter.app`. Wait for the DNS check, then tick **Enforce HTTPS**.
 5. Open `https://undeleter.app/app-ads.txt` and check it shows the AdMob line.
 
