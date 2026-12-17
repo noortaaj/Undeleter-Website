@@ -6,6 +6,7 @@ import Footer from '../components/Footer.astro';
 import StickyCta from '../components/StickyCta.astro';
 import JsonLd from '../components/JsonLd.astro';
 import { organization, website } from '../lib/schema';
+import { LOCALES, langOf } from '../i18n';
 
 interface Props {
   title: string;
@@ -13,6 +14,8 @@ interface Props {
   image?: string;
   noindex?: boolean;
   type?: 'website' | 'article';
+  /** false for pages that exist in English only (the legal texts). */
+  translated?: boolean;
   /** Tracking slug for every Play button on this page, e.g. "home". */
   campaign: string;
   /** Show the sticky install bar on phones (default true). */
@@ -20,16 +23,17 @@ interface Props {
 }
 
 const { campaign, stickyCta = true, ...head } = Astro.props;
+const loc = LOCALES[langOf(Astro.url)];
 const siteUrl = new URL(import.meta.env.BASE_URL, Astro.site).toString();
 ---
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang={loc.htmlLang} dir={loc.dir}>
   <head>
     <BaseHead {...head} />
-    <JsonLd data={[organization(siteUrl), website(siteUrl)]} />
+    <JsonLd data={[organization(siteUrl), website(siteUrl, loc.htmlLang)]} />
     <slot name="head" />
   </head>
-  <body class:list={['min-h-dvh flex flex-col', stickyCta && 'pb-20 md:pb-0']}>
+  <body class:list={['min-h-dvh flex flex-col', stickyCta && 'pb-20 lg:pb-0']}>
     <Header campaign={campaign} />
     <main id="main" class="flex-1">
       <slot />

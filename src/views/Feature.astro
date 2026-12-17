@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PlayButton from '../components/PlayButton.astro';
+import PhoneShot from '../components/PhoneShot.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { softwareApplication } from '../lib/schema';
+import { content, type Feature } from '../lib/content';
+import { shotsFor } from '../lib/shots';
+import { FEATURE_GUIDES, guideBySlug, type GuideMeta } from '../lib/guides';
+import { LOCALES, langOf, lurl, t } from '../i18n';
+
+interface Props { slug: string }
+const lang = langOf(Astro.url);
+const d = t(lang);
+const fp = d.pages.feature;
+const { featureBySlug } = content(lang);
+const f = featureBySlug(Astro.props.slug) as Feature;
+const SHOTS = shotsFor(lang);
+const L = (path: string) => lurl(lang, path);
+
+const campaign = `feature-${f.slug}`;
+const siteUrl = new URL(import.meta.env.BASE_URL, Astro.site).toString();
+const related = f.related.map(featureBySlug).filter((x): x is Feature => !!x);
+const guides = (FEATURE_GUIDES[f.slug] ?? []).map((s) => guideBySlug(s, lang)).filter((x): x is GuideMeta => !!x);
+---
+<BaseLayout title={f.title} description={f.description} campaign={campaign}>
+  <JsonLd slot="head" data={softwareApplication(siteUrl, { description: f.description, inLanguage: LOCALES[lang].htmlLang })} />
+
+  <section class="brand-glow">
+    <div class="container-ud py-10 md:py-16">
+      <Breadcrumbs trail={[{ path: '/' }, { name: d.ui.nav.features, path: '/features/' }, { name: f.name, path: `/features/${f.slug}/` }]} />
+      <div class:list={['mt-6 grid items-center gap-10', f.shot && 'md:grid-cols-[1.3fr_1fr]']}>
+        <div class="min-w-0">
+          <span class:list={['flex size-12 items-center justify-center rounded-2xl', f.tone === 'teal' ? 'bg-accent-tint text-accent' : 'bg-violet-tint text-violet']}>
+            <Icon name={f.icon} />
+          </span>
+          <h1 class="mt-4 text-4xl sm:text-5xl">{f.h1}</h1>
+          <p class="mt-5 max-w-2xl text-lg text-muted">{f.lede}</p>
+          <div class="mt-8"><PlayButton campaign={campaign} placement="hero" size="lg" /></div>
+        </div>
+        {f.shot && (
+          <div class="mx-auto w-full min-w-0 max-w-[16rem]">
+            <PhoneShot src={SHOTS[f.shot]} alt={f.shotAlt ?? ''} priority />
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <article class="container-ud py-12">
+    <div class="prose-ud">
+      {f.sections.map((s) => (
+        <section>
+          <h2>{s.h}</h2>
+          {s.p?.map((para) => <p>{para}</p>)}
+          {s.list && <ul>{s.list.map((li) => <li>{li}</li>)}</ul>}
+          {s.steps && <ol>{s.steps.map((li) => <li>{li}</li>)}</ol>}
+        </section>
+      ))}
+    </div>
+
+    <div class="card mt-10 flex max-w-3xl flex-col items-start gap-4 p-6 sm:flex-row sm:items-center">
+      <p class="flex-1 font-semibold">{fp.tryIt(f.name)}</p>
+      <PlayButton campaign={campaign} placement="inline" />
+    </div>
+
+    {guides.length > 0 && (
+      <div class="mt-12 max-w-3xl">
+        <h2 class="text-2xl">{fp.stepGuides}</h2>
+        <ul class="mt-4 space-y-2">
+          {guides.map((g) => <li><a href={L(`/guides/${g.slug}/`)} class="font-semibold">{g.h1}</a></li>)}
+        </ul>
+      </div>
+    )}
+
+    <div class="mt-16 max-w-3xl">
+      <Faq items={f.faq} heading={fp.commonQ(f.name)} />
+    </div>
+  </article>
+
+  <section class="container-ud py-8" aria-labelledby="related-heading">
+    <h2 id="related-heading" class="text-2xl">{fp.more}</h2>
+    <div class="mt-6 grid gap-5 sm:grid-cols-3">
+      {related.map((r) => <FeatureCard icon={r.icon} title={r.name} text={r.card} href={L(`/features/${r.slug}/`)} tone={r.tone} />)}
+    </div>
+  </section>
+
+  <CtaBand campaign={campaign} />
+</BaseLayout>

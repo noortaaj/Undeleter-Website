@@ -24,15 +24,16 @@ export const LAUNCHED = import.meta.env.PUBLIC_LAUNCHED === 'true';
 export const UMAMI_ID: string | undefined = import.meta.env.PUBLIC_UMAMI_ID || undefined;
 export const UMAMI_SRC = import.meta.env.PUBLIC_UMAMI_SRC || 'https://cloud.umami.is/script.js';
 
+/** Main navigation; labels come from each language's ui.nav. */
 export const NAV = [
-  { label: 'Features', href: '/features/' },
-  { label: 'Guides', href: '/guides/' },
-  { label: 'How it works', href: '/how-it-works/' },
-  { label: 'FAQ', href: '/faq/' },
+  { key: 'features', href: '/features/' },
+  { key: 'guides', href: '/guides/' },
+  { key: 'how', href: '/how-it-works/' },
+  { key: 'faq', href: '/faq/' },
 ] as const;
 
 export const FOOTER_LINKS = [
-  { label: 'Privacy policy', href: '/privacy-policy/' },
-  { label: 'Terms', href: '/terms/' },
-  { label: 'Contact', href: '/contact/' },
+  { key: 'privacy', href: '/privacy-policy/' },
+  { key: 'terms', href: '/terms/' },
+  { key: 'contact', href: '/contact/' },
 ] as const;

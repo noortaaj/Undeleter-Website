@@ -12,9 +12,9 @@ interface Props {
 }
 const { title, heading, description, path, meta, campaign } = Astro.props;
 ---
-<BaseLayout title={title} description={description} campaign={campaign} stickyCta={false}>
+<BaseLayout title={title} description={description} campaign={campaign} stickyCta={false} translated={false}>
   <div class="container-ud py-10 md:py-14">
-    <Breadcrumbs trail={[{ name: 'Home', path: '/' }, { name: heading, path }]} />
+    <Breadcrumbs trail={[{ path: '/' }, { name: heading, path }]} />
     <article class="prose-ud mt-6">
       <h1 class="mb-4 text-3xl sm:text-4xl">{heading}</h1>
       <p class="text-sm text-muted">{meta}</p>

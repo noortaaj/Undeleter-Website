@@ -17,12 +17,18 @@ npm run preview   # serve dist/
 ```
 src/
   lib/site.ts        App facts, nav, launch switch, analytics id. Change facts here only.
+  lib/guides.ts      Guide list (slug, dates, related links). lib/content.ts reads the page text from the dictionaries.
+  lib/shots.ts       App screenshots per language (assets/screenshots/<lang>/).
   lib/urls.ts        url() for links, playLink() for every Google Play link.
   lib/schema.ts      schema.org JSON-LD builders.
   styles/global.css  Design tokens (from the app's colour resources), light and dark.
   layouts/BaseLayout.astro
   components/        BaseHead, Header, Footer, PlayButton, StickyCta, Faq, Breadcrumbs, JsonLd, Analytics
-  pages/             One file per page. robots.txt is generated; the sitemap comes from @astrojs/sitemap.
+  i18n/              locales.ts (the 9 languages), index.ts (t, lurl, rich, alternates), one dictionary per language.
+  views/             Page bodies shared by every language.
+  guides/<lang>/     Guide bodies, one folder per language.
+  pages/             English pages, plus pages/[lang]/ for the other languages. robots.txt is generated;
+                     the sitemap comes from @astrojs/sitemap (with hreflang alternates).
 public/              app-ads.txt, icons, social image. Copied as-is.
 ```
 
@@ -52,8 +58,7 @@ No sideways scrolling at 1.3x or 2x text on any page at 360px wide. Keyboard: sk
 ### A. Put the code on GitHub (once)
 
 1. Done: the code lives at `https://github.com/noortaaj/Undeleter-Website` (branch `main`, pushed 17 December 2026).
-   The repository is **private**. On a free GitHub plan, Pages only works for public repositories, so either make it
-   public (Settings > General > Danger Zone > Change visibility) or use a paid plan.
+   The repository is public, which free GitHub Pages needs.
 2. Push changes with `git push` as usual.
 3. Repository **Settings > Pages > Build and deployment > Source: GitHub Actions**.
    The workflow in `.github/workflows/deploy.yml` runs on every push to `main`.
@@ -91,7 +96,27 @@ The site stays noindex while `PUBLIC_LAUNCHED` is unset. Delete both variables o
 ### D. After launch
 
 - Weekly for the first month: Search Console (pages indexed, queries) and Play Console Acquisition reports (Tracked channels, UTM).
-- Add 2-4 guides a month (see `src/lib/guides.ts`). Update a guide's `updated` date whenever its steps change.
+- Add 2-4 guides a month (see `src/lib/guides.ts` and Languages below). Update a guide's `updated` date whenever its steps change.
+- Search Console > Performance, filtered by page `/es/`, `/de/` and so on, shows which languages earn traffic.
+
+## Languages
+
+English lives at `/`; Spanish, German, French, Italian, Portuguese (Brazil), Indonesian, Russian and Arabic live at
+`/es/`, `/de/`, `/fr/`, `/it/`, `/pt/`, `/id/`, `/ru/` and `/ar/` (Arabic is right to left). Every page links its
+translations with hreflang, x-default points to English, and Play links open the listing in that language (`hl`)
+with the campaign prefixed by the language (`es-home`). The privacy policy and terms stay English-only.
+
+All translations are machine-assisted. Have a native speaker read each language before launch, starting with the
+largest markets. App words (Restore, Trash, Deep Scan, tab names, buttons) must match the app's own strings in that
+language; each dictionary's header comment lists them.
+
+- **Change text**: English in `src/i18n/en.ts`, then the same key in every other dictionary. TypeScript reports a key
+  that is missing from a dictionary.
+- **Add a guide**: add it to `src/lib/guides.ts` and the `guides` section of every dictionary, then write
+  `src/guides/<lang>/<slug>.astro` for every language. The build stops if a language is missing its guide body.
+- **Add a language**: add it to `src/i18n/locales.ts` and the glob in `src/i18n/index.ts`, copy `en.ts` to
+  `<lang>.ts` and translate it, add `src/assets/screenshots/<lang>/` and `src/guides/<lang>/`, and add it to the
+  sitemap locales in `astro.config.mjs`. A language is only built once its dictionary exists.
 
 ## Rules for content
 

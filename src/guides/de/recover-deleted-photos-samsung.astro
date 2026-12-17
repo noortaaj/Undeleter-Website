@@ -1,0 +1,71 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideCta from '../../components/GuideCta.astro';
+import { lurl } from '../../i18n';
+
+const slug = 'recover-deleted-photos-samsung';
+const campaign = `guide-${slug}`;
+const L = (p: string) => lurl('de', p);
+---
+<GuideLayout
+  slug={slug}
+  quickAnswer="Öffne die App Galerie, tippe auf das Menü (drei Linien) und wähle Papierkorb: Samsung behält gelöschte Fotos dort 30 Tage. Prüfe dann den Papierkorb in Eigene Dateien, OneDrive, falls die Galerie-Synchronisierung an ist, und Google Fotos. Ist das Foto nirgends, scanne das Handy mit einer Wiederherstellungs-App wie Undeleter."
+  toc={[
+    ['gallery', 'Papierkorb der Samsung Galerie'],
+    ['my-files', 'Papierkorb in Eigene Dateien'],
+    ['cloud', 'OneDrive und Google Fotos'],
+    ['scan', 'Scanne dein Galaxy'],
+    ['sd', 'Fotos auf einer microSD-Karte'],
+    ['prevent', 'Damit es nicht wieder passiert'],
+  ]}
+  faq={[
+    { q: 'Wie lange behält Samsung gelöschte Fotos?', a: 'Fotos, die du in der Samsung Galerie löschst, bleiben 30 Tage im Papierkorb und werden dann endgültig gelöscht.' },
+    { q: 'Wo ist der Papierkorb auf einem Samsung-Handy?', a: 'In der App Galerie: Tippe auf das Menüsymbol (drei Linien), dann auf Papierkorb. Eigene Dateien hat in seinem Menü ebenfalls einen eigenen Papierkorb.' },
+    { q: 'Kann ich Fotos nach dem Leeren des Samsung-Papierkorbs wiederherstellen?', a: 'Manchmal. Prüfe OneDrive und Google Fotos, falls eines davon gesichert hat, und scanne dann das Handy so schnell wie möglich mit einer Wiederherstellungs-App, bevor neue Fotos den Platz überschreiben.' },
+    { q: 'Brauche ich Root, um Fotos auf einem Galaxy wiederherzustellen?', a: 'Nein. Undeleter funktioniert ohne Root auf Samsung Galaxy-Handys ab Android 7.' },
+  ]}
+>
+  <p>Samsung Galaxy-Handys bieten dir mehr Sicherheitsnetze als die meisten, aber sie sind auf verschiedene Apps verteilt. Geh sie in dieser Reihenfolge durch, bevor du etwas anderes versuchst.</p>
+
+  <h2 id="gallery">1. Papierkorb der Samsung Galerie</h2>
+  <p>Wenn du ein Foto in der Samsung Galerie löschst, landet es im Papierkorb der Galerie und bleibt dort 30 Tage.</p>
+  <ol>
+    <li>Öffne die <strong>Galerie</strong>.</li>
+    <li>Tippe auf das <strong>Menü</strong>symbol (drei Linien).</li>
+    <li>Tippe auf <strong>Papierkorb</strong>. Je nach Modell und Softwareversion kann er etwas anders heißen.</li>
+    <li>Tippe auf <strong>Bearbeiten</strong>, wähle die Fotos aus und tippe auf <strong>Wiederherstellen</strong>.</li>
+  </ol>
+  <p>Siehst du keinen Papierkorb, wurde er vielleicht in den Galerie-Einstellungen ausgeschaltet. Schalte ihn für das nächste Mal ein; Fotos, die gelöscht wurden, während er aus war, holt er nicht zurück.</p>
+
+  <h2 id="my-files">2. Papierkorb in Eigene Dateien</h2>
+  <p>Fotos, die in der App <strong>Eigene Dateien</strong> statt in der Galerie gelöscht wurden, können im eigenen Papierkorb von Eigene Dateien landen. Öffne Eigene Dateien, tippe auf das Menü, dann auf <strong>Papierkorb</strong>, wähle die Elemente aus und stelle sie wieder her.</p>
+
+  <h2 id="cloud">3. OneDrive und Google Fotos</h2>
+  <ul>
+    <li><strong>OneDrive.</strong> Hast du die Galerie-Synchronisierung mit OneDrive eingeschaltet, liegt dein Foto vielleicht noch in OneDrive oder in dessen Papierkorb. Prüfe die OneDrive-App oder -Website.</li>
+    <li><strong>Google Fotos.</strong> Nutzt du auch Google Fotos, öffne <em>Sammlungen</em> oder <em>Bibliothek</em>, dann <em>Papierkorb</em>. Jedes Element zeigt, wie viele Tage es noch hat.</li>
+  </ul>
+  <p>Immer noch nichts? Sieh dir auch die <a href={L('/guides/check-recently-deleted-first/')}>anderen Papierkörbe auf Android</a> an.</p>
+
+  <h2 id="scan">4. Scanne dein Galaxy</h2>
+  <p>Ein Foto, das alle Papierkörbe verlassen hat, kann noch im Speicher liegen, bis etwas Neues darüber gespeichert wird. Mach keine Fotos mehr und scanne dann:</p>
+  <ol>
+    <li>Installiere <strong>Undeleter</strong> über Google Play.</li>
+    <li>Tippe auf <strong>Bilder</strong> und erlaube den <strong>Zugriff auf alle Dateien</strong>, wenn Android fragt. Die App braucht ihn, um deinen Speicher zu durchsuchen.</li>
+    <li>Warte auf den Scan. Er liest den System-Papierkorb, durchsucht die Papierkörbe, die Apps hinterlassen, und sucht nach versteckten Medien und Vorschaukopien.</li>
+    <li>Prüfe Auflösung und Größe jedes Fotos, öffne die gewünschten und tippe auf <strong>Wiederherstellen</strong>.</li>
+  </ol>
+  <p>Wiederhergestellte Fotos werden wieder auf dem Handy gespeichert, gesammelt unter <strong>Wiederhergestellt</strong>, das auch in deiner Galerie erscheint. Undeleter funktioniert offline, braucht weder Root noch Konto und lädt deine Fotos nie hoch.</p>
+  <GuideCta campaign={campaign} heading="Papierkorb leer? Scanne dein Galaxy" />
+
+  <h2 id="sd">5. Fotos auf einer microSD-Karte</h2>
+  <p>Viele Galaxy-Handys speichern Fotos auf einer Speicherkarte. Nutze dafür den <a href={L('/features/deep-scan/')}>Tiefenscan</a> und füge die Karte hinzu, wenn er fragt, welcher Speicher gescannt werden soll. Scannen ist kostenlos; das Wiederherstellen der Ergebnisse gehört zu Premium. Speichere in der Zwischenzeit nichts Neues auf der Karte.</p>
+
+  <h2 id="prevent">6. Damit es nicht wieder passiert</h2>
+  <ul>
+    <li>Lass den <strong>Papierkorb</strong> der Galerie eingeschaltet.</li>
+    <li>Sichere Fotos mit OneDrive oder Google Fotos.</li>
+    <li>Schalte <a href={L('/features/photo-guard/')}>Photo Guard</a> im Tab Schutz von Undeleter ein, damit jedes neue Foto eine private Kopie bekommt, die du sogar nach dem Papierkorb noch wiederherstellen kannst.</li>
+  </ul>
+  <p class="text-sm text-muted">Samsung, Galaxy und One UI sind Marken von Samsung Electronics. Undeleter stammt nicht von Samsung und ist nicht mit Samsung verbunden.</p>
+</GuideLayout>

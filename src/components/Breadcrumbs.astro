@@ -1,14 +1,17 @@
 ---
 import JsonLd from './JsonLd.astro';
 import { breadcrumbs } from '../lib/schema';
-import { url } from '../lib/urls';
+import { langOf, lurl, t } from '../i18n';
 
-interface Props { trail: { name: string; path: string }[] }
+/** Paths are written without the language folder; the first crumb's name defaults to "Home" in the page's language. */
+interface Props { trail: { name?: string; path: string }[] }
 const { trail } = Astro.props;
+const lang = langOf(Astro.url);
+const ui = t(lang).ui;
 const siteUrl = new URL(import.meta.env.BASE_URL, Astro.site).toString();
-const withBase = trail.map((t) => ({ ...t, path: url(t.path) }));
+const withBase = trail.map((c) => ({ name: c.name ?? ui.home, path: lurl(lang, c.path) }));
 ---
-<nav aria-label="Breadcrumb" class="text-sm text-muted">
+<nav aria-label={ui.breadcrumb} class="text-sm text-muted">
   <ol class="flex flex-wrap items-center gap-1.5">
     {withBase.map((t, i) => (
       <li class="flex items-center gap-1.5">

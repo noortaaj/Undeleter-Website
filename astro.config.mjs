@@ -33,6 +33,14 @@ export default defineConfig({
   base,
   trailingSlash: 'ignore',
   build: { format: 'directory' },
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      // Adds hreflang links between the language versions of each page (see src/i18n/locales.ts).
+      i18n: {
+        defaultLocale: 'en',
+        locales: { en: 'en', es: 'es', de: 'de', fr: 'fr', it: 'it', pt: 'pt', id: 'id', ru: 'ru', ar: 'ar' },
+      },
+    }),
+  ],
   vite: { plugins: [tailwindcss()] },
 });

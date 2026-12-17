@@ -1,0 +1,71 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideCta from '../../components/GuideCta.astro';
+import { lurl } from '../../i18n';
+
+const slug = 'recover-deleted-photos-samsung';
+const campaign = `guide-${slug}`;
+const L = (p: string) => lurl('es', p);
+---
+<GuideLayout
+  slug={slug}
+  quickAnswer="Abre la app Galería, toca el menú (tres líneas) y elige Papelera: Samsung guarda ahí las fotos borradas durante 30 días. Después revisa la papelera de Mis Archivos, OneDrive si tienes activada la sincronización de la Galería, y Google Fotos. Si la foto no está en ninguno, analiza el móvil con una app de recuperación como Undeleter."
+  toc={[
+    ['gallery', 'Papelera de la Galería de Samsung'],
+    ['my-files', 'Papelera de Mis Archivos'],
+    ['cloud', 'OneDrive y Google Fotos'],
+    ['scan', 'Analiza tu Galaxy'],
+    ['sd', 'Fotos en una tarjeta microSD'],
+    ['prevent', 'Evita que vuelva a pasar'],
+  ]}
+  faq={[
+    { q: '¿Cuánto tiempo guarda Samsung las fotos borradas?', a: 'Las fotos borradas en la app Galería de Samsung se quedan en su Papelera durante 30 días; después se borran para siempre.' },
+    { q: '¿Dónde está la Papelera en un móvil Samsung?', a: 'En la app Galería: toca el icono de menú (tres líneas) y luego Papelera. Mis Archivos también tiene su propia papelera en su menú.' },
+    { q: '¿Puedo recuperar fotos después de vaciar la Papelera de Samsung?', a: 'A veces. Revisa OneDrive y Google Fotos si alguno hacía copia de seguridad, y luego analiza el móvil con una app de recuperación lo antes posible, antes de que las fotos nuevas sobrescriban el espacio.' },
+    { q: '¿Necesito root para recuperar fotos en un Galaxy?', a: 'No. Undeleter funciona sin root en los móviles Samsung Galaxy con Android 7 o posterior.' },
+  ]}
+>
+  <p>Los móviles Samsung Galaxy te dan más redes de seguridad que la mayoría, pero están repartidas entre varias apps. Revísalas en este orden antes de probar cualquier otra cosa.</p>
+
+  <h2 id="gallery">1. Papelera de la Galería de Samsung</h2>
+  <p>Cuando borras una foto en la app Galería de Samsung, va a la Papelera de la Galería, donde se queda 30 días.</p>
+  <ol>
+    <li>Abre <strong>Galería</strong>.</li>
+    <li>Toca el icono de <strong>menú</strong> (tres líneas).</li>
+    <li>Toca <strong>Papelera</strong>. En algunos modelos y versiones de software tiene un nombre parecido, como <strong>Papelera de reciclaje</strong>.</li>
+    <li>Toca <strong>Editar</strong>, selecciona las fotos y toca <strong>Restaurar</strong>.</li>
+  </ol>
+  <p>Si no ves la Papelera, puede que esté desactivada en los ajustes de la Galería. Actívala para la próxima vez; no puede devolver las fotos borradas mientras estaba desactivada.</p>
+
+  <h2 id="my-files">2. Papelera de Mis Archivos</h2>
+  <p>Las fotos borradas desde la app <strong>Mis Archivos</strong>, en lugar de desde la Galería, pueden acabar en la papelera propia de Mis Archivos. Abre Mis Archivos, toca el menú y luego <strong>Papelera</strong>, selecciona los elementos y restáuralos.</p>
+
+  <h2 id="cloud">3. OneDrive y Google Fotos</h2>
+  <ul>
+    <li><strong>OneDrive.</strong> Si activaste la sincronización de la Galería con OneDrive, puede que tu foto siga en OneDrive o en su propia Papelera de reciclaje. Revisa la app o la web de OneDrive.</li>
+    <li><strong>Google Fotos.</strong> Si también usas Google Fotos, abre <em>Colecciones</em> o <em>Biblioteca</em> y luego <em>Papelera</em>. Cada elemento muestra cuántos días le quedan.</li>
+  </ul>
+  <p>¿Sigue sin aparecer? Echa también un vistazo a las <a href={L('/guides/check-recently-deleted-first/')}>otras papeleras de Android</a>.</p>
+
+  <h2 id="scan">4. Analiza tu Galaxy</h2>
+  <p>Una foto que ya ha salido de todas las papeleras puede seguir en el almacenamiento del móvil hasta que se guarde algo nuevo encima. Deja de hacer fotos y analiza:</p>
+  <ol>
+    <li>Instala <strong>Undeleter</strong> desde Google Play.</li>
+    <li>Toca <strong>Fotos</strong> y permite el <strong>acceso a todos los archivos</strong> cuando Android te lo pida. La app lo necesita para revisar tu almacenamiento.</li>
+    <li>Espera a que termine el análisis. Lee la papelera del sistema, busca en las papeleras que dejan las apps y busca archivos ocultos y copias de vista previa.</li>
+    <li>Mira la resolución y el tamaño de cada foto, abre las que quieras y toca <strong>Restaurar</strong>.</li>
+  </ol>
+  <p>Las fotos restauradas se guardan de nuevo en el móvil, todas juntas en <strong>Recuperados</strong>, que también aparece en tu Galería. Undeleter funciona sin conexión, no necesita root ni cuenta y nunca sube tus fotos.</p>
+  <GuideCta campaign={campaign} heading="¿Papelera vacía? Analiza tu Galaxy" />
+
+  <h2 id="sd">5. Fotos en una tarjeta microSD</h2>
+  <p>Muchos Galaxy guardan las fotos en una tarjeta de memoria. Para esas, usa el <a href={L('/features/deep-scan/')}>análisis profundo</a> y añade la tarjeta cuando te pregunte qué almacenamiento analizar. Analizar es gratis; restaurar sus resultados forma parte de Premium. Mientras tanto, no guardes nada nuevo en la tarjeta.</p>
+
+  <h2 id="prevent">6. Evita que vuelva a pasar</h2>
+  <ul>
+    <li>Deja activada la <strong>Papelera</strong> de la Galería.</li>
+    <li>Haz copia de seguridad de las fotos con OneDrive o Google Fotos.</li>
+    <li>Activa <a href={L('/features/photo-guard/')}>Photo Guard</a> en la pestaña Proteger de Undeleter, para que cada foto nueva tenga una copia privada que puedas restaurar incluso después de salir de la Papelera.</li>
+  </ul>
+  <p class="text-sm text-muted">Samsung, Galaxy y One UI son marcas de Samsung Electronics. Undeleter no está hecho por Samsung ni tiene relación con Samsung.</p>
+</GuideLayout>

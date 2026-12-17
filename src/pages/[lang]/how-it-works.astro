@@ -1,0 +1,6 @@
+---
+import HowItWorks from '../../views/HowItWorks.astro';
+import { PREFIXED_LANGS } from '../../i18n';
+export const getStaticPaths = () => PREFIXED_LANGS.map((lang) => ({ params: { lang } }));
+---
+<HowItWorks />

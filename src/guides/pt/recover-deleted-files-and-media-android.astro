@@ -1,0 +1,88 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideCta from '../../components/GuideCta.astro';
+import PhoneShot from '../../components/PhoneShot.astro';
+import { shotsFor } from '../../lib/shots';
+import { lurl } from '../../i18n';
+
+const slug = 'recover-deleted-files-and-media-android';
+const campaign = `guide-${slug}`;
+const L = (p: string) => lurl('pt', p);
+const SHOTS = shotsFor('pt');
+const cell = 'border border-outline px-3 py-2';
+const head = 'border border-outline bg-surface-variant px-3 py-2 text-start';
+---
+<GuideLayout
+  slug={slug}
+  quickAnswer="Confira primeiro a Lixeira do gerenciador de arquivos e qualquer armazenamento na nuvem de onde o arquivo veio. Se não estiver lá, verifique o celular com um app de recuperação que procure todos os tipos de arquivo de uma vez, incluindo os salvos com o nome errado. No Undeleter, é a busca profunda: fotos, vídeos, áudios e documentos, no armazenamento interno e em cartões SD."
+  toc={[
+    ['where', 'Para onde vão os arquivos apagados no Android'],
+    ['trash', 'Confira a lixeira e a origem'],
+    ['types', 'Onde cada tipo de arquivo se esconde'],
+    ['deep-scan', 'Verifique todos os tipos de arquivo de uma vez'],
+    ['renamed', 'Arquivos salvos com o nome errado'],
+    ['limits', 'O que não dá para recuperar'],
+  ]}
+  faq={[
+    { q: 'Dá para recuperar um PDF ou documento do Word apagado no Android?', a: 'Muitas vezes sim, se ele ainda estiver em uma lixeira ou se o espaço não tiver sido reutilizado. Confira a Lixeira do gerenciador de arquivos e o app ou a nuvem de onde ele veio, depois verifique com uma ferramenta que procure documentos, como a busca profunda do Undeleter.' },
+    { q: 'Dá para recuperar mensagens de voz e gravações apagadas?', a: 'Sim, se ainda estiverem no armazenamento. Gravações e mensagens de voz são arquivos de áudio; a busca profunda procura por elas junto com músicas e outros áudios.' },
+    { q: 'Um app de recuperação devolve mensagens ou contatos apagados?', a: 'O Undeleter não. Ele recupera arquivos: fotos, vídeos, áudios e documentos. Mensagens e contatos ficam nos bancos de dados dos apps ou na sua conta, então confira o backup do app ou sua conta do Google.' },
+    { q: 'A busca profunda é grátis?', a: 'Fazer uma busca profunda no Undeleter é grátis, para você ver o que ela encontra. Restaurar os resultados faz parte do Premium.' },
+  ]}
+>
+  <p>As fotos chamam quase toda a atenção, mas as pessoas também perdem documentos, mensagens de voz, gravações e músicas. Os passos são parecidos, com uma diferença: esses arquivos costumam ficar em pastas de apps ou ter nomes que não dizem o que são. Veja como encontrá-los.</p>
+
+  <h2 id="where">1. Para onde vão os arquivos apagados no Android</h2>
+  <p>A partir do Android 11, muitos arquivos apagados vão primeiro para uma lixeira do sistema. Gerenciadores de arquivos e muitos apps também têm a sua. Quando um arquivo finalmente sai da lixeira, o espaço dele é marcado como livre e os dados ficam até que algo novo seja salvo por cima. Então você tem duas chances: a lixeira e o próprio armazenamento.</p>
+  <p>Assim como com as fotos, use o celular o mínimo possível até terminar, principalmente para downloads e atualizações.</p>
+
+  <h2 id="trash">2. Confira a lixeira e a origem</h2>
+  <ul>
+    <li><strong>Lixeira do gerenciador de arquivos.</strong> O Files do Google guarda os arquivos apagados na Lixeira por 30 dias. O Meus Arquivos da Samsung e outros gerenciadores também têm Lixeira.</li>
+    <li><strong>O app de onde veio o arquivo.</strong> Um anexo pode ser baixado de novo pelo e-mail. Um documento recebido em uma conversa pode ser salvo de novo ali.</li>
+    <li><strong>Armazenamento na nuvem.</strong> Se o arquivo estava sincronizado com Google Drive, OneDrive ou Dropbox, confira o serviço e a lixeira dele.</li>
+    <li><strong>Apps de gravação.</strong> Alguns apps gravadores têm sua própria lista de itens excluídos recentemente.</li>
+  </ul>
+
+  <h2 id="types">3. Onde cada tipo de arquivo se esconde</h2>
+  <div class="table-scroll not-prose">
+    <table class="w-full border-collapse text-sm">
+      <thead><tr><th class={head}>Tipo de arquivo</th><th class={head}>Formatos comuns</th><th class={head}>Costuma ficar em</th></tr></thead>
+      <tbody>
+        <tr><td class={cell}>Documentos</td><td class={cell}>PDF, Word, Excel, PowerPoint, texto</td><td class={cell}>Download, Documents e as pastas dos apps que os abriram</td></tr>
+        <tr><td class={cell}>Mensagens de voz e gravações</td><td class={cell}>M4A, MP3, AAC, OGG, AMR e outros</td><td class={cell}>Recordings, Music e as pastas dos apps de mensagens e de gravação</td></tr>
+        <tr><td class={cell}>Músicas</td><td class={cell}>MP3, M4A, FLAC e outros</td><td class={cell}>Music, Download</td></tr>
+        <tr><td class={cell}>Fotos e vídeos</td><td class={cell}>JPG, PNG, HEIC, WebP, MP4, MOV, MKV</td><td class={cell}>DCIM, Pictures, Movies e pastas de apps</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Para fotos e vídeos sozinhos, veja o <a href={L('/guides/recover-deleted-photos-android-no-root/')}>guia de fotos</a> e o <a href={L('/guides/recover-deleted-videos-android/')}>guia de vídeos</a>.</p>
+
+  <h2 id="deep-scan">4. Verifique todos os tipos de arquivo de uma vez</h2>
+  <p>Se você não sabe ao certo onde o arquivo estava ou de que tipo era, procure tudo. A <a href={L('/features/deep-scan/')}>busca profunda</a> do Undeleter procura fotos, vídeos, áudios e documentos em uma só passada e pode incluir um cartão SD ou pen drive.</p>
+  <div class="not-prose my-6 grid items-start gap-6 sm:grid-cols-[1fr_12rem]">
+    <ol class="list-decimal space-y-2 ps-6">
+      <li>Instale o <strong>Undeleter</strong> pelo Google Play e abra a aba <strong>Profunda</strong>.</li>
+      <li>Em <strong>Escolha o que verificar</strong>, marque os tipos de arquivo ou deixe todos ligados. Deixe <strong>Arquivos renomeados</strong> ligado.</li>
+      <li>Adicione um cartão SD ou pen drive se o arquivo estava nele.</li>
+      <li>Toque em <strong>Iniciar</strong> e deixe o app aberto.</li>
+      <li>Veja os resultados por tipo e restaure o que precisar.</li>
+    </ol>
+    <div class="mx-auto w-full max-w-[12rem]">
+      <PhoneShot src={SHOTS['deep-scan']} alt="Busca profunda do Undeleter: escolha entre fotos, vídeos, áudio e documentos, com arquivos renomeados e verificação semanal ativados" />
+    </div>
+  </div>
+  <p>A busca profunda é grátis, para você ver primeiro o que ela encontra. Restaurar os resultados faz parte do Premium. Se você só precisa de documentos ou áudios, as verificações rápidas de <strong>Documentos</strong> e <strong>Áudio</strong> na aba Início conseguem restaurar na versão grátis, depois de um anúncio curto.</p>
+  <GuideCta campaign={campaign} heading="Encontre documentos e áudios apagados" text="A busca profunda cobre todos os tipos de arquivo, arquivos renomeados e cartões SD. Grátis, offline e sem root." />
+
+  <h2 id="renamed">5. Arquivos salvos com o nome errado</h2>
+  <p>Alguns apps salvam arquivos com nomes estranhos ou sem extensão, como uma mensagem de voz chamada <code>1702934.tmp</code>. Um navegador de arquivos comum não a reconhece. Com <strong>Arquivos renomeados</strong> ligado, a busca profunda abre esses arquivos para ver o que eles realmente são, assim nenhum documento ou gravação passa despercebido por causa do nome.</p>
+
+  <h2 id="limits">6. O que não dá para recuperar</h2>
+  <ul>
+    <li><strong>Arquivos substituídos.</strong> Quando o espaço é reutilizado, o arquivo se perde para qualquer app.</li>
+    <li><strong>Mensagens, contatos e histórico de chamadas.</strong> Não são arquivos que uma verificação consiga procurar. Use o backup do app ou sua conta do Google.</li>
+    <li><strong>Arquivos que só estavam na nuvem.</strong> Confira a lixeira do serviço; uma verificação do celular não consegue vê-los.</li>
+  </ul>
+  <p>Para perceber cedo as próximas exclusões, ative a <strong>verificação semanal</strong> na aba Profunda. Ela avisa quando aparecem fotos, vídeos ou áudios apagados recentemente.</p>
+</GuideLayout>

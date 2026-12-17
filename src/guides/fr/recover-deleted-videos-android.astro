@@ -1,0 +1,70 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideCta from '../../components/GuideCta.astro';
+import { lurl } from '../../i18n';
+
+const slug = 'recover-deleted-videos-android';
+const campaign = `guide-${slug}`;
+const L = (p: string) => lurl('fr', p);
+---
+<GuideLayout
+  slug={slug}
+  quickAnswer="Arrêtez tout de suite de filmer et de télécharger, car les vidéos sont vite écrasées. Vérifiez ensuite la corbeille de votre galerie, la Corbeille de Google Photos et celle de votre gestionnaire de fichiers. Si la vidéo n’y est pas, analysez le téléphone avec une appli de récupération comme Undeleter, lisez ce qu’elle trouve et restaurez les vidéos dont vous avez besoin."
+  toc={[
+    ['why-fast', 'Pourquoi il faut faire vite avec les vidéos'],
+    ['trash', 'Vérifiez les corbeilles'],
+    ['cloud', 'Vérifiez les sauvegardes et les discussions'],
+    ['scan', 'Analysez le téléphone à la recherche de vidéos supprimées'],
+    ['sd', 'Vidéos sur une carte SD'],
+    ['partial', 'Si une vidéo ne se lit pas'],
+  ]}
+  faq={[
+    { q: 'Peut-on récupérer une vidéo supprimée sur Android ?', a: 'Souvent, oui, si elle est encore dans une corbeille ou si son espace sur le téléphone n’a pas été réutilisé. Analysez au plus tôt : les vidéos sont volumineuses, les nouveaux fichiers écrasent donc leur espace plus vite que celui des photos.' },
+    { q: 'Où vont les vidéos supprimées sur Android ?', a: 'En général d’abord dans une corbeille : l’album Supprimés récemment ou la Corbeille de votre galerie, la Corbeille de Google Photos ou celle de votre gestionnaire de fichiers. Ensuite, la vidéo ne reste dans le stockage que jusqu’à ce que quelque chose de nouveau soit enregistré par-dessus.' },
+    { q: 'Puis-je regarder une vidéo récupérée avant de l’enregistrer ?', a: 'Dans Undeleter, oui. Vous pouvez lire chaque vidéo des résultats avant de la restaurer.' },
+    { q: 'Pourquoi ma vidéo récupérée ne se lit-elle pas ?', a: 'Si une partie de la vidéo a été écrasée avant l’analyse, le fichier peut être incomplet. Aucune appli ne peut reconstruire la partie manquante ; c’est pour cela qu’il faut analyser tôt.' },
+  ]}
+>
+  <p>Supprimé le mauvais clip, ou fait du ménage et emporté une vidéo au passage ? Les vidéos se récupèrent souvent, mais il faut agir plus vite qu’avec les photos. Ce guide explique pourquoi, où regarder d’abord et comment analyser votre téléphone pour retrouver les vidéos supprimées et cachées.</p>
+
+  <h2 id="why-fast">1. Pourquoi il faut faire vite avec les vidéos</h2>
+  <p>Un fichier supprimé reste dans le stockage jusqu’à ce qu’Android réutilise son espace. Une vidéo occupe beaucoup de place, elle risque donc bien plus d’être en partie écrasée par les prochains fichiers. En attendant de l’avoir récupérée :</p>
+  <ul>
+    <li>ne filmez pas et ne prenez pas de photos en rafale,</li>
+    <li>mettez en pause les gros téléchargements, les cartes hors ligne et les mises à jour d’applis,</li>
+    <li>ne déplacez pas de gros fichiers et ne réinitialisez pas le téléphone.</li>
+  </ul>
+
+  <h2 id="trash">2. Vérifiez les corbeilles</h2>
+  <p>La plupart des vidéos supprimées passent d’abord par une corbeille, d’où vous pouvez les restaurer en un toucher :</p>
+  <ul>
+    <li><strong>Galerie :</strong> l’album <em>Supprimés récemment</em>, <em>Corbeille</em> ou <em>Recycle Bin</em>.</li>
+    <li><strong>Google Photos :</strong> <em>Collections</em> ou <em>Bibliothèque</em>, puis <em>Corbeille</em>. Chaque élément indique les jours restants.</li>
+    <li><strong>Gestionnaire de fichiers :</strong> Files by Google et Mes fichiers de Samsung ont leur propre corbeille.</li>
+    <li><strong>Les applis de montage vidéo</strong> gardent souvent brouillons et exports dans leurs propres dossiers ou projets.</li>
+  </ul>
+  <p>Consultez <a href={L('/guides/check-recently-deleted-first/')}>toutes les corbeilles à vérifier</a> pour savoir où se trouve chacune.</p>
+
+  <h2 id="cloud">3. Vérifiez les sauvegardes et les discussions</h2>
+  <p>Si la vidéo était sauvegardée, elle est peut-être encore dans votre service de cloud (et dans sa corbeille). Si vous l’avez partagée dans une discussion, vous pouvez peut-être la télécharger à nouveau. Une vidéo qu’on vous a envoyée est peut-être encore chez l’expéditeur.</p>
+
+  <h2 id="scan">4. Analysez le téléphone à la recherche de vidéos supprimées</h2>
+  <p>Si rien de tout cela ne marche, analysez le téléphone. Aucun root nécessaire. Undeleter cherche dans la corbeille du système, dans les corbeilles et dossiers cachés laissés par les applis et dans les dossiers cachés que votre galerie n’affiche pas.</p>
+  <ol>
+    <li>Installez <strong>Undeleter</strong> depuis Google Play et ouvrez-le.</li>
+    <li>Touchez <strong>Vidéos</strong> et autorisez l’accès au stockage.</li>
+    <li>Gardez l’appli ouverte jusqu’à la fin de l’analyse.</li>
+    <li><strong>Lisez</strong> les vidéos trouvées pour les vérifier.</li>
+    <li>Sélectionnez celles que vous voulez et touchez <strong>Restaurer</strong>. Elles sont enregistrées à nouveau sur votre téléphone, regroupées dans <strong>Récupérés</strong>.</li>
+  </ol>
+  <p>Undeleter trouve les formats MP4, MOV, 3GP, MKV et autres formats courants. Il fonctionne hors ligne et n’envoie jamais vos vidéos en ligne.</p>
+  <GuideCta campaign={campaign} heading="Cherchez vos vidéos supprimées maintenant" text="Lisez chaque vidéo avant de la restaurer. Sans root, sans compte, et rien n’est envoyé en ligne." />
+
+  <h2 id="sd">5. Vidéos sur une carte SD</h2>
+  <p>Si la vidéo était sur une carte mémoire, utilisez l’<a href={L('/features/deep-scan/')}>analyse approfondie</a> et ajoutez la carte quand elle vous demande quel stockage analyser. L’analyse approfondie trouve aussi les vidéos enregistrées sous un mauvais nom ou sans extension. L’analyse est gratuite ; la restauration des résultats de l’analyse approfondie fait partie de Premium.</p>
+  <p>N’enregistrez rien de nouveau sur la carte avant de l’avoir analysée.</p>
+
+  <h2 id="partial">6. Si une vidéo ne se lit pas</h2>
+  <p>Une vidéo récupérée qui s’arrête trop tôt ou ne s’ouvre pas a probablement été en partie écrasée avant l’analyse. Malheureusement, aucune appli ne peut reconstruire la partie manquante. Essayez d’abord les autres copies : le cloud, une discussion ou la personne qui a filmé avec vous.</p>
+  <p>Pour la suite, activez <a href={L('/features/photo-guard/')}>Photo Guard</a> dans l’onglet Protéger d’Undeleter, avec l’option <strong>vidéos</strong> activée. Il garde une copie privée de chaque nouvelle vidéo : une vidéo supprimée se restaure alors immédiatement.</p>
+</GuideLayout>

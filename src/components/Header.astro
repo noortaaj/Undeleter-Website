@@ -2,52 +2,56 @@
 import { Image } from 'astro:assets';
 import icon from '../assets/app-icon.png';
 import { NAV, SITE } from '../lib/site';
-import { url } from '../lib/urls';
+import { langOf, lurl, t } from '../i18n';
 import PlayButton from './PlayButton.astro';
+import ThemeToggle from './ThemeToggle.astro';
 
 interface Props { campaign: string }
 const { campaign } = Astro.props;
+const lang = langOf(Astro.url);
+const ui = t(lang).ui;
 const path = Astro.url.pathname;
-const isActive = (href: string) => path.startsWith(url(href));
+const isActive = (href: string) => path.startsWith(lurl(lang, href));
 ---
-<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2">Skip to content</a>
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2">{ui.skip}</a>
 <header class="sticky top-0 z-40 border-b border-outline bg-bg/85 backdrop-blur">
   <div class="container-ud flex min-h-16 items-center gap-4">
-    <a href={url('/')} class="flex min-w-0 items-center gap-2.5 text-text no-underline" aria-label={`${SITE.name} home`}>
+    <a href={lurl(lang, '/')} class="flex min-w-0 items-center gap-2.5 text-text no-underline" aria-label={ui.homeAria}>
       <Image src={icon} alt="" width={36} height={36} densities={[1, 2, 3]} class="size-9 shrink-0 rounded-xl" loading="eager" />
       <span class="truncate text-lg font-bold">{SITE.name}</span>
     </a>
 
-    <nav aria-label="Main" class="ml-auto hidden md:block">
+    <nav aria-label={ui.mainNav} class="ms-auto hidden lg:block">
       <ul class="flex items-center gap-1">
         {NAV.map((item) => (
           <li>
             <a
-              href={url(item.href)}
+              href={lurl(lang, item.href)}
               class:list={[
-                'rounded-full px-3 py-2 text-sm font-medium no-underline transition-colors',
+                'whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium no-underline transition-colors',
                 isActive(item.href) ? 'bg-accent-tint text-accent' : 'text-text hover:bg-surface-variant',
               ]}
               aria-current={isActive(item.href) ? 'page' : undefined}
-            >{item.label}</a>
+            >{ui.nav[item.key]}</a>
           </li>
         ))}
       </ul>
     </nav>
-    <div class="hidden md:block">
+    <div class="hidden lg:block">
       <PlayButton campaign={campaign} placement="header" size="sm" />
     </div>
+    <ThemeToggle class="ms-auto lg:ms-0" label={ui.darkTheme} />
 
     <!-- Phones: a no-JavaScript menu. -->
-    <details class="group relative ml-auto md:hidden">
-      <summary class="flex size-11 cursor-pointer list-none items-center justify-center rounded-full hover:bg-surface-variant [&::-webkit-details-marker]:hidden" aria-label="Menu">
+    <details class="group relative lg:hidden">
+      <summary class="flex size-11 cursor-pointer list-none items-center justify-center rounded-full hover:bg-surface-variant [&::-webkit-details-marker]:hidden" aria-label={ui.menu}>
         <svg class="size-6 group-open:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
         <svg class="hidden size-6 group-open:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
       </summary>
-      <nav aria-label="Main" class="card absolute right-0 top-12 w-56 p-2">
+      <nav aria-label={ui.mainNav} class="card absolute end-0 top-12 w-56 p-2">
         <ul>
           {NAV.map((item) => (
-            <li><a href={url(item.href)} class="block rounded-xl px-3 py-3 font-medium text-text no-underline hover:bg-surface-variant">{item.label}</a></li>
+            <li><a href={lurl(lang, item.href)} class="block rounded-xl px-3 py-3 font-medium text-text no-underline hover:bg-surface-variant">{ui.nav[item.key]}</a></li>
           ))}
         </ul>
       </nav>

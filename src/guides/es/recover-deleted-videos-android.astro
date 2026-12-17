@@ -1,0 +1,70 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideCta from '../../components/GuideCta.astro';
+import { lurl } from '../../i18n';
+
+const slug = 'recover-deleted-videos-android';
+const campaign = `guide-${slug}`;
+const L = (p: string) => lurl('es', p);
+---
+<GuideLayout
+  slug={slug}
+  quickAnswer="Deja de grabar y de descargar ahora mismo, porque los videos se sobrescriben rápido. Después revisa la papelera de tu galería, la Papelera de Google Fotos y la de tu gestor de archivos. Si el video no está, analiza el móvil con una app de recuperación como Undeleter, reproduce lo que encuentre y restaura los videos que necesites."
+  toc={[
+    ['why-fast', 'Por qué con los videos hay que darse prisa'],
+    ['trash', 'Revisa las papeleras'],
+    ['cloud', 'Revisa las copias de seguridad y los chats'],
+    ['scan', 'Analiza el móvil en busca de videos borrados'],
+    ['sd', 'Videos en una tarjeta SD'],
+    ['partial', 'Si un video no se reproduce'],
+  ]}
+  faq={[
+    { q: '¿Se puede recuperar un video borrado en Android?', a: 'A menudo sí, si sigue en una papelera o si su espacio en el móvil todavía no se ha reutilizado. Analiza lo antes posible: los videos son grandes, así que los archivos nuevos sobrescriben su espacio más rápido que el de las fotos.' },
+    { q: '¿Adónde van los videos borrados en Android?', a: 'Normalmente primero a una papelera: el álbum Eliminados recientemente o Papelera de tu galería, la Papelera de Google Fotos o la de tu gestor de archivos. Después, el video solo sigue en el almacenamiento hasta que se guarda algo nuevo encima.' },
+    { q: '¿Puedo ver un video recuperado antes de guardarlo?', a: 'En Undeleter, sí. Puedes reproducir cada video de los resultados antes de restaurarlo.' },
+    { q: '¿Por qué no se reproduce el video que he recuperado?', a: 'Si parte del video se sobrescribió antes de que lo analizaras, el archivo puede estar incompleto. Ninguna app puede reconstruir la parte que falta; por eso es tan importante analizar pronto.' },
+  ]}
+>
+  <p>¿Has borrado el video equivocado o has liberado espacio y te has llevado un video por delante? A menudo los videos se pueden recuperar, pero hay que actuar más rápido que con las fotos. Esta guía explica por qué, dónde mirar primero y cómo analizar el móvil en busca de videos borrados y ocultos.</p>
+
+  <h2 id="why-fast">1. Por qué con los videos hay que darse prisa</h2>
+  <p>Un archivo borrado sigue en el almacenamiento del móvil hasta que Android reutiliza su espacio. Un video ocupa mucho, así que es mucho más probable que lo próximo que guardes lo sobrescriba en parte. Hasta que lo hayas recuperado:</p>
+  <ul>
+    <li>no grabes videos nuevos ni hagas fotos en ráfaga,</li>
+    <li>pausa las descargas grandes, los mapas sin conexión y las actualizaciones de apps,</li>
+    <li>no muevas archivos grandes ni restablezcas el móvil.</li>
+  </ul>
+
+  <h2 id="trash">2. Revisa las papeleras</h2>
+  <p>La mayoría de los videos borrados van primero a una papelera, desde donde puedes restaurarlos con un toque:</p>
+  <ul>
+    <li><strong>Galería:</strong> el álbum <em>Eliminados recientemente</em>, <em>Papelera</em> o <em>Papelera de reciclaje</em>.</li>
+    <li><strong>Google Fotos:</strong> <em>Colecciones</em> o <em>Biblioteca</em>, y luego <em>Papelera</em>. Cada elemento muestra cuántos días le quedan.</li>
+    <li><strong>Gestor de archivos:</strong> Files de Google y Mis Archivos de Samsung tienen su propia papelera.</li>
+    <li><strong>Las apps de edición de video</strong> suelen guardar borradores y exportaciones en sus propias carpetas o proyectos.</li>
+  </ul>
+  <p>Consulta <a href={L('/guides/check-recently-deleted-first/')}>todas las papeleras que debes revisar</a> para saber dónde está cada una.</p>
+
+  <h2 id="cloud">3. Revisa las copias de seguridad y los chats</h2>
+  <p>Si el video tenía copia de seguridad, puede que siga en tu servicio en la nube (y en la papelera de ese servicio). Si lo compartiste en un chat, puede que el chat aún lo tenga para descargarlo de nuevo. Un video que alguien te envió puede seguir teniéndolo quien lo envió.</p>
+
+  <h2 id="scan">4. Analiza el móvil en busca de videos borrados</h2>
+  <p>Si nada de eso funciona, analiza el móvil. No necesitas root. Undeleter busca en la papelera del sistema, en las papeleras y carpetas ocultas que dejan las apps y en las carpetas ocultas que tu galería no muestra.</p>
+  <ol>
+    <li>Instala <strong>Undeleter</strong> desde Google Play y ábrelo.</li>
+    <li>Toca <strong>Vídeos</strong> y permite el acceso al almacenamiento.</li>
+    <li>Deja la app abierta hasta que termine el análisis.</li>
+    <li><strong>Reproduce</strong> los videos que encuentre para comprobarlos.</li>
+    <li>Selecciona los que quieras y toca <strong>Restaurar</strong>. Se guardan de nuevo en tu móvil, todos juntos en <strong>Recuperados</strong>.</li>
+  </ol>
+  <p>Undeleter encuentra MP4, MOV, 3GP, MKV y otros formatos habituales. Funciona sin conexión y nunca sube tus videos.</p>
+  <GuideCta campaign={campaign} heading="Busca tus videos borrados ahora" text="Reproduce cada video antes de restaurarlo. Sin root, sin cuenta, y no se sube nada." />
+
+  <h2 id="sd">5. Videos en una tarjeta SD</h2>
+  <p>Si el video estaba en una tarjeta de memoria, usa el <a href={L('/features/deep-scan/')}>análisis profundo</a> y añade la tarjeta cuando te pregunte qué almacenamiento analizar. El análisis profundo también encuentra videos guardados con un nombre equivocado o sin extensión. Analizar es gratis; restaurar los resultados del análisis profundo forma parte de Premium.</p>
+  <p>No guardes nada nuevo en la tarjeta hasta haberla analizado.</p>
+
+  <h2 id="partial">6. Si un video no se reproduce</h2>
+  <p>Un video recuperado que se corta antes de tiempo o no se abre probablemente se sobrescribió en parte antes del análisis. Por desgracia, ninguna app puede reconstruir la parte que falta. Prueba antes con otras copias: la nube, un chat o quien lo grabó contigo.</p>
+  <p>Para el futuro, activa <a href={L('/features/photo-guard/')}>Photo Guard</a> en la pestaña Proteger de Undeleter, con la opción de <strong>incluir videos</strong> activada. Guarda una copia privada de cada video nuevo, así que uno borrado se puede restaurar al momento.</p>
+</GuideLayout>

@@ -1,0 +1,88 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideCta from '../../components/GuideCta.astro';
+import PhoneShot from '../../components/PhoneShot.astro';
+import { shotsFor } from '../../lib/shots';
+import { lurl } from '../../i18n';
+
+const slug = 'recover-deleted-files-and-media-android';
+const campaign = `guide-${slug}`;
+const L = (p: string) => lurl('id', p);
+const SHOTS = shotsFor('id');
+const cell = 'border border-outline px-3 py-2';
+const head = 'border border-outline bg-surface-variant px-3 py-2 text-start';
+---
+<GuideLayout
+  slug={slug}
+  quickAnswer="Cek dulu Sampah di pengelola file dan penyimpanan cloud asal file itu. Kalau tidak ada, pindai HP dengan aplikasi pemulihan yang mencari semua jenis file sekaligus, termasuk yang disimpan dengan nama salah. Di Undeleter, itu Pemindaian Mendalam: foto, video, audio, dan dokumen, di penyimpanan internal dan kartu SD."
+  toc={[
+    ['where', 'Ke mana file yang terhapus di Android pergi'],
+    ['trash', 'Cek tempat sampah dan sumbernya'],
+    ['types', 'Tempat tiap jenis file bersembunyi'],
+    ['deep-scan', 'Pindai semua jenis file sekaligus'],
+    ['renamed', 'File yang disimpan dengan nama salah'],
+    ['limits', 'Yang tidak bisa dipulihkan'],
+  ]}
+  faq={[
+    { q: 'Bisakah memulihkan PDF atau dokumen Word yang terhapus di Android?', a: 'Sering bisa, kalau masih ada di tempat sampah atau ruangnya belum dipakai ulang. Cek Sampah di pengelola file dan aplikasi atau cloud asalnya, lalu pindai dengan alat yang mencari dokumen, seperti Pemindaian Mendalam di Undeleter.' },
+    { q: 'Bisakah memulihkan pesan suara dan rekaman yang terhapus?', a: 'Bisa, kalau masih ada di penyimpanan. Rekaman dan pesan suara adalah file audio; Pemindaian Mendalam mencarinya bersama musik dan audio lain.' },
+    { q: 'Bisakah aplikasi pemulihan mengembalikan pesan atau kontak yang terhapus?', a: 'Undeleter tidak bisa. Aplikasi ini memulihkan file: foto, video, audio, dan dokumen. Pesan dan kontak tersimpan di database aplikasi atau di akunmu, jadi cek cadangan aplikasi tersebut atau akun Google kamu.' },
+    { q: 'Apakah Pemindaian Mendalam gratis?', a: 'Menjalankan Pemindaian Mendalam di Undeleter gratis, jadi kamu bisa melihat apa yang ditemukan. Memulihkan hasilnya termasuk dalam Premium.' },
+  ]}
+>
+  <p>Foto paling sering dibahas, tapi orang juga kehilangan dokumen, pesan suara, rekaman, dan musik. Langkahnya mirip, dengan satu perbedaan: file seperti ini sering tersimpan di folder aplikasi atau punya nama yang tidak menjelaskan isinya. Begini cara menemukannya.</p>
+
+  <h2 id="where">1. Ke mana file yang terhapus di Android pergi</h2>
+  <p>Sejak Android 11, banyak file yang dihapus masuk dulu ke tempat sampah sistem. Pengelola file dan banyak aplikasi juga punya tempat sampah sendiri. Saat file akhirnya keluar dari tempat sampah, ruangnya ditandai kosong dan datanya tetap ada sampai ada data baru yang disimpan di atasnya. Jadi ada dua peluang: tempat sampah dan penyimpanan itu sendiri.</p>
+  <p>Sama seperti foto, pakai HP sesedikit mungkin sampai selesai, terutama untuk unduhan dan pembaruan.</p>
+
+  <h2 id="trash">2. Cek tempat sampah dan sumbernya</h2>
+  <ul>
+    <li><strong>Sampah di pengelola file.</strong> Files by Google menyimpan file yang dihapus di Sampah selama 30 hari. File Saya di Samsung dan pengelola file lain juga punya Sampah.</li>
+    <li><strong>Aplikasi asal file.</strong> Lampiran email bisa diunduh lagi dari email-nya. Dokumen dari chat bisa disimpan lagi dari chat tersebut.</li>
+    <li><strong>Penyimpanan cloud.</strong> Kalau file tersinkron ke Google Drive, OneDrive, atau Dropbox, cek layanannya dan tempat sampahnya.</li>
+    <li><strong>Aplikasi perekam.</strong> Beberapa aplikasi perekam suara punya daftar baru dihapus sendiri.</li>
+  </ul>
+
+  <h2 id="types">3. Tempat tiap jenis file bersembunyi</h2>
+  <div class="table-scroll not-prose">
+    <table class="w-full border-collapse text-sm">
+      <thead><tr><th class={head}>Jenis file</th><th class={head}>Format umum</th><th class={head}>Biasanya tersimpan di</th></tr></thead>
+      <tbody>
+        <tr><td class={cell}>Dokumen</td><td class={cell}>PDF, Word, Excel, PowerPoint, teks</td><td class={cell}>Download, Documents, dan folder aplikasi yang membukanya</td></tr>
+        <tr><td class={cell}>Pesan suara dan rekaman</td><td class={cell}>M4A, MP3, AAC, OGG, AMR, dan lainnya</td><td class={cell}>Recordings, Music, serta folder aplikasi pesan dan perekam</td></tr>
+        <tr><td class={cell}>Musik</td><td class={cell}>MP3, M4A, FLAC, dan lainnya</td><td class={cell}>Music, Download</td></tr>
+        <tr><td class={cell}>Foto dan video</td><td class={cell}>JPG, PNG, HEIC, WebP, MP4, MOV, MKV</td><td class={cell}>DCIM, Pictures, Movies, dan folder aplikasi</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Khusus foto dan video, lihat <a href={L('/guides/recover-deleted-photos-android-no-root/')}>panduan foto</a> dan <a href={L('/guides/recover-deleted-videos-android/')}>panduan video</a>.</p>
+
+  <h2 id="deep-scan">4. Pindai semua jenis file sekaligus</h2>
+  <p>Kalau kamu tidak yakin di mana file itu atau jenisnya apa, cari semuanya. <a href={L('/features/deep-scan/')}>Pemindaian Mendalam</a> Undeleter mencari foto, video, audio, dan dokumen dalam satu kali pemindaian, dan bisa menyertakan kartu SD atau flashdisk USB.</p>
+  <div class="not-prose my-6 grid items-start gap-6 sm:grid-cols-[1fr_12rem]">
+    <ol class="list-decimal space-y-2 ps-6">
+      <li>Instal <strong>Undeleter</strong> dari Google Play dan buka tab <strong>Mendalam</strong>.</li>
+      <li>Di <strong>Pilih yang akan dipindai</strong>, centang jenis file atau biarkan semua aktif. Biarkan <strong>File yang diganti nama</strong> aktif.</li>
+      <li>Tambahkan kartu SD atau flashdisk USB kalau file-nya ada di sana.</li>
+      <li>Ketuk <strong>Mulai</strong> dan biarkan aplikasi terbuka.</li>
+      <li>Lihat hasilnya per jenis dan pulihkan yang kamu butuhkan.</li>
+    </ol>
+    <div class="mx-auto w-full max-w-[12rem]">
+      <PhoneShot src={SHOTS['deep-scan']} alt="Pemindaian Mendalam Undeleter: pilih foto, video, audio, dan dokumen, dengan file yang diganti nama dan pemindaian mingguan aktif" />
+    </div>
+  </div>
+  <p>Pemindaian Mendalam gratis, jadi kamu bisa melihat dulu apa yang ditemukan. Memulihkan hasilnya termasuk dalam Premium. Kalau kamu hanya butuh dokumen atau audio, pemindaian cepat <strong>Dokumen</strong> dan <strong>Audio</strong> di tab Beranda bisa memulihkan di versi gratis, setelah iklan singkat.</p>
+  <GuideCta campaign={campaign} heading="Temukan dokumen dan audio yang terhapus" text="Pemindaian Mendalam mencakup semua jenis file, file yang diganti nama, dan kartu SD. Gratis, offline, tanpa root." />
+
+  <h2 id="renamed">5. File yang disimpan dengan nama salah</h2>
+  <p>Beberapa aplikasi menyimpan file dengan nama aneh atau tanpa ekstensi, misalnya pesan suara bernama <code>1702934.tmp</code>. Penjelajah file biasa tidak mengenalinya. Dengan <strong>File yang diganti nama</strong> aktif, Pemindaian Mendalam membuka file seperti itu untuk melihat isinya, jadi dokumen atau rekaman tidak terlewat hanya karena namanya.</p>
+
+  <h2 id="limits">6. Yang tidak bisa dipulihkan</h2>
+  <ul>
+    <li><strong>File yang tertimpa.</strong> Begitu ruangnya dipakai ulang, file itu hilang bagi aplikasi mana pun.</li>
+    <li><strong>Pesan, kontak, dan riwayat panggilan.</strong> Ini bukan file yang bisa dicari lewat pemindaian. Gunakan cadangan aplikasinya atau akun Google kamu.</li>
+    <li><strong>File yang hanya ada di cloud.</strong> Cek tempat sampah layanannya; pemindaian HP tidak bisa melihatnya.</li>
+  </ul>
+  <p>Agar penghapusan berikutnya cepat ketahuan, aktifkan <strong>pemindaian mingguan</strong> di tab Mendalam. Fitur ini memberi tahu kamu saat ada foto, video, atau audio yang baru terhapus.</p>
+</GuideLayout>

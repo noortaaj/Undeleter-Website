@@ -1,0 +1,89 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideCta from '../../components/GuideCta.astro';
+import { lurl } from '../../i18n';
+
+const slug = 'check-recently-deleted-first';
+const campaign = `guide-${slug}`;
+const L = (p: string) => lurl('id', p);
+
+const places: [string, string, string][] = [
+  ['Aplikasi galeri', 'Menu atau Album, lalu Baru saja dihapus, Sampah, atau Recycle Bin', 'Sering 30 hari; album biasanya menampilkan sisa hari'],
+  ['Galeri Samsung', 'Menu (tiga garis), lalu Sampah', '30 hari'],
+  ['Google Foto', 'Koleksi atau Galeri, lalu Sampah', 'Tertera di setiap item; saat ini hingga 30 hari'],
+  ['Files by Google', 'Menu, lalu Sampah', '30 hari'],
+  ['File Saya (Samsung)', 'Menu, lalu Sampah', 'Tertera di aplikasi'],
+  ['OneDrive, Dropbox, Google Drive', 'Aplikasi atau situsnya, lalu Sampah', 'Tergantung layanan dan paketmu'],
+];
+---
+<GuideLayout
+  slug={slug}
+  quickAnswer="Sebelum memasang apa pun, buka album Baru saja dihapus atau Sampah di galeri, Sampah di Google Foto, dan Sampah di pengelola file. Sebagian besar HP menyimpan foto dan file yang terhapus di sana sekitar 30 hari, dan memulihkannya cukup sekali ketuk."
+  toc={[
+    ['why', 'Kenapa hampir tidak ada yang langsung terhapus permanen'],
+    ['where', 'Tempat yang perlu dicek di HP'],
+    ['restore', 'Cara memulihkan dari tempat sampah'],
+    ['empty', 'Kalau tempat sampahnya kosong'],
+    ['later', 'Buat kesalahan berikutnya mudah dibatalkan'],
+  ]}
+  faq={[
+    { q: 'Di mana Baru saja dihapus di Android?', a: 'Tergantung aplikasi galeri kamu. Cari di menu atau tab Album sebuah folder bernama Baru saja dihapus, Sampah, atau Recycle Bin. Di Google Foto, ada di Koleksi, lalu Sampah.' },
+    { q: 'Berapa lama Android menyimpan foto yang terhapus di tempat sampah?', a: 'Biasanya sekitar 30 hari, tapi tiap aplikasi punya aturan sendiri. Layar tempat sampah biasanya menampilkan sisa hari setiap item sebelum terhapus permanen.' },
+    { q: 'Saya sudah mengosongkan tempat sampah. Apakah foto masih bisa kembali?', a: 'Mungkin, kalau ruangnya di HP belum dipakai ulang. Berhenti mengambil foto dan pindai HP dengan aplikasi pemulihan secepat mungkin.' },
+  ]}
+>
+  <p>Begitu kamu mengetuk Hapus, foto itu seperti langsung hilang. Biasanya tidak. Hampir semua HP Android dan aplikasi foto memindahkan item yang dihapus ke tempat sampah dulu dan menyimpannya di sana berminggu-minggu. Mengeceknya cuma dua menit dan tidak perlu memasang apa pun.</p>
+
+  <h2 id="why">1. Kenapa hampir tidak ada yang langsung terhapus permanen</h2>
+  <p>HP dan aplikasi tahu orang sering salah hapus, jadi mereka menambahkan jaring pengaman. Sejak Android 11, sistem sendiri bisa menyimpan media yang dihapus di tempat sampah, dan aplikasi galeri, Google Foto, serta pengelola file masing-masing punya tempat sampah sendiri. Masalahnya: tiap tempat sampah punya nama dan batas waktu yang berbeda.</p>
+
+  <h2 id="where">2. Tempat yang perlu dicek di HP</h2>
+  <p>Cek dengan urutan ini. Nama menu sedikit berbeda tergantung merek HP dan versi aplikasi.</p>
+  <div class="table-scroll not-prose">
+    <table class="w-full border-collapse text-sm">
+      <thead>
+        <tr>
+          <th class="border border-outline bg-surface-variant px-3 py-2 text-start">Tempat</th>
+          <th class="border border-outline bg-surface-variant px-3 py-2 text-start">Cara membuka</th>
+          <th class="border border-outline bg-surface-variant px-3 py-2 text-start">Berapa lama disimpan</th>
+        </tr>
+      </thead>
+      <tbody>
+        {places.map(([w, h, t]) => (
+          <tr><td class="border border-outline px-3 py-2 font-semibold">{w}</td><td class="border border-outline px-3 py-2">{h}</td><td class="border border-outline px-3 py-2">{t}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>Batas waktu kadang berubah (Google Foto memperpendek Sampah-nya pada 2026), jadi percayai hitungan hari di tempat sampah daripada daftar mana pun, termasuk daftar ini.</p>
+  <p>Cek juga:</p>
+  <ul>
+    <li><strong>Chat asal foto itu</strong>, kalau seseorang mengirimkannya ke kamu atau kamu mengirimkannya ke orang lain.</li>
+    <li><strong>Perangkat lain</strong> yang masuk ke akun cloud yang sama, misalnya tablet atau komputer.</li>
+  </ul>
+
+  <h2 id="restore">3. Cara memulihkan dari tempat sampah</h2>
+  <ol>
+    <li>Buka tempat sampah.</li>
+    <li>Tekan lama foto atau file untuk memilihnya. Pilih yang lain kalau perlu.</li>
+    <li>Ketuk <strong>Pulihkan</strong>. Item kembali ke tempat semula, biasanya album atau folder aslinya.</li>
+  </ol>
+  <p>Selama di sana, jangan ketuk <strong>Kosongkan</strong> atau <strong>Hapus permanen</strong>.</p>
+
+  <h2 id="empty">4. Kalau tempat sampahnya kosong</h2>
+  <p>Kalau item tidak ada di tempat sampah mana pun, mungkin masih ada di penyimpanan HP sampai ada data baru yang disimpan di atasnya. Sekarang kecepatan penting:</p>
+  <ol>
+    <li>Berhenti mengambil foto dan merekam video, dan jeda unduhan serta pembaruan.</li>
+    <li>Pindai HP dengan aplikasi pemulihan. Undeleter mencari di tempat sampah sistem, tempat sampah yang ditinggalkan aplikasi lain, folder tersembunyi, dan salinan pratinjau, tanpa root.</li>
+    <li>Lihat apa yang ditemukan dan pulihkan yang kamu perlukan.</li>
+  </ol>
+  <GuideCta campaign={campaign} heading="Tempat sampah kosong? Pindai HP kamu" text="Undeleter memeriksa tempat yang tidak ditampilkan tempat sampah. Gratis diunduh dan untuk memindai." />
+  <p>Langkah lengkapnya ada di <a href={L('/guides/recover-deleted-photos-android-no-root/')}>Cara memulihkan foto yang terhapus di Android tanpa root</a>.</p>
+
+  <h2 id="later">5. Buat kesalahan berikutnya mudah dibatalkan</h2>
+  <ul>
+    <li><strong>Biarkan tempat sampah tetap aktif.</strong> Beberapa galeri membolehkan Sampah dimatikan di setelan. Biarkan tetap aktif.</li>
+    <li><strong>Cadangkan foto</strong> ke layanan cloud.</li>
+    <li><strong>Aktifkan <a href={L('/features/photo-guard/')}>Photo Guard</a></strong> di Undeleter. Fitur ini menyimpan salinan pribadi setiap foto baru, jadi bahkan foto yang sudah dihapus dari semua tempat sampah tetap bisa dipulihkan selama salinannya ada.</li>
+  </ul>
+</GuideLayout>

@@ -1,0 +1,99 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideCta from '../../components/GuideCta.astro';
+import PhoneShot from '../../components/PhoneShot.astro';
+import { shotsFor } from '../../lib/shots';
+import { SITE } from '../../lib/site';
+import { lurl } from '../../i18n';
+
+const slug = 'recover-deleted-photos-android-no-root';
+const campaign = `guide-${slug}`;
+const L = (p: string) => lurl('fr', p);
+const SHOTS = shotsFor('fr');
+---
+<GuideLayout
+  slug={slug}
+  quickAnswer="Vérifiez d’abord l’album Supprimés récemment ou la Corbeille de votre galerie et la Corbeille de Google Photos : la plupart des photos supprimées y sont encore. Sinon, arrêtez de prendre des photos et analysez le téléphone avec une appli de récupération qui fonctionne sans root, comme Undeleter. Elle retrouve les photos restées dans les corbeilles, les dossiers d’applis, les dossiers cachés et les copies d’aperçu."
+  toc={[
+    ['stop', 'N’utilisez plus l’appareil photo pour l’instant'],
+    ['trash', 'Vérifiez d’abord les corbeilles'],
+    ['other-copies', 'Cherchez d’autres copies'],
+    ['scan', 'Analysez votre téléphone sans root'],
+    ['expect', 'À quoi s’attendre d’une analyse'],
+    ['prevent', 'Ne perdez plus jamais une nouvelle photo'],
+  ]}
+  faq={[
+    { q: 'Peut-on récupérer des photos supprimées sur Android sans root ?', a: 'Souvent, oui. Beaucoup de photos supprimées sont encore dans une corbeille, dans le dossier d’une autre appli ou dans les copies d’aperçu du téléphone, et une appli peut y accéder sans root. Les photos dont l’espace a été écrasé ne peuvent être récupérées par aucune appli, avec ou sans root.' },
+    { q: 'Combien de temps les photos supprimées restent-elles sur un téléphone Android ?', a: 'Dans la corbeille de la galerie ou de Google Photos, en général jusqu’à 30 jours ; l’écran de la corbeille indique les jours restants pour chaque élément. Ensuite, la photo ne reste dans le stockage que jusqu’à ce qu’Android réutilise son espace, ce qui peut prendre des minutes ou des semaines selon votre usage.' },
+    { q: 'Pourquoi n’ai-je récupéré qu’une petite version de ma photo ?', a: 'Quand le fichier d’origine a disparu, une appli de récupération trouve parfois encore la petite copie que votre téléphone gardait pour les aperçus. C’est mieux que rien, mais ce n’est pas la pleine résolution. Undeleter affiche la résolution de chaque résultat pour que vous le sachiez.' },
+    { q: 'Faut-il un ordinateur pour récupérer des photos supprimées ?', a: 'Non. Vous pouvez vérifier les corbeilles et lancer une analyse avec une appli directement sur le téléphone.' },
+  ]}
+>
+  <p>Supprimer la mauvaise photo est l’une des erreurs les plus courantes sur un téléphone, et la bonne nouvelle, c’est qu’une photo supprimée n’a souvent pas encore vraiment disparu. Ce guide vous fait d’abord passer par les endroits gratuits à vérifier, puis explique comment analyser votre téléphone sans le rooter, et ce que vous pouvez honnêtement en attendre.</p>
+
+  <h2 id="stop">1. N’utilisez plus l’appareil photo pour l’instant</h2>
+  <p>Quand un fichier est supprimé, Android marque son espace comme libre. Les données de la photo restent là jusqu’à ce que quelque chose de nouveau soit enregistré par-dessus. Chaque nouvelle photo, vidéo, téléchargement ou mise à jour d’appli pourrait l’écraser.</p>
+  <ul>
+    <li>Ne prenez pas de nouvelles photos ni vidéos avant d’avoir terminé.</li>
+    <li>Évitez les gros téléchargements et les mises à jour d’applis.</li>
+    <li>Ne réinitialisez pas le téléphone. Après une réinitialisation, la récupération est quasi impossible.</li>
+  </ul>
+
+  <h2 id="trash">2. Vérifiez d’abord les corbeilles</h2>
+  <p>La plupart des téléphones et applis photo ne suppriment pas une photo tout de suite. Ils la déplacent un temps dans une corbeille. Vérifier prend deux minutes et ne coûte rien :</p>
+  <ul>
+    <li><strong>Votre appli de galerie.</strong> Cherchez un album appelé <em>Supprimés récemment</em>, <em>Corbeille</em> ou <em>Recycle Bin</em>. Sur les téléphones Samsung, il est dans le menu de la Galerie ; voir le <a href={L('/guides/recover-deleted-photos-samsung/')}>guide Samsung</a>.</li>
+    <li><strong>Google Photos.</strong> Ouvrez <em>Collections</em> (ou <em>Bibliothèque</em>), puis <em>Corbeille</em>. Chaque élément indique combien de jours il lui reste avant sa suppression définitive.</li>
+    <li><strong>Votre gestionnaire de fichiers.</strong> Files by Google et beaucoup d’autres ont leur propre Corbeille, qui garde les fichiers 30 jours.</li>
+  </ul>
+  <p>Si la photo y est, sélectionnez-la et touchez <strong>Restaurer</strong>. C’est fini. Une liste plus complète se trouve dans <a href={L('/guides/check-recently-deleted-first/')}>Vérifiez d’abord ces corbeilles</a>.</p>
+
+  <h2 id="other-copies">3. Cherchez d’autres copies</h2>
+  <p>Avant d’analyser, demandez-vous où la photo pourrait encore se trouver :</p>
+  <ul>
+    <li><strong>Sauvegarde dans le cloud.</strong> Si la sauvegarde Google Photos, OneDrive ou d’un autre service était activée, la photo est peut-être encore dans le cloud même si elle a quitté le téléphone. Vérifiez le site ou l’appli du service, et sa corbeille.</li>
+    <li><strong>Discussions.</strong> Si vous avez envoyé ou reçu la photo dans une messagerie, ouvrez la conversation ; elle y est peut-être encore, prête à être enregistrée.</li>
+    <li><strong>Autres personnes et appareils.</strong> Quelqu’un présent sur la photo, une tablette ou un ordinateur synchronisé en a peut-être une copie.</li>
+  </ul>
+
+  <h2 id="scan">4. Analysez votre téléphone sans root</h2>
+  <p>Si la photo n’est dans aucune corbeille ni sauvegarde, une appli de récupération peut chercher ce qui reste sur le téléphone. Inutile de le rooter. Le root est risqué, peut annuler la garantie et n’est pas nécessaire pour atteindre les endroits où les photos supprimées restent le plus souvent :</p>
+  <ul>
+    <li>la corbeille du système et les corbeilles que d’autres applis gardent sur votre stockage,</li>
+    <li>les fichiers et dossiers cachés que votre galerie n’affiche pas,</li>
+    <li>les copies plus petites que votre téléphone garde pour afficher les aperçus.</li>
+  </ul>
+
+  <h3>Analyser avec Undeleter</h3>
+  <div class="not-prose my-6 grid items-start gap-6 sm:grid-cols-[1fr_12rem]">
+    <ol class="list-decimal space-y-2 ps-6">
+      <li>Installez <strong>Undeleter</strong> depuis Google Play.</li>
+      <li>Ouvrez-le et touchez <strong>Photos</strong>. Autorisez l’accès au stockage quand il le demande ; l’appli en a besoin pour analyser votre téléphone.</li>
+      <li>Gardez l’appli ouverte pendant l’analyse. Elle lit la corbeille du système, cherche dans les corbeilles, indexe votre galerie et cherche les médias cachés.</li>
+      <li>Parcourez les résultats. Chaque photo affiche sa résolution et sa taille. Ouvrez n’importe quelle photo pour la vérifier.</li>
+      <li>Sélectionnez les photos voulues et touchez <strong>Restaurer</strong>. Elles sont enregistrées à nouveau sur votre téléphone, regroupées dans <strong>Récupérés</strong>.</li>
+    </ol>
+    <div class="mx-auto w-full max-w-[12rem]">
+      <PhoneShot src={SHOTS.preview} alt="Récupération de photos dans Undeleter, avec des photos supprimées trouvées dans les corbeilles et les dossiers d’applis, prêtes à restaurer" />
+    </div>
+  </div>
+  <p>Undeleter fonctionne sur Android 7 et plus, ne demande aucun compte et analyse hors ligne : vos photos ne quittent jamais votre téléphone. L’appli est gratuite à télécharger et pour analyser, et vous pouvez restaurer après une courte publicité ou avec Premium.</p>
+  <GuideCta campaign={campaign} heading="Cherchez vos photos supprimées maintenant" />
+  <p>Si l’analyse rapide ne la trouve pas, l’<a href={L('/features/deep-scan/')}>analyse approfondie</a> va plus loin, y compris les fichiers enregistrés sous un mauvais nom et les cartes SD. L’analyse approfondie est gratuite ; la restauration de ses résultats fait partie de Premium.</p>
+
+  <h2 id="expect">5. À quoi s’attendre d’une analyse</h2>
+  <p>Nous préférons être honnêtes plutôt que de trop promettre :</p>
+  <ul>
+    <li><strong>Les photos supprimées récemment</strong> ont les meilleures chances, surtout si vous avez peu utilisé le téléphone depuis.</li>
+    <li><strong>Certains résultats sont de petites copies d’aperçu</strong>, pas la photo complète. Vérifiez la résolution avant de restaurer.</li>
+    <li><strong>Les photos écrasées ne reviennent pas.</strong> Si l’espace a été réutilisé, aucune appli ne peut récupérer la photo, quoi qu’elle promette.</li>
+    <li><strong>Les photos d’il y a longtemps ou d’avant une réinitialisation</strong> ont très peu de chances d’apparaître.</li>
+  </ul>
+
+  <h2 id="prevent">6. Ne perdez plus jamais une nouvelle photo</h2>
+  <p>Deux choses évitent que cela vous arrive deux fois :</p>
+  <ul>
+    <li><strong>Activez la sauvegarde dans le cloud</strong> de vos photos, pour qu’une copie existe hors du téléphone.</li>
+    <li><strong>Activez <a href={L('/features/photo-guard/')}>Photo Guard</a></strong> dans Undeleter (onglet Protéger). Il garde sur votre téléphone une copie privée de chaque nouvelle photo pendant {SITE.photoGuardDaysFree} jours ({SITE.photoGuardDaysPremium} avec Premium) : si l’une est supprimée de la galerie, vous la restaurez en quelques secondes.</li>
+  </ul>
+</GuideLayout>

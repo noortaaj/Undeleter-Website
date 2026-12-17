@@ -1,0 +1,99 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideCta from '../../components/GuideCta.astro';
+import PhoneShot from '../../components/PhoneShot.astro';
+import { shotsFor } from '../../lib/shots';
+import { SITE } from '../../lib/site';
+import { lurl } from '../../i18n';
+
+const slug = 'recover-deleted-photos-android-no-root';
+const campaign = `guide-${slug}`;
+const L = (p: string) => lurl('es', p);
+const SHOTS = shotsFor('es');
+---
+<GuideLayout
+  slug={slug}
+  quickAnswer="Primero revisa el álbum Eliminados recientemente o la Papelera de tu galería y la Papelera de Google Fotos: la mayoría de las fotos borradas siguen ahí. Si no están, deja de hacer fotos y analiza el móvil con una app de recuperación que funcione sin root, como Undeleter. Encuentra fotos que quedan en papeleras, carpetas de apps, carpetas ocultas y copias de vista previa."
+  toc={[
+    ['stop', 'Deja de usar la cámara por ahora'],
+    ['trash', 'Revisa primero las papeleras'],
+    ['other-copies', 'Busca otras copias'],
+    ['scan', 'Analiza tu móvil sin root'],
+    ['expect', 'Qué esperar de un análisis'],
+    ['prevent', 'No vuelvas a perder una foto nueva'],
+  ]}
+  faq={[
+    { q: '¿Se pueden recuperar fotos borradas en Android sin root?', a: 'A menudo sí. Muchas fotos borradas siguen en una papelera, en la carpeta de otra app o en las copias de vista previa del móvil, y una app puede llegar a ellas sin root. Las fotos cuyo espacio se ha sobrescrito no las puede recuperar ninguna app, con o sin root.' },
+    { q: '¿Cuánto tiempo se quedan las fotos borradas en un móvil Android?', a: 'En la papelera de la galería o de Google Fotos, normalmente hasta 30 días; la pantalla de la papelera muestra los días que le quedan a cada elemento. Después, la foto solo sigue en el almacenamiento hasta que Android reutiliza su espacio, lo que puede tardar minutos o semanas según cuánto uses el móvil.' },
+    { q: '¿Por qué solo he recuperado una versión pequeña de mi foto?', a: 'Cuando el archivo original ya no está, una app de recuperación a veces todavía encuentra la copia pequeña que tu móvil guardó para mostrar vistas previas. Es mejor que nada, pero no tiene la resolución completa. Undeleter muestra la resolución de cada resultado para que lo sepas.' },
+    { q: '¿Necesito un ordenador para recuperar fotos borradas?', a: 'No. Puedes revisar las papeleras y analizar con una app desde el propio móvil.' },
+  ]}
+>
+  <p>Borrar la foto equivocada es uno de los errores más comunes con el móvil, y la buena noticia es que una foto borrada a menudo todavía no ha desaparecido del todo. Esta guía te lleva primero por los lugares gratuitos que conviene revisar, luego explica cómo analizar el móvil en busca de fotos borradas sin rootearlo, y qué puedes esperar de verdad.</p>
+
+  <h2 id="stop">1. Deja de usar la cámara por ahora</h2>
+  <p>Cuando se borra un archivo, Android marca su espacio como libre. Los datos de la foto siguen ahí hasta que se guarda algo nuevo encima. Cada foto, video, descarga o actualización de una app nueva podría ser lo que la sobrescriba.</p>
+  <ul>
+    <li>No hagas fotos ni videos nuevos hasta que hayas terminado.</li>
+    <li>Evita las descargas grandes y las actualizaciones de apps.</li>
+    <li>No restablezcas el móvil a los ajustes de fábrica. Un restablecimiento hace que la recuperación sea casi imposible.</li>
+  </ul>
+
+  <h2 id="trash">2. Revisa primero las papeleras</h2>
+  <p>La mayoría de los móviles y apps de fotos no borran una foto al momento. La mueven a una papelera durante un tiempo. Comprobarlo lleva dos minutos y no cuesta nada:</p>
+  <ul>
+    <li><strong>Tu app de galería.</strong> Busca un álbum llamado <em>Eliminados recientemente</em>, <em>Papelera</em> o <em>Papelera de reciclaje</em>. En los móviles Samsung está en el menú de la Galería; mira la <a href={L('/guides/recover-deleted-photos-samsung/')}>guía para Samsung</a>.</li>
+    <li><strong>Google Fotos.</strong> Abre <em>Colecciones</em> (o <em>Biblioteca</em>) y luego <em>Papelera</em>. Cada elemento muestra cuántos días le quedan antes de borrarse para siempre.</li>
+    <li><strong>Tu gestor de archivos.</strong> Files de Google y muchos otros gestores tienen su propia Papelera, que guarda los archivos 30 días.</li>
+  </ul>
+  <p>Si la foto está ahí, selecciónala y toca <strong>Restaurar</strong>. Listo. Tienes una lista más larga de lugares en <a href={L('/guides/check-recently-deleted-first/')}>Revisa primero estas papeleras</a>.</p>
+
+  <h2 id="other-copies">3. Busca otras copias</h2>
+  <p>Antes de analizar, piensa dónde más podría estar la foto:</p>
+  <ul>
+    <li><strong>Copia en la nube.</strong> Si tenías activada la copia de seguridad en Google Fotos, OneDrive u otro servicio, la foto puede seguir en la nube aunque ya no esté en el móvil. Revisa la web o la app del servicio, y también su papelera.</li>
+    <li><strong>Chats.</strong> Si enviaste o recibiste la foto en una app de mensajería, abre ese chat; puede que la foto siga ahí para guardarla de nuevo.</li>
+    <li><strong>Otras personas y dispositivos.</strong> Un amigo que sale en la foto, una tableta o un ordenador que sincronizaste pueden tener una copia.</li>
+  </ul>
+
+  <h2 id="scan">4. Analiza tu móvil sin root</h2>
+  <p>Si la foto no está en ninguna papelera ni copia de seguridad, una app de recuperación puede buscar lo que todavía queda en el móvil. No necesitas rootearlo. El root es arriesgado, puede anular la garantía y no hace falta para llegar a los lugares donde más a menudo quedan las fotos borradas:</p>
+  <ul>
+    <li>la papelera del sistema y las papeleras que otras apps guardan en tu almacenamiento,</li>
+    <li>archivos y carpetas ocultos que tu galería no muestra,</li>
+    <li>las copias más pequeñas que tu móvil guarda para mostrar las vistas previas.</li>
+  </ul>
+
+  <h3>Cómo analizar con Undeleter</h3>
+  <div class="not-prose my-6 grid items-start gap-6 sm:grid-cols-[1fr_12rem]">
+    <ol class="list-decimal space-y-2 ps-6">
+      <li>Instala <strong>Undeleter</strong> desde Google Play.</li>
+      <li>Ábrelo y toca <strong>Fotos</strong>. Permite el acceso al almacenamiento cuando te lo pida; la app lo necesita para revisar tu móvil.</li>
+      <li>Deja la app abierta mientras analiza. Lee la papelera del sistema, busca en las papeleras, indexa tu galería y busca archivos ocultos.</li>
+      <li>Revisa los resultados. Cada foto muestra su resolución y su tamaño. Abre cualquier foto para comprobarla.</li>
+      <li>Selecciona las fotos que quieras y toca <strong>Restaurar</strong>. Se guardan de nuevo en tu móvil, todas juntas en <strong>Recuperados</strong>.</li>
+    </ol>
+    <div class="mx-auto w-full max-w-[12rem]">
+      <PhoneShot src={SHOTS.preview} alt="Recuperación de fotos de Undeleter con fotos borradas encontradas en papeleras y carpetas de apps, listas para restaurar" />
+    </div>
+  </div>
+  <p>Undeleter funciona en Android 7 y versiones posteriores, no necesita cuenta y analiza sin conexión: tus fotos nunca salen de tu móvil. La app es gratis para descargar y analizar, y puedes restaurar tras un anuncio breve o con Premium.</p>
+  <GuideCta campaign={campaign} heading="Busca tus fotos borradas ahora" />
+  <p>Si el análisis rápido no la encuentra, el <a href={L('/features/deep-scan/')}>análisis profundo</a> busca más allá, incluidos archivos guardados con un nombre equivocado y tarjetas SD. El análisis profundo es gratis; restaurar sus resultados forma parte de Premium.</p>
+
+  <h2 id="expect">5. Qué esperar de un análisis</h2>
+  <p>Preferimos ser sinceros antes que prometer demasiado:</p>
+  <ul>
+    <li><strong>Las fotos borradas hace poco</strong> tienen más posibilidades, sobre todo si no has usado mucho el móvil desde entonces.</li>
+    <li><strong>Algunos resultados son copias pequeñas de vista previa</strong>, no la foto completa. Mira la resolución antes de restaurar.</li>
+    <li><strong>Las fotos sobrescritas no pueden volver.</strong> Si el espacio se ha reutilizado, ninguna app puede recuperar la foto, diga lo que diga.</li>
+    <li><strong>Las fotos de hace mucho tiempo o de antes de un restablecimiento</strong> es muy poco probable que aparezcan.</li>
+  </ul>
+
+  <h2 id="prevent">6. No vuelvas a perder una foto nueva</h2>
+  <p>Dos cosas evitan que esto te pase dos veces:</p>
+  <ul>
+    <li><strong>Activa la copia de seguridad en la nube</strong> de tus fotos, para que exista una copia fuera del móvil.</li>
+    <li><strong>Activa <a href={L('/features/photo-guard/')}>Photo Guard</a></strong> en Undeleter (la pestaña Proteger). Guarda en tu móvil una copia privada de cada foto nueva durante {SITE.photoGuardDaysFree} días ({SITE.photoGuardDaysPremium} con Premium), así que si una se borra de tu galería, puedes restaurarla en segundos.</li>
+  </ul>
+</GuideLayout>

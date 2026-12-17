@@ -1,0 +1,70 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideCta from '../../components/GuideCta.astro';
+import { lurl } from '../../i18n';
+
+const slug = 'recover-deleted-videos-android';
+const campaign = `guide-${slug}`;
+const L = (p: string) => lurl('id', p);
+---
+<GuideLayout
+  slug={slug}
+  quickAnswer="Segera berhenti merekam dan mengunduh, karena video cepat tertimpa. Lalu cek tempat sampah galeri, Sampah di Google Foto, dan Sampah di pengelola file. Kalau videonya tidak ada, pindai HP dengan aplikasi pemulihan seperti Undeleter, putar yang ditemukan, dan pulihkan video yang kamu butuhkan."
+  toc={[
+    ['why-fast', 'Kenapa video harus cepat ditangani'],
+    ['trash', 'Cek tempat sampah'],
+    ['cloud', 'Cek cadangan dan chat'],
+    ['scan', 'Pindai HP untuk mencari video yang terhapus'],
+    ['sd', 'Video di kartu SD'],
+    ['partial', 'Kalau video tidak bisa diputar'],
+  ]}
+  faq={[
+    { q: 'Bisakah memulihkan video yang terhapus di Android?', a: 'Sering bisa, kalau masih ada di tempat sampah atau ruangnya di HP belum dipakai ulang. Pindai secepat mungkin: video berukuran besar, jadi file baru menimpa ruangnya lebih cepat daripada foto.' },
+    { q: 'Ke mana video yang terhapus di Android pergi?', a: 'Biasanya ke tempat sampah dulu: album Baru saja dihapus atau Sampah di galeri, Sampah di Google Foto, atau Sampah di pengelola file. Setelah itu, video hanya tetap di penyimpanan sampai ada data baru yang disimpan di atasnya.' },
+    { q: 'Bisakah menonton video yang dipulihkan sebelum menyimpannya?', a: 'Di Undeleter, bisa. Kamu bisa memutar setiap video di hasil sebelum memulihkannya.' },
+    { q: 'Kenapa video yang saya pulihkan tidak bisa diputar?', a: 'Kalau sebagian video tertimpa sebelum kamu memindai, file-nya bisa tidak lengkap. Tidak ada aplikasi yang bisa membangun ulang bagian yang hilang; karena itu memindai lebih awal sangat penting.' },
+  ]}
+>
+  <p>Salah menghapus klip, atau ikut terhapus saat bersih-bersih penyimpanan? Video sering bisa dipulihkan, tapi kamu harus bergerak lebih cepat daripada dengan foto. Panduan ini menjelaskan alasannya, tempat yang perlu dicek dulu, dan cara memindai HP untuk mencari video yang terhapus dan tersembunyi.</p>
+
+  <h2 id="why-fast">1. Kenapa video harus cepat ditangani</h2>
+  <p>File yang terhapus tetap ada di penyimpanan sampai Android memakai ulang ruangnya. Video memakan banyak ruang, jadi jauh lebih mungkin tertimpa sebagian oleh file berikutnya. Sampai video itu kembali:</p>
+  <ul>
+    <li>jangan merekam video baru atau mengambil foto beruntun,</li>
+    <li>jeda unduhan besar, peta offline, dan pembaruan aplikasi,</li>
+    <li>jangan memindahkan file besar atau mereset HP.</li>
+  </ul>
+
+  <h2 id="trash">2. Cek tempat sampah</h2>
+  <p>Sebagian besar video yang terhapus masuk ke tempat sampah dulu, dan dari sana bisa dipulihkan dengan sekali ketuk:</p>
+  <ul>
+    <li><strong>Galeri:</strong> album <em>Baru saja dihapus</em>, <em>Sampah</em>, atau <em>Recycle Bin</em>.</li>
+    <li><strong>Google Foto:</strong> <em>Koleksi</em>, lalu <em>Sampah</em>. Setiap item menampilkan sisa hari.</li>
+    <li><strong>Pengelola file:</strong> Files by Google dan File Saya di Samsung punya tempat sampah sendiri.</li>
+    <li><strong>Aplikasi edit video</strong> sering menyimpan draf dan hasil ekspor di folder atau proyeknya sendiri.</li>
+  </ul>
+  <p>Lihat <a href={L('/guides/check-recently-deleted-first/')}>semua tempat sampah yang perlu dicek</a> untuk tahu letak masing-masing.</p>
+
+  <h2 id="cloud">3. Cek cadangan dan chat</h2>
+  <p>Kalau video itu dicadangkan, mungkin masih ada di layanan cloud kamu (dan di tempat sampahnya). Kalau kamu membagikannya di chat, mungkin bisa diunduh lagi dari sana. Video yang dikirim orang lain mungkin masih ada di pengirimnya.</p>
+
+  <h2 id="scan">4. Pindai HP untuk mencari video yang terhapus</h2>
+  <p>Kalau semua itu tidak berhasil, pindai HP. Tidak perlu root. Undeleter mencari di tempat sampah sistem, di tempat sampah dan folder tersembunyi yang ditinggalkan aplikasi, dan di folder tersembunyi yang tidak ditampilkan galeri.</p>
+  <ol>
+    <li>Instal <strong>Undeleter</strong> dari Google Play lalu buka.</li>
+    <li>Ketuk <strong>Video</strong> dan izinkan akses penyimpanan.</li>
+    <li>Biarkan aplikasi terbuka sampai pemindaian selesai.</li>
+    <li><strong>Putar</strong> video yang ditemukan untuk mengeceknya.</li>
+    <li>Pilih yang kamu mau dan ketuk <strong>Pulihkan</strong>. Video disimpan lagi ke HP, terkumpul di <strong>Dipulihkan</strong>.</li>
+  </ol>
+  <p>Undeleter menemukan MP4, MOV, 3GP, MKV, dan format umum lainnya. Aplikasi ini bekerja offline dan tidak pernah mengunggah video kamu.</p>
+  <GuideCta campaign={campaign} heading="Cari video yang terhapus sekarang" text="Putar setiap video sebelum memulihkannya. Tanpa root, tanpa akun, dan tidak ada yang diunggah." />
+
+  <h2 id="sd">5. Video di kartu SD</h2>
+  <p>Kalau video ada di kartu memori, gunakan <a href={L('/features/deep-scan/')}>Pemindaian Mendalam</a> dan tambahkan kartunya saat ditanya penyimpanan mana yang akan dipindai. Pemindaian Mendalam juga menemukan video yang disimpan dengan nama salah atau tanpa ekstensi. Memindai gratis; memulihkan hasil Pemindaian Mendalam termasuk dalam Premium.</p>
+  <p>Jangan simpan apa pun yang baru ke kartu sampai selesai dipindai.</p>
+
+  <h2 id="partial">6. Kalau video tidak bisa diputar</h2>
+  <p>Video hasil pemulihan yang berhenti di tengah atau tidak bisa dibuka kemungkinan sudah tertimpa sebagian sebelum dipindai. Sayangnya, tidak ada aplikasi yang bisa membangun ulang bagian yang hilang. Coba salinan lain dulu: cloud, chat, atau orang yang ikut merekam.</p>
+  <p>Untuk ke depannya, aktifkan <a href={L('/features/photo-guard/')}>Photo Guard</a> di tab Lindungi Undeleter, dengan opsi <strong>video</strong> aktif. Fitur ini menyimpan salinan pribadi setiap video baru, jadi video yang terhapus bisa langsung dipulihkan.</p>
+</GuideLayout>

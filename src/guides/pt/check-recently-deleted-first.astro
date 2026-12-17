@@ -1,0 +1,89 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideCta from '../../components/GuideCta.astro';
+import { lurl } from '../../i18n';
+
+const slug = 'check-recently-deleted-first';
+const campaign = `guide-${slug}`;
+const L = (p: string) => lurl('pt', p);
+
+const places: [string, string, string][] = [
+  ['App de galeria', 'Menu ou Álbuns, depois Excluídos recentemente, Lixeira ou Recycle Bin', 'Muitas vezes 30 dias; o álbum costuma mostrar os dias restantes'],
+  ['Galeria Samsung', 'Menu (três linhas), depois Lixeira', '30 dias'],
+  ['Google Fotos', 'Coleções ou Biblioteca, depois Lixeira', 'Aparece em cada item; hoje até 30 dias'],
+  ['Files do Google', 'Menu, depois Lixeira', '30 dias'],
+  ['Meus Arquivos (Samsung)', 'Menu, depois Lixeira', 'Aparece no app'],
+  ['OneDrive, Dropbox, Google Drive', 'O app ou o site, depois Lixeira', 'Depende do serviço e do seu plano'],
+];
+---
+<GuideLayout
+  slug={slug}
+  quickAnswer="Antes de instalar qualquer coisa, abra o álbum Excluídos recentemente ou a Lixeira da galeria, a Lixeira do Google Fotos e a do seu gerenciador de arquivos. A maioria dos celulares guarda ali fotos e arquivos apagados por cerca de 30 dias, e restaurar leva um toque."
+  toc={[
+    ['why', 'Por que quase nada é apagado de vez'],
+    ['where', 'Onde procurar no celular'],
+    ['restore', 'Como restaurar de uma lixeira'],
+    ['empty', 'Se a lixeira estiver vazia'],
+    ['later', 'Deixe o próximo erro fácil de desfazer'],
+  ]}
+  faq={[
+    { q: 'Onde fica Excluídos recentemente no Android?', a: 'Depende do app de galeria. Procure no menu ou na aba Álbuns uma pasta chamada Excluídos recentemente, Lixeira ou Recycle Bin. No Google Fotos, fica em Coleções ou Biblioteca, depois Lixeira.' },
+    { q: 'Por quanto tempo o Android guarda fotos apagadas na lixeira?', a: 'Normalmente uns 30 dias, mas cada app tem sua regra. A tela da lixeira costuma mostrar quantos dias faltam para cada item ser apagado de vez.' },
+    { q: 'Esvaziei a lixeira. Ainda dá para recuperar a foto?', a: 'Talvez, se o espaço dela no celular ainda não tiver sido reutilizado. Pare de tirar fotos e verifique o celular com um app de recuperação o quanto antes.' },
+  ]}
+>
+  <p>No momento em que você toca em Excluir, a foto parece ter sumido. Normalmente não sumiu. Quase todo celular Android e app de fotos move primeiro os itens apagados para uma lixeira e os guarda por semanas. Conferir leva dois minutos e não exige instalar nada.</p>
+
+  <h2 id="why">1. Por que quase nada é apagado de vez</h2>
+  <p>Celulares e apps sabem que as pessoas apagam coisas sem querer, então criaram uma rede de segurança. A partir do Android 11, o próprio sistema pode guardar mídias apagadas em uma lixeira, e galerias, Google Fotos e gerenciadores de arquivos têm cada um a sua. O problema: cada uma tem um nome e um prazo diferentes.</p>
+
+  <h2 id="where">2. Onde procurar no celular</h2>
+  <p>Confira nesta ordem. Os nomes dos menus mudam um pouco conforme a marca e a versão do app.</p>
+  <div class="table-scroll not-prose">
+    <table class="w-full border-collapse text-sm">
+      <thead>
+        <tr>
+          <th class="border border-outline bg-surface-variant px-3 py-2 text-start">Onde</th>
+          <th class="border border-outline bg-surface-variant px-3 py-2 text-start">Como abrir</th>
+          <th class="border border-outline bg-surface-variant px-3 py-2 text-start">Por quanto tempo guarda</th>
+        </tr>
+      </thead>
+      <tbody>
+        {places.map(([w, h, t]) => (
+          <tr><td class="border border-outline px-3 py-2 font-semibold">{w}</td><td class="border border-outline px-3 py-2">{h}</td><td class="border border-outline px-3 py-2">{t}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>Os prazos mudam de vez em quando (o Google Fotos encurtou a Lixeira em 2026), então confie mais na contagem de dias que a lixeira mostra do que em qualquer lista, incluindo esta.</p>
+  <p>Confira também:</p>
+  <ul>
+    <li><strong>A conversa de onde veio a foto</strong>, se alguém enviou para você ou se você enviou para alguém.</li>
+    <li><strong>Outros aparelhos</strong> conectados à mesma conta de nuvem, como um tablet ou computador.</li>
+  </ul>
+
+  <h2 id="restore">3. Como restaurar de uma lixeira</h2>
+  <ol>
+    <li>Abra a lixeira.</li>
+    <li>Toque e segure a foto ou o arquivo para selecionar. Selecione outros se precisar.</li>
+    <li>Toque em <strong>Restaurar</strong>. O item volta para onde estava, normalmente o álbum ou a pasta original.</li>
+  </ol>
+  <p>Enquanto estiver lá, não toque em <strong>Esvaziar</strong> nem em <strong>Excluir permanentemente</strong>.</p>
+
+  <h2 id="empty">4. Se a lixeira estiver vazia</h2>
+  <p>Se o item não estiver em nenhuma lixeira, ele pode ainda estar no armazenamento do celular até que algo novo seja salvo por cima. Agora a pressa importa:</p>
+  <ol>
+    <li>Pare de tirar fotos e gravar vídeos, e pause downloads e atualizações.</li>
+    <li>Verifique o celular com um app de recuperação. O Undeleter procura na lixeira do sistema, nas lixeiras deixadas por outros apps, em pastas ocultas e em cópias de prévia, sem root.</li>
+    <li>Veja o que ele encontrar e restaure o que precisar.</li>
+  </ol>
+  <GuideCta campaign={campaign} heading="Lixeira vazia? Verifique o celular" text="O Undeleter confere os lugares que uma lixeira não mostra. Grátis para baixar e verificar." />
+  <p>O passo a passo completo está em <a href={L('/guides/recover-deleted-photos-android-no-root/')}>Como recuperar fotos apagadas no Android sem root</a>.</p>
+
+  <h2 id="later">5. Deixe o próximo erro fácil de desfazer</h2>
+  <ul>
+    <li><strong>Mantenha a lixeira ativada.</strong> Algumas galerias deixam desativar a Lixeira nas configurações. Deixe ativada.</li>
+    <li><strong>Faça backup das fotos</strong> em um serviço de nuvem.</li>
+    <li><strong>Ative o <a href={L('/features/photo-guard/')}>Photo Guard</a></strong> no Undeleter. Ele guarda sua própria cópia privada de cada foto nova, então até uma foto apagada de todas as lixeiras pode ser restaurada enquanto a cópia existir.</li>
+  </ul>
+</GuideLayout>

@@ -1,0 +1,71 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideCta from '../../components/GuideCta.astro';
+import { lurl } from '../../i18n';
+
+const slug = 'recover-deleted-photos-samsung';
+const campaign = `guide-${slug}`;
+const L = (p: string) => lurl('pt', p);
+---
+<GuideLayout
+  slug={slug}
+  quickAnswer="Abra o app Galeria, toque no menu (três linhas) e escolha Lixeira: a Samsung guarda ali as fotos apagadas por 30 dias. Depois confira a lixeira do Meus Arquivos, o OneDrive se a sincronização da Galeria estiver ligada, e o Google Fotos. Se a foto não estiver em nenhum deles, verifique o celular com um app de recuperação como o Undeleter."
+  toc={[
+    ['gallery', 'Lixeira da Galeria Samsung'],
+    ['my-files', 'Lixeira do Meus Arquivos'],
+    ['cloud', 'OneDrive e Google Fotos'],
+    ['scan', 'Verifique seu Galaxy'],
+    ['sd', 'Fotos em um cartão microSD'],
+    ['prevent', 'Evite que aconteça de novo'],
+  ]}
+  faq={[
+    { q: 'Por quanto tempo a Samsung guarda as fotos apagadas?', a: 'As fotos apagadas na Galeria Samsung ficam na Lixeira por 30 dias e depois são apagadas de vez.' },
+    { q: 'Onde fica a Lixeira no celular Samsung?', a: 'No app Galeria: toque no ícone de menu (três linhas) e depois em Lixeira. O Meus Arquivos também tem sua própria lixeira no menu.' },
+    { q: 'Dá para recuperar fotos depois de esvaziar a Lixeira da Samsung?', a: 'Às vezes. Confira o OneDrive e o Google Fotos se algum deles fazia backup, depois verifique o celular com um app de recuperação o quanto antes, antes que fotos novas substituam o espaço.' },
+    { q: 'Preciso de root para recuperar fotos em um Galaxy?', a: 'Não. O Undeleter funciona sem root em celulares Samsung Galaxy com Android 7 ou superior.' },
+  ]}
+>
+  <p>Os celulares Samsung Galaxy têm mais redes de segurança que a maioria, mas elas ficam espalhadas por vários apps. Confira nesta ordem antes de tentar qualquer outra coisa.</p>
+
+  <h2 id="gallery">1. Lixeira da Galeria Samsung</h2>
+  <p>Quando você apaga uma foto na Galeria Samsung, ela vai para a Lixeira da Galeria, onde fica por 30 dias.</p>
+  <ol>
+    <li>Abra a <strong>Galeria</strong>.</li>
+    <li>Toque no ícone de <strong>menu</strong> (três linhas).</li>
+    <li>Toque em <strong>Lixeira</strong>. Dependendo do modelo e da versão do software, o nome pode ser um pouco diferente.</li>
+    <li>Toque em <strong>Editar</strong>, selecione as fotos e toque em <strong>Restaurar</strong>.</li>
+  </ol>
+  <p>Se você não vê a Lixeira, ela pode ter sido desativada nas configurações da Galeria. Ative para a próxima vez; ela não devolve fotos apagadas enquanto estava desativada.</p>
+
+  <h2 id="my-files">2. Lixeira do Meus Arquivos</h2>
+  <p>Fotos apagadas pelo app <strong>Meus Arquivos</strong>, e não pela Galeria, podem ir para a lixeira do próprio Meus Arquivos. Abra o Meus Arquivos, toque no menu, depois em <strong>Lixeira</strong>, selecione os itens e restaure.</p>
+
+  <h2 id="cloud">3. OneDrive e Google Fotos</h2>
+  <ul>
+    <li><strong>OneDrive.</strong> Se você ativou a sincronização da Galeria com o OneDrive, a foto pode ainda estar no OneDrive ou na Lixeira dele. Confira o app ou o site do OneDrive.</li>
+    <li><strong>Google Fotos.</strong> Se você também usa o Google Fotos, abra <em>Coleções</em> ou <em>Biblioteca</em>, depois <em>Lixeira</em>. Cada item mostra quantos dias faltam.</li>
+  </ul>
+  <p>Ainda nada? Dê uma olhada também nas <a href={L('/guides/check-recently-deleted-first/')}>outras lixeiras do Android</a>.</p>
+
+  <h2 id="scan">4. Verifique seu Galaxy</h2>
+  <p>Uma foto que saiu de todas as lixeiras pode ainda estar no armazenamento do celular até que algo novo seja salvo por cima. Pare de tirar fotos e verifique:</p>
+  <ol>
+    <li>Instale o <strong>Undeleter</strong> pelo Google Play.</li>
+    <li>Toque em <strong>Fotos</strong> e permita o <strong>acesso a todos os arquivos</strong> quando o Android pedir. O app precisa disso para procurar no armazenamento.</li>
+    <li>Espere a verificação. Ela lê a lixeira do sistema, procura nas lixeiras que os apps deixam e busca mídias ocultas e cópias de prévia.</li>
+    <li>Confira a resolução e o tamanho de cada foto, abra as que quiser e toque em <strong>Restaurar</strong>.</li>
+  </ol>
+  <p>As fotos restauradas são salvas de novo no celular, reunidas em <strong>Recuperados</strong>, que também aparece na Galeria. O Undeleter funciona offline, não precisa de root nem de conta e nunca envia suas fotos.</p>
+  <GuideCta campaign={campaign} heading="Lixeira vazia? Verifique seu Galaxy" />
+
+  <h2 id="sd">5. Fotos em um cartão microSD</h2>
+  <p>Muitos Galaxy salvam as fotos em um cartão de memória. Para essas, use a <a href={L('/features/deep-scan/')}>busca profunda</a> e adicione o cartão quando ela perguntar qual armazenamento verificar. A verificação é grátis; restaurar os resultados faz parte do Premium. Enquanto isso, não salve nada novo no cartão.</p>
+
+  <h2 id="prevent">6. Evite que aconteça de novo</h2>
+  <ul>
+    <li>Mantenha a <strong>Lixeira</strong> da Galeria ativada.</li>
+    <li>Faça backup das fotos com o OneDrive ou o Google Fotos.</li>
+    <li>Ative o <a href={L('/features/photo-guard/')}>Photo Guard</a> na aba Proteger do Undeleter, para que cada foto nova tenha uma cópia privada que você pode restaurar mesmo depois da Lixeira.</li>
+  </ul>
+  <p class="text-sm text-muted">Samsung, Galaxy e One UI são marcas da Samsung Electronics. O Undeleter não é feito pela Samsung nem tem vínculo com ela.</p>
+</GuideLayout>

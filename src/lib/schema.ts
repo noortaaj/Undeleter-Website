@@ -14,19 +14,19 @@ export function organization(siteUrl: string) {
   };
 }
 
-export function website(siteUrl: string) {
+export function website(siteUrl: string, inLanguage: string = SITE.locale) {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     '@id': `${siteUrl}#website`,
     name: SITE.name,
     url: siteUrl,
-    inLanguage: SITE.locale,
+    inLanguage,
     publisher: { '@id': `${siteUrl}#organization` },
   };
 }
 
-export function softwareApplication(siteUrl: string, opts: { description?: string; screenshots?: string[] } = {}) {
+export function softwareApplication(siteUrl: string, opts: { description?: string; screenshots?: string[]; inLanguage?: string } = {}) {
   return {
     '@context': 'https://schema.org',
     '@type': 'MobileApplication',
@@ -38,6 +38,7 @@ export function softwareApplication(siteUrl: string, opts: { description?: strin
     downloadUrl: PLAY_URL,
     installUrl: PLAY_URL,
     url: siteUrl,
+    ...(opts.inLanguage ? { inLanguage: opts.inLanguage } : {}),
     ...(opts.screenshots?.length ? { screenshot: opts.screenshots } : {}),
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     publisher: { '@id': `${siteUrl}#organization` },
@@ -75,11 +76,12 @@ export function breadcrumbs(siteUrl: string, trail: { name: string; path: string
   };
 }
 
-export function article(siteUrl: string, a: { title: string; description: string; path: string; published: string; updated?: string; image?: string }) {
+export function article(siteUrl: string, a: { title: string; description: string; path: string; published: string; updated?: string; image?: string; inLanguage?: string }) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: a.title,
+    ...(a.inLanguage ? { inLanguage: a.inLanguage } : {}),
     description: a.description,
     mainEntityOfPage: new URL(a.path, siteUrl).toString(),
     datePublished: a.published,

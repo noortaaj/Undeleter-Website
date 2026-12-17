@@ -1,0 +1,70 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideCta from '../../components/GuideCta.astro';
+import { lurl } from '../../i18n';
+
+const slug = 'recover-deleted-videos-android';
+const campaign = `guide-${slug}`;
+const L = (p: string) => lurl('it', p);
+---
+<GuideLayout
+  slug={slug}
+  quickAnswer="Smetti subito di registrare e scaricare, perché i video vengono sovrascritti in fretta. Poi controlla il cestino della galleria, il Cestino di Google Foto e quello del gestore di file. Se il video non c’è, scansiona il telefono con un’app di recupero come Undeleter, guarda ciò che trova e ripristina i video che ti servono."
+  toc={[
+    ['why-fast', 'Perché con i video bisogna fare in fretta'],
+    ['trash', 'Controlla i cestini'],
+    ['cloud', 'Controlla backup e chat'],
+    ['scan', 'Scansiona il telefono per trovare i video cancellati'],
+    ['sd', 'Video su una scheda SD'],
+    ['partial', 'Se un video non si riproduce'],
+  ]}
+  faq={[
+    { q: 'Si può recuperare un video cancellato su Android?', a: 'Spesso sì, se è ancora in un cestino o se il suo spazio sul telefono non è stato riutilizzato. Scansiona il prima possibile: i video sono grandi, quindi i nuovi file ne sovrascrivono lo spazio più in fretta che per le foto.' },
+    { q: 'Dove vanno i video cancellati su Android?', a: 'Di solito prima in un cestino: l’album Eliminati di recente o il Cestino della galleria, il Cestino di Google Foto o quello del gestore di file. Dopo, il video resta nella memoria solo finché non ci viene salvato sopra qualcosa di nuovo.' },
+    { q: 'Posso guardare un video recuperato prima di salvarlo?', a: 'In Undeleter sì. Puoi riprodurre ogni video nei risultati prima di ripristinarlo.' },
+    { q: 'Perché il video recuperato non si riproduce?', a: 'Se una parte del video è stata sovrascritta prima della scansione, il file può essere incompleto. Nessuna app può ricostruire la parte mancante; per questo è così importante scansionare presto.' },
+  ]}
+>
+  <p>Hai cancellato la clip sbagliata o ti sei portato via un video facendo pulizia? I video spesso si recuperano, ma bisogna muoversi più in fretta che con le foto. Questa guida spiega perché, dove guardare prima e come scansionare il telefono per trovare video cancellati e nascosti.</p>
+
+  <h2 id="why-fast">1. Perché con i video bisogna fare in fretta</h2>
+  <p>Un file cancellato resta nella memoria finché Android non ne riutilizza lo spazio. Un video occupa molto spazio, quindi è molto più probabile che venga sovrascritto in parte dai prossimi file. Finché non l’hai recuperato:</p>
+  <ul>
+    <li>non registrare nuovi video e non scattare foto a raffica,</li>
+    <li>metti in pausa download grandi, mappe offline e aggiornamenti delle app,</li>
+    <li>non spostare file grandi e non ripristinare il telefono.</li>
+  </ul>
+
+  <h2 id="trash">2. Controlla i cestini</h2>
+  <p>La maggior parte dei video cancellati finisce prima in un cestino, da cui puoi ripristinarli con un tocco:</p>
+  <ul>
+    <li><strong>Galleria:</strong> l’album <em>Eliminati di recente</em>, <em>Cestino</em> o <em>Recycle Bin</em>.</li>
+    <li><strong>Google Foto:</strong> <em>Raccolte</em> o <em>Libreria</em>, poi <em>Cestino</em>. Ogni elemento mostra i giorni rimasti.</li>
+    <li><strong>Gestore di file:</strong> Files di Google e Archivio di Samsung hanno un proprio cestino.</li>
+    <li><strong>Le app di montaggio video</strong> spesso tengono bozze ed esportazioni nelle proprie cartelle o progetti.</li>
+  </ul>
+  <p>Vedi <a href={L('/guides/check-recently-deleted-first/')}>tutti i cestini da controllare</a> per sapere dove si trova ciascuno.</p>
+
+  <h2 id="cloud">3. Controlla backup e chat</h2>
+  <p>Se il video era nel backup, potrebbe essere ancora nel tuo servizio cloud (e nel suo cestino). Se l’hai condiviso in una chat, potresti riuscire a scaricarlo di nuovo da lì. Un video che ti hanno inviato potrebbe averlo ancora chi l’ha mandato.</p>
+
+  <h2 id="scan">4. Scansiona il telefono per trovare i video cancellati</h2>
+  <p>Se niente di tutto questo funziona, scansiona il telefono. Non serve il root. Undeleter cerca nel cestino di sistema, nei cestini e nelle cartelle nascoste lasciate dalle app e nelle cartelle nascoste che la galleria non mostra.</p>
+  <ol>
+    <li>Installa <strong>Undeleter</strong> da Google Play e aprilo.</li>
+    <li>Tocca <strong>Video</strong> e consenti l’accesso alla memoria.</li>
+    <li>Tieni l’app aperta fino alla fine della scansione.</li>
+    <li><strong>Riproduci</strong> i video trovati per controllarli.</li>
+    <li>Seleziona quelli che vuoi e tocca <strong>Ripristina</strong>. Vengono salvati di nuovo sul telefono, raccolti in <strong>Recuperati</strong>.</li>
+  </ol>
+  <p>Undeleter trova MP4, MOV, 3GP, MKV e altri formati comuni. Funziona offline e non carica mai i tuoi video.</p>
+  <GuideCta campaign={campaign} heading="Cerca subito i video cancellati" text="Guarda ogni video prima di ripristinarlo. Senza root, senza account, e non viene caricato niente." />
+
+  <h2 id="sd">5. Video su una scheda SD</h2>
+  <p>Se il video era su una scheda di memoria, usa la <a href={L('/features/deep-scan/')}>scansione approfondita</a> e aggiungi la scheda quando chiede quale memoria scansionare. La scansione approfondita trova anche i video salvati con il nome sbagliato o senza estensione. La scansione è gratuita; il ripristino dei risultati della scansione approfondita fa parte di Premium.</p>
+  <p>Non salvare niente di nuovo sulla scheda finché non l’hai scansionata.</p>
+
+  <h2 id="partial">6. Se un video non si riproduce</h2>
+  <p>Un video recuperato che si interrompe prima o non si apre è stato probabilmente sovrascritto in parte prima della scansione. Purtroppo nessuna app può ricostruire la parte mancante. Prova prima con altre copie: il cloud, una chat o chi ha girato il video con te.</p>
+  <p>Per il futuro, attiva <a href={L('/features/photo-guard/')}>Photo Guard</a> nella scheda Proteggi di Undeleter, con l’opzione <strong>video</strong> attiva. Conserva una copia privata di ogni nuovo video, così uno cancellato si ripristina subito.</p>
+</GuideLayout>

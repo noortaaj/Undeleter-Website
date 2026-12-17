@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import { CONTACT_EMAIL } from '../lib/content';
+import { SITE } from '../lib/site';
+import { langOf, rich, t } from '../i18n';
+
+const lang = langOf(Astro.url);
+const p = t(lang).pages.contact;
+const campaign = 'contact';
+---
+<BaseLayout title={p.title} description={p.description} campaign={campaign}>
+  <section class="brand-glow">
+    <div class="container-ud py-10 md:py-16">
+      <Breadcrumbs trail={[{ path: '/' }, { name: p.crumb, path: '/contact/' }]} />
+      <h1 class="mt-6 text-4xl sm:text-5xl">{p.h1}</h1>
+      <p class="mt-5 max-w-2xl text-lg text-muted">{p.lede}</p>
+    </div>
+  </section>
+
+  <div class="container-ud grid gap-6 py-12 md:grid-cols-2">
+    <div class="card p-6 sm:p-8">
+      <span class="flex size-12 items-center justify-center rounded-2xl bg-accent-tint text-accent"><Icon name="mail" /></span>
+      <h2 class="mt-4 text-2xl">{p.email}</h2>
+      <p class="mt-2"><a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(p.mailSubject)}`} class="text-lg font-semibold break-all">{CONTACT_EMAIL}</a></p>
+      <p class="mt-4 text-sm text-muted">{p.publisher}: {SITE.publisher}</p>
+      <p class="mt-4 text-sm text-muted">{p.refund}</p>
+    </div>
+    <div class="card p-6 sm:p-8">
+      <h2 class="text-2xl">{p.problemH2}</h2>
+      <p class="mt-2 text-muted">{p.helps}</p>
+      <ul class="mt-4 space-y-2">
+        {p.tips.map((tip) => <li class="flex gap-2"><Icon name="check" class="mt-1 size-5 shrink-0 text-accent" /><span>{tip}</span></li>)}
+      </ul>
+      <p class="mt-6 text-sm text-muted">{p.dontSend}</p>
+    </div>
+  </div>
+
+  <div class="container-ud pb-8">
+    <p class="text-muted" set:html={rich(p.moreHtml, lang)} />
+  </div>
+</BaseLayout>

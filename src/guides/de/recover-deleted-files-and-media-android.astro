@@ -1,0 +1,88 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideCta from '../../components/GuideCta.astro';
+import PhoneShot from '../../components/PhoneShot.astro';
+import { shotsFor } from '../../lib/shots';
+import { lurl } from '../../i18n';
+
+const slug = 'recover-deleted-files-and-media-android';
+const campaign = `guide-${slug}`;
+const L = (p: string) => lurl('de', p);
+const SHOTS = shotsFor('de');
+const cell = 'border border-outline px-3 py-2';
+const head = 'border border-outline bg-surface-variant px-3 py-2 text-start';
+---
+<GuideLayout
+  slug={slug}
+  quickAnswer="Prüfe zuerst den Papierkorb deines Dateimanagers und jeden Cloud-Speicher, aus dem die Datei stammt. Liegt sie dort nicht, scanne das Handy mit einer Wiederherstellungs-App, die alle Dateitypen auf einmal sucht, auch falsch benannte Dateien. In Undeleter ist das der Tiefenscan: Fotos, Videos, Audio und Dokumente im internen Speicher und auf SD-Karten."
+  toc={[
+    ['where', 'Wohin gelöschte Dateien auf Android gehen'],
+    ['trash', 'Prüfe Papierkorb und Quelle'],
+    ['types', 'Wo sich welche Dateiart versteckt'],
+    ['deep-scan', 'Alle Dateitypen auf einmal scannen'],
+    ['renamed', 'Dateien mit falschem Namen'],
+    ['limits', 'Was sich nicht wiederherstellen lässt'],
+  ]}
+  faq={[
+    { q: 'Kann ich ein gelöschtes PDF- oder Word-Dokument auf Android wiederherstellen?', a: 'Oft ja, wenn es noch in einem Papierkorb liegt oder sein Platz nicht neu belegt wurde. Prüfe den Papierkorb deines Dateimanagers und die App oder Cloud, aus der es stammt, und scanne dann mit einem Werkzeug, das nach Dokumenten sucht, etwa dem Tiefenscan von Undeleter.' },
+    { q: 'Kann ich gelöschte Sprachnachrichten und Aufnahmen wiederherstellen?', a: 'Ja, wenn sie noch im Speicher liegen. Aufnahmen und Sprachnachrichten sind Audiodateien; der Tiefenscan sucht sie zusammen mit Musik und anderen Audiodateien.' },
+    { q: 'Kann eine Wiederherstellungs-App gelöschte Nachrichten oder Kontakte zurückholen?', a: 'Undeleter nicht. Es stellt Dateien wieder her: Fotos, Videos, Audio und Dokumente. Nachrichten und Kontakte liegen in App-Datenbanken oder in deinem Konto, prüfe also die Sicherung der jeweiligen App oder dein Google-Konto.' },
+    { q: 'Ist der Tiefenscan kostenlos?', a: 'Einen Tiefenscan in Undeleter auszuführen ist kostenlos, damit du siehst, was er findet. Das Wiederherstellen der Ergebnisse gehört zu Premium.' },
+  ]}
+>
+  <p>Fotos bekommen die meiste Aufmerksamkeit, aber auch Dokumente, Sprachnachrichten, Aufnahmen und Musik gehen verloren. Die Schritte sind ähnlich, mit einem Unterschied: Diese Dateien liegen oft in App-Ordnern oder haben Namen, die nicht verraten, was sie sind. So findest du sie.</p>
+
+  <h2 id="where">1. Wohin gelöschte Dateien auf Android gehen</h2>
+  <p>Ab Android 11 landen viele gelöschte Dateien zuerst in einem System-Papierkorb. Dateimanager und viele Apps haben außerdem einen eigenen. Verlässt eine Datei schließlich den Papierkorb, wird ihr Platz als frei markiert, und die Daten bleiben, bis etwas Neues darüber gespeichert wird. Es gibt also zwei Chancen: den Papierkorb und den Speicher selbst.</p>
+  <p>Wie bei Fotos gilt: Nutze das Handy so wenig wie möglich, bis du fertig bist, vor allem für Downloads und Updates.</p>
+
+  <h2 id="trash">2. Prüfe Papierkorb und Quelle</h2>
+  <ul>
+    <li><strong>Papierkorb des Dateimanagers.</strong> Files von Google behält gelöschte Dateien 30 Tage im Papierkorb. Samsung Eigene Dateien und andere Dateimanager haben ebenfalls einen Papierkorb.</li>
+    <li><strong>Die App, aus der die Datei stammt.</strong> Einen E-Mail-Anhang kannst du erneut aus der E-Mail laden. Ein Dokument aus einem Chat kannst du dort erneut speichern.</li>
+    <li><strong>Cloud-Speicher.</strong> War die Datei mit Google Drive, OneDrive oder Dropbox synchronisiert, prüfe den Dienst und seinen Papierkorb.</li>
+    <li><strong>Aufnahme-Apps.</strong> Manche Diktier-Apps haben eine eigene Liste zuletzt gelöschter Aufnahmen.</li>
+  </ul>
+
+  <h2 id="types">3. Wo sich welche Dateiart versteckt</h2>
+  <div class="table-scroll not-prose">
+    <table class="w-full border-collapse text-sm">
+      <thead><tr><th class={head}>Dateiart</th><th class={head}>Gängige Formate</th><th class={head}>Meist gespeichert in</th></tr></thead>
+      <tbody>
+        <tr><td class={cell}>Dokumente</td><td class={cell}>PDF, Word, Excel, PowerPoint, Text</td><td class={cell}>Download, Documents und die Ordner der Apps, die sie geöffnet haben</td></tr>
+        <tr><td class={cell}>Sprachnachrichten und Aufnahmen</td><td class={cell}>M4A, MP3, AAC, OGG, AMR und andere</td><td class={cell}>Recordings, Music sowie Ordner von Messenger- und Aufnahme-Apps</td></tr>
+        <tr><td class={cell}>Musik</td><td class={cell}>MP3, M4A, FLAC und andere</td><td class={cell}>Music, Download</td></tr>
+        <tr><td class={cell}>Fotos und Videos</td><td class={cell}>JPG, PNG, HEIC, WebP, MP4, MOV, MKV</td><td class={cell}>DCIM, Pictures, Movies und App-Ordner</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Speziell für Fotos und Videos gibt es die <a href={L('/guides/recover-deleted-photos-android-no-root/')}>Foto-Anleitung</a> und die <a href={L('/guides/recover-deleted-videos-android/')}>Video-Anleitung</a>.</p>
+
+  <h2 id="deep-scan">4. Alle Dateitypen auf einmal scannen</h2>
+  <p>Wenn du nicht sicher weißt, wo eine Datei lag oder welche Art es war, scanne nach allem. Der <a href={L('/features/deep-scan/')}>Tiefenscan</a> von Undeleter sucht Fotos, Videos, Audio und Dokumente in einem Durchgang und kann eine SD-Karte oder einen USB-Stick einbeziehen.</p>
+  <div class="not-prose my-6 grid items-start gap-6 sm:grid-cols-[1fr_12rem]">
+    <ol class="list-decimal space-y-2 ps-6">
+      <li>Installiere <strong>Undeleter</strong> über Google Play und öffne den Tab <strong>Tiefenscan</strong>.</li>
+      <li>Wähle unter <strong>Wähle, was gescannt wird</strong> die Dateitypen aus oder lass alle eingeschaltet. Lass <strong>Umbenannte Dateien</strong> eingeschaltet.</li>
+      <li>Füge eine SD-Karte oder einen USB-Stick hinzu, wenn die Datei darauf lag.</li>
+      <li>Tippe auf <strong>Starten</strong> und lass die App geöffnet.</li>
+      <li>Sieh dir die Ergebnisse nach Typ an und stelle wieder her, was du brauchst.</li>
+    </ol>
+    <div class="mx-auto w-full max-w-[12rem]">
+      <PhoneShot src={SHOTS['deep-scan']} alt="Tiefenscan in Undeleter: Fotos, Videos, Audio und Dokumente auswählen, mit umbenannten Dateien und eingeschaltetem wöchentlichem Scan" />
+    </div>
+  </div>
+  <p>Der Tiefenscan ist kostenlos, damit du zuerst siehst, was er findet. Das Wiederherstellen der Ergebnisse gehört zu Premium. Brauchst du nur Dokumente oder Audio, können die schnellen Scans <strong>Dokumente</strong> und <strong>Audio</strong> im Tab Start auch in der kostenlosen Version wiederherstellen, nach einer kurzen Werbung.</p>
+  <GuideCta campaign={campaign} heading="Gelöschte Dokumente und Audiodateien finden" text="Der Tiefenscan deckt alle Dateitypen, umbenannte Dateien und SD-Karten ab. Kostenlos, offline, ohne Root." />
+
+  <h2 id="renamed">5. Dateien mit falschem Namen</h2>
+  <p>Manche Apps speichern Dateien mit seltsamen Namen oder ganz ohne Endung, etwa eine Sprachnachricht namens <code>1702934.tmp</code>. Ein normaler Dateibrowser erkennt sie nicht. Mit eingeschalteten <strong>Umbenannten Dateien</strong> öffnet der Tiefenscan solche Dateien, um zu sehen, was sie wirklich sind, damit kein Dokument und keine Aufnahme wegen ihres Namens übersehen wird.</p>
+
+  <h2 id="limits">6. Was sich nicht wiederherstellen lässt</h2>
+  <ul>
+    <li><strong>Überschriebene Dateien.</strong> Ist der Platz neu belegt, ist die Datei für jede App weg.</li>
+    <li><strong>Nachrichten, Kontakte und Anruflisten.</strong> Das sind keine Dateien, nach denen man scannen kann. Nutze die Sicherung der App oder dein Google-Konto.</li>
+    <li><strong>Dateien, die nur in der Cloud lagen.</strong> Prüfe den Papierkorb des Dienstes; ein Scan des Handys sieht sie nicht.</li>
+  </ul>
+  <p>Um künftige Löschungen früh zu bemerken, schalte im Tab Tiefenscan den <strong>wöchentlichen Scan</strong> ein. Er meldet dir, wenn neu gelöschte Fotos, Videos oder Audiodateien auftauchen.</p>
+</GuideLayout>

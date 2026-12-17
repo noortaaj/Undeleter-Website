@@ -1,0 +1,89 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideCta from '../../components/GuideCta.astro';
+import { lurl } from '../../i18n';
+
+const slug = 'check-recently-deleted-first';
+const campaign = `guide-${slug}`;
+const L = (p: string) => lurl('de', p);
+
+const places: [string, string, string][] = [
+  ['Galerie-App', 'Menü oder Alben, dann Zuletzt gelöscht, Papierkorb oder Recycle Bin', 'Oft 30 Tage; das Album zeigt meist die verbleibenden Tage'],
+  ['Samsung Galerie', 'Menü (drei Linien), dann Papierkorb', '30 Tage'],
+  ['Google Fotos', 'Sammlungen oder Bibliothek, dann Papierkorb', 'Steht bei jedem Element; derzeit bis zu 30 Tage'],
+  ['Files von Google', 'Menü, dann Papierkorb', '30 Tage'],
+  ['Samsung Eigene Dateien', 'Menü, dann Papierkorb', 'Wird in der App angezeigt'],
+  ['OneDrive, Dropbox, Google Drive', 'App oder Website, dann Papierkorb', 'Hängt vom Dienst und deinem Tarif ab'],
+];
+---
+<GuideLayout
+  slug={slug}
+  quickAnswer="Bevor du etwas installierst, öffne das Album „Zuletzt gelöscht“ oder den Papierkorb deiner Galerie, den Papierkorb von Google Fotos und den deines Dateimanagers. Die meisten Handys bewahren gelöschte Fotos und Dateien dort etwa 30 Tage auf, und das Wiederherstellen dauert nur einen Tipp."
+  toc={[
+    ['why', 'Warum fast nichts sofort endgültig gelöscht ist'],
+    ['where', 'Wo du auf deinem Handy suchen solltest'],
+    ['restore', 'So stellst du aus einem Papierkorb wieder her'],
+    ['empty', 'Wenn der Papierkorb leer ist'],
+    ['later', 'Mach den nächsten Fehler leicht rückgängig'],
+  ]}
+  faq={[
+    { q: 'Wo finde ich „Zuletzt gelöscht“ auf Android?', a: 'Das hängt von deiner Galerie-App ab. Suche im Menü oder im Tab Alben nach „Zuletzt gelöscht“, „Papierkorb“ oder „Recycle Bin“. In Google Fotos findest du es unter Sammlungen oder Bibliothek, dann Papierkorb.' },
+    { q: 'Wie lange behält Android gelöschte Fotos im Papierkorb?', a: 'Meist etwa 30 Tage, aber jede App hat ihre eigene Regel. Der Papierkorb zeigt normalerweise, wie viele Tage jedes Element noch hat, bevor es endgültig gelöscht wird.' },
+    { q: 'Ich habe den Papierkorb geleert. Kann ich das Foto noch zurückholen?', a: 'Vielleicht, wenn sein Platz auf dem Handy noch nicht neu belegt wurde. Mach keine Fotos mehr und scanne das Handy so schnell wie möglich mit einer Wiederherstellungs-App.' },
+  ]}
+>
+  <p>In dem Moment, in dem du auf Löschen tippst, scheint das Foto weg zu sein. Meistens ist es das aber nicht. Fast jedes Android-Handy und jede Foto-App verschiebt gelöschte Elemente zuerst in einen Papierkorb und behält sie dort wochenlang. Nachsehen dauert zwei Minuten, und du musst nichts installieren.</p>
+
+  <h2 id="why">1. Warum fast nichts sofort endgültig gelöscht ist</h2>
+  <p>Handys und Apps wissen, dass Menschen aus Versehen löschen, deshalb gibt es ein Sicherheitsnetz. Ab Android 11 kann das System selbst gelöschte Medien in einem Papierkorb behalten, und Galerie-Apps, Google Fotos und Dateimanager haben jeweils ihren eigenen. Der Haken: Jeder hat einen anderen Namen und eine andere Frist.</p>
+
+  <h2 id="where">2. Wo du auf deinem Handy suchen solltest</h2>
+  <p>Geh sie in dieser Reihenfolge durch. Die Menünamen unterscheiden sich je nach Hersteller und App-Version etwas.</p>
+  <div class="table-scroll not-prose">
+    <table class="w-full border-collapse text-sm">
+      <thead>
+        <tr>
+          <th class="border border-outline bg-surface-variant px-3 py-2 text-start">Wo</th>
+          <th class="border border-outline bg-surface-variant px-3 py-2 text-start">So öffnest du ihn</th>
+          <th class="border border-outline bg-surface-variant px-3 py-2 text-start">Wie lange Elemente bleiben</th>
+        </tr>
+      </thead>
+      <tbody>
+        {places.map(([w, h, t]) => (
+          <tr><td class="border border-outline px-3 py-2 font-semibold">{w}</td><td class="border border-outline px-3 py-2">{h}</td><td class="border border-outline px-3 py-2">{t}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>Fristen ändern sich hin und wieder (Google Fotos hat seinen Papierkorb 2026 verkürzt). Verlass dich deshalb eher auf die Tagesanzeige im Papierkorb als auf irgendeine Liste, auch diese hier.</p>
+  <p>Sieh außerdem hier nach:</p>
+  <ul>
+    <li><strong>Im Chat, aus dem das Foto stammt</strong>, wenn dir jemand das Foto geschickt hat oder du es verschickt hast.</li>
+    <li><strong>Auf anderen Geräten</strong>, die mit demselben Cloud-Konto angemeldet sind, etwa ein Tablet oder ein Computer.</li>
+  </ul>
+
+  <h2 id="restore">3. So stellst du aus einem Papierkorb wieder her</h2>
+  <ol>
+    <li>Öffne den Papierkorb.</li>
+    <li>Halte das Foto oder die Datei gedrückt, um es auszuwählen. Wähle bei Bedarf weitere aus.</li>
+    <li>Tippe auf <strong>Wiederherstellen</strong>. Es kehrt an seinen alten Ort zurück, meist in das ursprüngliche Album oder den Ordner.</li>
+  </ol>
+  <p>Tippe dort nicht auf <strong>Leeren</strong> oder <strong>Endgültig löschen</strong>.</p>
+
+  <h2 id="empty">4. Wenn der Papierkorb leer ist</h2>
+  <p>Wenn das Element in keinem Papierkorb liegt, ist es vielleicht noch im Speicher des Handys, bis etwas Neues darüber gespeichert wird. Jetzt zählt Tempo:</p>
+  <ol>
+    <li>Mach keine Fotos und Videos mehr und pausiere Downloads und Updates.</li>
+    <li>Scanne das Handy mit einer Wiederherstellungs-App. Undeleter sucht im System-Papierkorb, in den Papierkörben anderer Apps, in versteckten Ordnern und in Vorschaukopien, ohne Root.</li>
+    <li>Sieh dir die Funde an und stelle wieder her, was du brauchst.</li>
+  </ol>
+  <GuideCta campaign={campaign} heading="Papierkorb leer? Scanne das Handy" text="Undeleter prüft die Orte, die dir kein Papierkorb zeigt. Kostenlos herunterladen und scannen." />
+  <p>Die vollständige Anleitung findest du unter <a href={L('/guides/recover-deleted-photos-android-no-root/')}>So stellst du gelöschte Fotos auf Android ohne Root wieder her</a>.</p>
+
+  <h2 id="later">5. Mach den nächsten Fehler leicht rückgängig</h2>
+  <ul>
+    <li><strong>Lass den Papierkorb eingeschaltet.</strong> In manchen Galerie-Apps lässt er sich in den Einstellungen ausschalten. Lass ihn an.</li>
+    <li><strong>Sichere deine Fotos</strong> in einem Cloud-Dienst.</li>
+    <li><strong>Schalte <a href={L('/features/photo-guard/')}>Photo Guard</a> ein</strong> in Undeleter. Es behält von jedem neuen Foto eine eigene private Kopie, sodass sich sogar ein Foto, das aus allen Papierkörben gelöscht wurde, wiederherstellen lässt, solange die Kopie besteht.</li>
+  </ul>
+</GuideLayout>

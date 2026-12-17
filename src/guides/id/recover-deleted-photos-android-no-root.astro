@@ -1,0 +1,99 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideCta from '../../components/GuideCta.astro';
+import PhoneShot from '../../components/PhoneShot.astro';
+import { shotsFor } from '../../lib/shots';
+import { SITE } from '../../lib/site';
+import { lurl } from '../../i18n';
+
+const slug = 'recover-deleted-photos-android-no-root';
+const campaign = `guide-${slug}`;
+const L = (p: string) => lurl('id', p);
+const SHOTS = shotsFor('id');
+---
+<GuideLayout
+  slug={slug}
+  quickAnswer="Cek dulu album Baru saja dihapus atau Sampah di galeri dan Sampah di Google Foto: sebagian besar foto yang terhapus masih ada di sana. Kalau tidak ada, berhenti mengambil foto dan pindai HP dengan aplikasi pemulihan yang bisa jalan tanpa root, seperti Undeleter. Aplikasi ini menemukan foto yang tertinggal di tempat sampah, folder aplikasi, folder tersembunyi, dan salinan pratinjau."
+  toc={[
+    ['stop', 'Jangan pakai kamera dulu'],
+    ['trash', 'Cek tempat sampah dulu'],
+    ['other-copies', 'Cari salinan lain'],
+    ['scan', 'Pindai HP tanpa root'],
+    ['expect', 'Apa yang bisa diharapkan dari pemindaian'],
+    ['prevent', 'Jangan pernah kehilangan foto baru lagi'],
+  ]}
+  faq={[
+    { q: 'Bisakah memulihkan foto yang terhapus di Android tanpa root?', a: 'Sering bisa. Banyak foto yang terhapus masih ada di tempat sampah, di folder aplikasi lain, atau di salinan pratinjau HP, dan aplikasi bisa menjangkaunya tanpa root. Foto yang ruangnya sudah tertimpa tidak bisa dipulihkan aplikasi apa pun, dengan atau tanpa root.' },
+    { q: 'Berapa lama foto yang terhapus tetap ada di HP Android?', a: 'Di tempat sampah galeri atau Google Foto, biasanya hingga 30 hari; layar tempat sampah menampilkan sisa hari setiap item. Setelah itu, foto hanya tetap di penyimpanan sampai Android memakai ulang ruangnya, yang bisa makan waktu beberapa menit sampai berminggu-minggu tergantung pemakaian HP.' },
+    { q: 'Kenapa saya hanya mendapat versi kecil dari foto saya?', a: 'Kalau file aslinya sudah hilang, aplikasi pemulihan kadang masih menemukan salinan kecil yang disimpan HP untuk pratinjau. Lebih baik daripada tidak ada, tapi resolusinya tidak penuh. Undeleter menampilkan resolusi setiap hasil supaya kamu tahu.' },
+    { q: 'Apakah perlu komputer untuk memulihkan foto yang terhapus?', a: 'Tidak. Kamu bisa mengecek tempat sampah dan memindai dengan aplikasi langsung di HP.' },
+  ]}
+>
+  <p>Menghapus foto yang salah adalah salah satu kesalahan paling umum di HP, dan kabar baiknya, foto yang terhapus sering belum benar-benar hilang. Panduan ini mengajak kamu mengecek tempat-tempat gratis lebih dulu, lalu menjelaskan cara memindai HP untuk mencari foto yang terhapus tanpa me-root-nya, dan apa yang bisa kamu harapkan dengan jujur.</p>
+
+  <h2 id="stop">1. Jangan pakai kamera dulu</h2>
+  <p>Saat file dihapus, Android menandai ruangnya sebagai kosong. Data foto tetap ada sampai ada data baru yang disimpan di atasnya. Setiap foto, video, unduhan, atau pembaruan aplikasi baru bisa menimpanya.</p>
+  <ul>
+    <li>Jangan ambil foto atau video baru sampai selesai.</li>
+    <li>Hindari unduhan besar dan pembaruan aplikasi.</li>
+    <li>Jangan reset HP ke setelan pabrik. Setelah reset, pemulihan hampir mustahil.</li>
+  </ul>
+
+  <h2 id="trash">2. Cek tempat sampah dulu</h2>
+  <p>Sebagian besar HP dan aplikasi foto tidak langsung menghapus foto. Foto dipindahkan ke tempat sampah selama beberapa waktu. Mengeceknya cuma dua menit dan gratis:</p>
+  <ul>
+    <li><strong>Aplikasi galeri.</strong> Cari album bernama <em>Baru saja dihapus</em>, <em>Sampah</em>, atau <em>Recycle Bin</em>. Di HP Samsung, ada di menu Galeri; lihat <a href={L('/guides/recover-deleted-photos-samsung/')}>panduan Samsung</a>.</li>
+    <li><strong>Google Foto.</strong> Buka <em>Koleksi</em>, lalu <em>Sampah</em>. Setiap item menampilkan sisa hari sebelum terhapus permanen.</li>
+    <li><strong>Pengelola file.</strong> Files by Google dan banyak pengelola file lain punya Sampah sendiri yang menyimpan file selama 30 hari.</li>
+  </ul>
+  <p>Kalau fotonya ada di sana, pilih lalu ketuk <strong>Pulihkan</strong>. Selesai. Daftar yang lebih lengkap ada di <a href={L('/guides/check-recently-deleted-first/')}>Cek tempat sampah ini dulu</a>.</p>
+
+  <h2 id="other-copies">3. Cari salinan lain</h2>
+  <p>Sebelum memindai, pikirkan di mana lagi foto itu mungkin ada:</p>
+  <ul>
+    <li><strong>Cadangan cloud.</strong> Kalau cadangan Google Foto, OneDrive, atau layanan lain aktif, foto mungkin masih ada di cloud meski sudah tidak ada di HP. Cek situs atau aplikasi layanannya, juga tempat sampahnya.</li>
+    <li><strong>Chat.</strong> Kalau kamu mengirim atau menerima foto itu di aplikasi pesan, buka chat-nya; foto mungkin masih bisa disimpan lagi dari sana.</li>
+    <li><strong>Orang dan perangkat lain.</strong> Orang yang ada di foto, tablet, atau komputer yang tersinkron mungkin punya salinannya.</li>
+  </ul>
+
+  <h2 id="scan">4. Pindai HP tanpa root</h2>
+  <p>Kalau foto tidak ada di tempat sampah atau cadangan mana pun, aplikasi pemulihan bisa mencari yang masih tersisa di HP. Kamu tidak perlu me-root HP. Root berisiko, bisa membatalkan garansi, dan tidak diperlukan untuk menjangkau tempat yang paling sering menyimpan foto terhapus:</p>
+  <ul>
+    <li>tempat sampah sistem dan tempat sampah yang disimpan aplikasi lain di penyimpanan,</li>
+    <li>file dan folder tersembunyi yang tidak ditampilkan galeri,</li>
+    <li>salinan kecil yang disimpan HP untuk menampilkan pratinjau foto.</li>
+  </ul>
+
+  <h3>Cara memindai dengan Undeleter</h3>
+  <div class="not-prose my-6 grid items-start gap-6 sm:grid-cols-[1fr_12rem]">
+    <ol class="list-decimal space-y-2 ps-6">
+      <li>Instal <strong>Undeleter</strong> dari Google Play.</li>
+      <li>Buka aplikasinya dan ketuk <strong>Gambar</strong>. Izinkan akses penyimpanan saat diminta; aplikasi butuh akses ini untuk memindai HP.</li>
+      <li>Biarkan aplikasi terbuka selama pemindaian. Aplikasi membaca tempat sampah sistem, mencari di tempat sampah, mengindeks galeri, dan mencari media tersembunyi.</li>
+      <li>Lihat hasilnya. Setiap foto menampilkan resolusi dan ukurannya. Buka foto mana pun untuk mengeceknya.</li>
+      <li>Pilih foto yang kamu mau dan ketuk <strong>Pulihkan</strong>. Foto disimpan lagi ke HP, terkumpul di <strong>Dipulihkan</strong>.</li>
+    </ol>
+    <div class="mx-auto w-full max-w-[12rem]">
+      <PhoneShot src={SHOTS.preview} alt="Pemulihan foto Undeleter dengan foto terhapus yang ditemukan di tempat sampah dan folder aplikasi, siap dipulihkan" />
+    </div>
+  </div>
+  <p>Undeleter berjalan di Android 7 ke atas, tidak butuh akun, dan memindai secara offline: foto kamu tidak pernah keluar dari HP. Aplikasinya gratis diunduh dan untuk memindai, dan kamu bisa memulihkan setelah iklan singkat atau dengan Premium.</p>
+  <GuideCta campaign={campaign} heading="Cari foto yang terhapus sekarang" />
+  <p>Kalau pemindaian cepat tidak menemukannya, <a href={L('/features/deep-scan/')}>Pemindaian Mendalam</a> mencari lebih jauh, termasuk file yang disimpan dengan nama salah dan kartu SD. Pemindaian Mendalam gratis; memulihkan hasilnya termasuk dalam Premium.</p>
+
+  <h2 id="expect">5. Apa yang bisa diharapkan dari pemindaian</h2>
+  <p>Kami lebih memilih jujur daripada berjanji berlebihan:</p>
+  <ul>
+    <li><strong>Foto yang baru terhapus</strong> punya peluang paling besar, terutama kalau HP jarang dipakai sejak itu.</li>
+    <li><strong>Sebagian hasil adalah salinan pratinjau kecil</strong>, bukan foto utuh. Cek resolusinya sebelum memulihkan.</li>
+    <li><strong>Foto yang tertimpa tidak bisa kembali.</strong> Kalau ruangnya sudah dipakai ulang, tidak ada aplikasi yang bisa memulihkan foto itu, apa pun janjinya.</li>
+    <li><strong>Foto dari lama sekali atau dari sebelum reset</strong> kecil kemungkinannya muncul.</li>
+  </ul>
+
+  <h2 id="prevent">6. Jangan pernah kehilangan foto baru lagi</h2>
+  <p>Dua hal ini mencegah kejadian yang sama terulang:</p>
+  <ul>
+    <li><strong>Aktifkan cadangan cloud</strong> untuk foto, supaya ada salinan di luar HP.</li>
+    <li><strong>Aktifkan <a href={L('/features/photo-guard/')}>Photo Guard</a></strong> di Undeleter (tab Lindungi). Fitur ini menyimpan salinan pribadi setiap foto baru di HP selama {SITE.photoGuardDaysFree} hari ({SITE.photoGuardDaysPremium} dengan Premium), jadi kalau ada yang terhapus dari galeri, kamu bisa memulihkannya dalam hitungan detik.</li>
+  </ul>
+</GuideLayout>

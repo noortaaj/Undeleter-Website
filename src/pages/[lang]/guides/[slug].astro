@@ -1,0 +1,18 @@
+---
+// Translated guides. Each body lives at src/guides/<lang>/<slug>.astro and renders GuideLayout itself.
+import { PREFIXED_LANGS } from '../../../i18n';
+import { GUIDE_SLUGS } from '../../../lib/guides';
+
+export function getStaticPaths() {
+  const bodies = import.meta.glob<{ default: any }>('../../../guides/*/*.astro', { eager: true });
+  return PREFIXED_LANGS.flatMap((lang) =>
+    GUIDE_SLUGS.flatMap((slug) => {
+      const mod = bodies[`../../../guides/${lang}/${slug}.astro`];
+      if (!mod) throw new Error(`src/i18n/${lang}.ts exists but src/guides/${lang}/${slug}.astro is missing`);
+      return [{ params: { lang, slug }, props: { Body: mod.default } }];
+    }),
+  );
+}
+const { Body } = Astro.props;
+---
+<Body />

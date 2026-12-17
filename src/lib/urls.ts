@@ -16,6 +16,8 @@ export interface PlayLinkOptions {
   source?: string;
   /** Optional: which button on the page, e.g. "hero", "sticky", "footer". */
   content?: string;
+  /** Play's "hl" value, so the listing opens in the page's language (e.g. "es", "pt_BR"). Omitted for English. */
+  hl?: string;
 }
 
 /**
@@ -26,13 +28,14 @@ export interface PlayLinkOptions {
  * - `referrer` carries the same values URL-encoded, for the Play Install Referrer API,
  *   so the app can attribute installs to a page if that library is ever added.
  */
-export function playLink({ campaign, medium = 'organic', source = 'website', content }: PlayLinkOptions): string {
+export function playLink({ campaign, medium = 'organic', source = 'website', content, hl }: PlayLinkOptions): string {
   const slug = campaign.toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-|-$/g, '');
   const utm = new URLSearchParams({ utm_source: source, utm_medium: medium, utm_campaign: slug });
   if (content) utm.set('utm_content', content);
 
   const store = new URL('https://play.google.com/store/apps/details');
   store.searchParams.set('id', SITE.packageName);
+  if (hl && hl !== 'en') store.searchParams.set('hl', hl);
   for (const [k, v] of utm) store.searchParams.set(k, v);
   store.searchParams.set('referrer', utm.toString());
   return store.toString();

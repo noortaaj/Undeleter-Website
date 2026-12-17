@@ -1,0 +1,99 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideCta from '../../components/GuideCta.astro';
+import PhoneShot from '../../components/PhoneShot.astro';
+import { shotsFor } from '../../lib/shots';
+import { SITE } from '../../lib/site';
+import { lurl } from '../../i18n';
+
+const slug = 'recover-deleted-photos-android-no-root';
+const campaign = `guide-${slug}`;
+const L = (p: string) => lurl('de', p);
+const SHOTS = shotsFor('de');
+---
+<GuideLayout
+  slug={slug}
+  quickAnswer="Prüfe zuerst das Album „Zuletzt gelöscht“ oder den Papierkorb deiner Galerie und den Papierkorb von Google Fotos: Die meisten gelöschten Fotos liegen noch dort. Wenn nicht, mach keine neuen Fotos und scanne das Handy mit einer Wiederherstellungs-App, die ohne Root funktioniert, etwa Undeleter. Sie findet Fotos in Papierkörben, App-Ordnern, versteckten Ordnern und Vorschaukopien."
+  toc={[
+    ['stop', 'Nutze die Kamera vorerst nicht'],
+    ['trash', 'Prüfe zuerst die Papierkörbe'],
+    ['other-copies', 'Suche nach anderen Kopien'],
+    ['scan', 'Scanne dein Handy ohne Root'],
+    ['expect', 'Was du von einem Scan erwarten kannst'],
+    ['prevent', 'Nie wieder ein neues Foto verlieren'],
+  ]}
+  faq={[
+    { q: 'Kann man gelöschte Fotos auf Android ohne Root wiederherstellen?', a: 'Oft ja. Viele gelöschte Fotos liegen noch in einem Papierkorb, im Ordner einer anderen App oder in den Vorschaukopien deines Handys, und eine App kommt ohne Root daran. Fotos, deren Platz überschrieben wurde, kann keine App wiederherstellen, ob mit oder ohne Root.' },
+    { q: 'Wie lange bleiben gelöschte Fotos auf einem Android-Handy?', a: 'Im Papierkorb der Galerie oder von Google Fotos meist bis zu 30 Tage; der Papierkorb zeigt, wie viele Tage jedes Element noch hat. Danach bleibt ein Foto nur so lange im Speicher, bis Android den Platz neu belegt, je nach Nutzung des Handys Minuten oder Wochen.' },
+    { q: 'Warum habe ich nur eine kleine Version meines Fotos zurückbekommen?', a: 'Ist die Originaldatei weg, findet eine Wiederherstellungs-App manchmal noch die kleinere Kopie, die dein Handy für Vorschauen gespeichert hat. Besser als nichts, aber nicht in voller Auflösung. Undeleter zeigt die Auflösung jedes Ergebnisses, damit du es erkennst.' },
+    { q: 'Brauche ich einen Computer, um gelöschte Fotos wiederherzustellen?', a: 'Nein. Du kannst die Papierkörbe prüfen und direkt auf dem Handy mit einer App scannen.' },
+  ]}
+>
+  <p>Das falsche Foto zu löschen ist einer der häufigsten Handy-Fehler, und die gute Nachricht: Ein gelöschtes Foto ist oft noch nicht wirklich weg. Diese Anleitung zeigt dir zuerst die kostenlosen Orte, die du prüfen solltest, dann wie du dein Handy ohne Rooten nach gelöschten Fotos scannst, und was du ehrlicherweise erwarten kannst.</p>
+
+  <h2 id="stop">1. Nutze die Kamera vorerst nicht</h2>
+  <p>Wenn eine Datei gelöscht wird, markiert Android ihren Platz als frei. Die Daten des Fotos bleiben dort, bis etwas Neues darüber gespeichert wird. Jedes neue Foto, jedes Video, jeder Download und jedes App-Update könnte es überschreiben.</p>
+  <ul>
+    <li>Mach keine neuen Fotos oder Videos, bis du fertig bist.</li>
+    <li>Vermeide große Downloads und App-Updates.</li>
+    <li>Setz das Handy nicht auf die Werkseinstellungen zurück. Danach ist eine Wiederherstellung fast unmöglich.</li>
+  </ul>
+
+  <h2 id="trash">2. Prüfe zuerst die Papierkörbe</h2>
+  <p>Die meisten Handys und Foto-Apps löschen ein Foto nicht sofort. Sie verschieben es für eine Weile in einen Papierkorb. Das dauert zwei Minuten und kostet nichts:</p>
+  <ul>
+    <li><strong>Deine Galerie-App.</strong> Suche nach einem Album namens <em>Zuletzt gelöscht</em>, <em>Papierkorb</em> oder <em>Recycle Bin</em>. Auf Samsung-Handys steckt es im Menü der Galerie; siehe die <a href={L('/guides/recover-deleted-photos-samsung/')}>Samsung-Anleitung</a>.</li>
+    <li><strong>Google Fotos.</strong> Öffne <em>Sammlungen</em> (oder <em>Bibliothek</em>), dann <em>Papierkorb</em>. Jedes Element zeigt, wie viele Tage es noch hat, bevor es endgültig gelöscht wird.</li>
+    <li><strong>Dein Dateimanager.</strong> Files von Google und viele andere Dateimanager haben einen eigenen Papierkorb, der Dateien 30 Tage aufbewahrt.</li>
+  </ul>
+  <p>Liegt das Foto dort, wähle es aus und tippe auf <strong>Wiederherstellen</strong>. Fertig. Eine längere Liste findest du unter <a href={L('/guides/check-recently-deleted-first/')}>Prüfe zuerst diese Papierkörbe</a>.</p>
+
+  <h2 id="other-copies">3. Suche nach anderen Kopien</h2>
+  <p>Überleg vor dem Scan, wo das Foto sonst noch sein könnte:</p>
+  <ul>
+    <li><strong>Cloud-Backup.</strong> War die Sicherung in Google Fotos, OneDrive oder einem anderen Dienst aktiv, ist das Foto vielleicht noch in der Cloud, obwohl es auf dem Handy fehlt. Prüfe die Website oder App des Dienstes und dessen Papierkorb.</li>
+    <li><strong>Chats.</strong> Hast du das Foto in einer Messenger-App verschickt oder bekommen, öffne den Chat; vielleicht kannst du es dort erneut speichern.</li>
+    <li><strong>Andere Menschen und Geräte.</strong> Jemand, der mit auf dem Foto ist, ein Tablet oder ein synchronisierter Computer hat vielleicht eine Kopie.</li>
+  </ul>
+
+  <h2 id="scan">4. Scanne dein Handy ohne Root</h2>
+  <p>Ist das Foto in keinem Papierkorb und keiner Sicherung, kann eine Wiederherstellungs-App nach dem suchen, was noch auf dem Handy liegt. Du musst das Handy nicht rooten. Rooten ist riskant, kann die Garantie kosten und ist nicht nötig, um an die Orte zu kommen, an denen gelöschte Fotos am häufigsten zurückbleiben:</p>
+  <ul>
+    <li>den System-Papierkorb und die Papierkörbe, die andere Apps auf deinem Speicher anlegen,</li>
+    <li>versteckte Dateien und Ordner, die deine Galerie nicht anzeigt,</li>
+    <li>die kleineren Kopien, die dein Handy für Fotovorschauen speichert.</li>
+  </ul>
+
+  <h3>So scannst du mit Undeleter</h3>
+  <div class="not-prose my-6 grid items-start gap-6 sm:grid-cols-[1fr_12rem]">
+    <ol class="list-decimal space-y-2 ps-6">
+      <li>Installiere <strong>Undeleter</strong> über Google Play.</li>
+      <li>Öffne die App und tippe auf <strong>Bilder</strong>. Erlaube den Speicherzugriff, wenn du gefragt wirst; die App braucht ihn, um dein Handy zu durchsuchen.</li>
+      <li>Lass die App während des Scans geöffnet. Sie liest den System-Papierkorb, durchsucht Papierkörbe, erfasst deine Galerie und sucht versteckte Medien.</li>
+      <li>Sieh dir die Ergebnisse an. Jedes Foto zeigt Auflösung und Größe. Öffne jedes Foto zur Kontrolle.</li>
+      <li>Wähle die gewünschten Fotos aus und tippe auf <strong>Wiederherstellen</strong>. Sie werden wieder auf deinem Handy gespeichert, gesammelt unter <strong>Wiederhergestellt</strong>.</li>
+    </ol>
+    <div class="mx-auto w-full max-w-[12rem]">
+      <PhoneShot src={SHOTS.preview} alt="Fotowiederherstellung in Undeleter mit gelöschten Fotos aus Papierkörben und App-Ordnern, bereit zum Wiederherstellen" />
+    </div>
+  </div>
+  <p>Undeleter läuft ab Android 7, braucht kein Konto und scannt offline: Deine Fotos verlassen nie dein Handy. Die App ist kostenlos zum Herunterladen und Scannen, und du kannst nach einer kurzen Werbung oder mit Premium wiederherstellen.</p>
+  <GuideCta campaign={campaign} heading="Jetzt nach gelöschten Fotos scannen" />
+  <p>Findet der schnelle Scan es nicht, sucht der <a href={L('/features/deep-scan/')}>Tiefenscan</a> weiter, auch nach Dateien mit falschem Namen und auf SD-Karten. Der Tiefenscan ist kostenlos; das Wiederherstellen seiner Ergebnisse gehört zu Premium.</p>
+
+  <h2 id="expect">5. Was du von einem Scan erwarten kannst</h2>
+  <p>Wir sind lieber ehrlich, als zu viel zu versprechen:</p>
+  <ul>
+    <li><strong>Kürzlich gelöschte Fotos</strong> haben die besten Chancen, vor allem, wenn du das Handy seitdem wenig benutzt hast.</li>
+    <li><strong>Manche Ergebnisse sind kleinere Vorschaukopien</strong>, nicht das ganze Foto. Prüfe vor dem Wiederherstellen die Auflösung.</li>
+    <li><strong>Überschriebene Fotos kommen nicht zurück.</strong> Ist der Platz neu belegt, kann keine App das Foto wiederherstellen, egal was sie verspricht.</li>
+    <li><strong>Fotos von vor langer Zeit oder von vor einem Zurücksetzen</strong> werden sehr wahrscheinlich nicht gefunden.</li>
+  </ul>
+
+  <h2 id="prevent">6. Nie wieder ein neues Foto verlieren</h2>
+  <p>Zwei Dinge sorgen dafür, dass dir das nicht noch einmal passiert:</p>
+  <ul>
+    <li><strong>Schalte das Cloud-Backup</strong> für deine Fotos ein, damit es eine Kopie außerhalb des Handys gibt.</li>
+    <li><strong>Schalte <a href={L('/features/photo-guard/')}>Photo Guard</a> ein</strong> in Undeleter (Tab Schutz). Es behält von jedem neuen Foto {SITE.photoGuardDaysFree} Tage lang eine private Kopie auf deinem Handy ({SITE.photoGuardDaysPremium} mit Premium). Wird eines aus der Galerie gelöscht, stellst du es in Sekunden wieder her.</li>
+  </ul>
+</GuideLayout>

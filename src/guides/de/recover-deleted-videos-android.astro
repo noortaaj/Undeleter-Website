@@ -1,0 +1,70 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideCta from '../../components/GuideCta.astro';
+import { lurl } from '../../i18n';
+
+const slug = 'recover-deleted-videos-android';
+const campaign = `guide-${slug}`;
+const L = (p: string) => lurl('de', p);
+---
+<GuideLayout
+  slug={slug}
+  quickAnswer="Hör sofort mit Aufnehmen und Herunterladen auf, denn Videos werden schnell überschrieben. Prüfe dann den Papierkorb deiner Galerie, den Papierkorb von Google Fotos und den deines Dateimanagers. Ist das Video nicht dort, scanne das Handy mit einer Wiederherstellungs-App wie Undeleter, spiele die Funde ab und stelle die Clips wieder her, die du brauchst."
+  toc={[
+    ['why-fast', 'Warum es bei gelöschten Videos schnell gehen muss'],
+    ['trash', 'Prüfe die Papierkörbe'],
+    ['cloud', 'Prüfe Sicherungen und Chats'],
+    ['scan', 'Scanne das Handy nach gelöschten Videos'],
+    ['sd', 'Videos auf einer SD-Karte'],
+    ['partial', 'Wenn ein Video nicht abspielt'],
+  ]}
+  faq={[
+    { q: 'Kann man ein gelöschtes Video auf Android wiederherstellen?', a: 'Oft ja, wenn es noch in einem Papierkorb liegt oder sein Platz auf dem Handy noch nicht neu belegt wurde. Scanne so früh wie möglich: Videos sind groß, deshalb überschreiben neue Dateien ihren Platz schneller als bei Fotos.' },
+    { q: 'Wohin gehen gelöschte Videos auf Android?', a: 'Meist zuerst in einen Papierkorb: das Album „Zuletzt gelöscht“ oder den Papierkorb deiner Galerie, den Papierkorb von Google Fotos oder den deines Dateimanagers. Danach bleibt das Video nur so lange im Speicher, bis etwas Neues darüber gespeichert wird.' },
+    { q: 'Kann ich ein wiederhergestelltes Video vor dem Speichern ansehen?', a: 'In Undeleter ja. Du kannst jedes Video in den Ergebnissen abspielen, bevor du es wiederherstellst.' },
+    { q: 'Warum spielt mein wiederhergestelltes Video nicht ab?', a: 'Wurde ein Teil des Videos vor dem Scan überschrieben, ist die Datei vielleicht unvollständig. Keine App kann den fehlenden Teil rekonstruieren, deshalb ist frühes Scannen so wichtig.' },
+  ]}
+>
+  <p>Den falschen Clip gelöscht oder beim Aufräumen ein Video erwischt? Videos lassen sich oft wiederherstellen, aber du musst schneller handeln als bei Fotos. Diese Anleitung erklärt, warum, wo du zuerst suchen solltest und wie du dein Handy nach gelöschten und versteckten Videos scannst.</p>
+
+  <h2 id="why-fast">1. Warum es bei gelöschten Videos schnell gehen muss</h2>
+  <p>Eine gelöschte Datei bleibt im Speicher, bis Android ihren Platz neu belegt. Ein Video belegt viel Platz, deshalb wird es viel eher von den nächsten Dateien teilweise überschrieben. Bis du es zurückhast:</p>
+  <ul>
+    <li>nimm keine neuen Videos auf und mach keine Serienbilder,</li>
+    <li>pausiere große Downloads, Offline-Karten und App-Updates,</li>
+    <li>verschiebe keine großen Dateien und setz das Handy nicht zurück.</li>
+  </ul>
+
+  <h2 id="trash">2. Prüfe die Papierkörbe</h2>
+  <p>Die meisten gelöschten Videos landen zuerst in einem Papierkorb, aus dem du sie mit einem Tippen zurückholst:</p>
+  <ul>
+    <li><strong>Galerie:</strong> das Album <em>Zuletzt gelöscht</em>, <em>Papierkorb</em> oder <em>Recycle Bin</em>.</li>
+    <li><strong>Google Fotos:</strong> <em>Sammlungen</em> oder <em>Bibliothek</em>, dann <em>Papierkorb</em>. Jedes Element zeigt die verbleibenden Tage.</li>
+    <li><strong>Dateimanager:</strong> Files von Google und Samsung Eigene Dateien haben einen eigenen Papierkorb.</li>
+    <li><strong>Videobearbeitungs-Apps</strong> behalten Entwürfe und Exporte oft in eigenen Ordnern oder Projekten.</li>
+  </ul>
+  <p>Unter <a href={L('/guides/check-recently-deleted-first/')}>alle Papierkörbe, die du prüfen solltest</a> steht, wo jeder davon zu finden ist.</p>
+
+  <h2 id="cloud">3. Prüfe Sicherungen und Chats</h2>
+  <p>Wurde das Video gesichert, liegt es vielleicht noch in deinem Cloud-Dienst (und in dessen Papierkorb). Hast du es in einem Chat geteilt, kannst du es dort vielleicht erneut herunterladen. Ein Video, das dir jemand geschickt hat, hat der Absender womöglich noch.</p>
+
+  <h2 id="scan">4. Scanne das Handy nach gelöschten Videos</h2>
+  <p>Hilft nichts davon, scanne das Handy. Du brauchst kein Root. Undeleter sucht im System-Papierkorb, in den Papierkörben und versteckten Ordnern, die Apps hinterlassen, und in versteckten Ordnern, die deine Galerie nicht anzeigt.</p>
+  <ol>
+    <li>Installiere <strong>Undeleter</strong> über Google Play und öffne die App.</li>
+    <li>Tippe auf <strong>Videos</strong> und erlaube den Speicherzugriff.</li>
+    <li>Lass die App geöffnet, bis der Scan fertig ist.</li>
+    <li><strong>Spiele</strong> die gefundenen Videos zur Kontrolle ab.</li>
+    <li>Wähle die gewünschten aus und tippe auf <strong>Wiederherstellen</strong>. Sie werden wieder auf deinem Handy gespeichert, gesammelt unter <strong>Wiederhergestellt</strong>.</li>
+  </ol>
+  <p>Undeleter findet MP4, MOV, 3GP, MKV und andere gängige Formate. Es funktioniert offline und lädt deine Videos nie hoch.</p>
+  <GuideCta campaign={campaign} heading="Jetzt nach gelöschten Videos scannen" text="Spiele jedes Video vor dem Wiederherstellen ab. Ohne Root, ohne Konto, und nichts wird hochgeladen." />
+
+  <h2 id="sd">5. Videos auf einer SD-Karte</h2>
+  <p>War das Video auf einer Speicherkarte, nutze den <a href={L('/features/deep-scan/')}>Tiefenscan</a> und füge die Karte hinzu, wenn er fragt, welcher Speicher gescannt werden soll. Der Tiefenscan findet auch Videos mit falschem Namen oder ohne Endung. Scannen ist kostenlos; das Wiederherstellen der Tiefenscan-Ergebnisse gehört zu Premium.</p>
+  <p>Speichere nichts Neues auf der Karte, bis du sie gescannt hast.</p>
+
+  <h2 id="partial">6. Wenn ein Video nicht abspielt</h2>
+  <p>Ein wiederhergestelltes Video, das vorzeitig abbricht oder sich nicht öffnen lässt, wurde wahrscheinlich vor dem Scan teilweise überschrieben. Leider kann keine App den fehlenden Teil rekonstruieren. Versuch es zuerst mit anderen Kopien: der Cloud, einem Chat oder der Person, die mitgefilmt hat.</p>
+  <p>Für die Zukunft: Schalte <a href={L('/features/photo-guard/')}>Photo Guard</a> im Tab Schutz von Undeleter ein und aktiviere die Option für <strong>Videos</strong>. Es behält von jedem neuen Video eine private Kopie, sodass sich ein gelöschtes sofort wiederherstellen lässt.</p>
+</GuideLayout>

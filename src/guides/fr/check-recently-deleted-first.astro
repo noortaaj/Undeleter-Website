@@ -1,0 +1,89 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideCta from '../../components/GuideCta.astro';
+import { lurl } from '../../i18n';
+
+const slug = 'check-recently-deleted-first';
+const campaign = `guide-${slug}`;
+const L = (p: string) => lurl('fr', p);
+
+const places: [string, string, string][] = [
+  ['Appli Galerie', 'Menu ou Albums, puis Supprimés récemment, Corbeille ou Recycle Bin', 'Souvent 30 jours ; l’album indique en général les jours restants'],
+  ['Galerie Samsung', 'Menu (trois traits), puis Corbeille', '30 jours'],
+  ['Google Photos', 'Collections ou Bibliothèque, puis Corbeille', 'Indiqué sur chaque élément ; actuellement jusqu’à 30 jours'],
+  ['Files by Google', 'Menu, puis Corbeille', '30 jours'],
+  ['Mes fichiers (Samsung)', 'Menu, puis Corbeille', 'Indiqué dans l’appli'],
+  ['OneDrive, Dropbox, Google Drive', 'L’appli ou le site, puis Corbeille', 'Dépend du service et de votre forfait'],
+];
+---
+<GuideLayout
+  slug={slug}
+  quickAnswer="Avant d’installer quoi que ce soit, ouvrez l’album Supprimés récemment ou la Corbeille de votre galerie, la Corbeille de Google Photos et celle de votre gestionnaire de fichiers. La plupart des téléphones y gardent les photos et fichiers supprimés environ 30 jours, et les restaurer ne prend qu’un toucher."
+  toc={[
+    ['why', 'Pourquoi presque rien n’est supprimé d’un coup'],
+    ['where', 'Où regarder sur votre téléphone'],
+    ['restore', 'Restaurer depuis une corbeille'],
+    ['empty', 'Si la corbeille est vide'],
+    ['later', 'Rendez la prochaine erreur facile à réparer'],
+  ]}
+  faq={[
+    { q: 'Où se trouve Supprimés récemment sur Android ?', a: 'Cela dépend de votre appli de galerie. Cherchez dans le menu ou l’onglet Albums un dossier appelé Supprimés récemment, Corbeille ou Recycle Bin. Dans Google Photos, c’est dans Collections ou Bibliothèque, puis Corbeille.' },
+    { q: 'Combien de temps Android garde-t-il les photos supprimées dans la corbeille ?', a: 'En général une trentaine de jours, mais chaque appli a sa propre règle. L’écran de la corbeille indique le plus souvent combien de jours il reste à chaque élément avant sa suppression définitive.' },
+    { q: 'J’ai vidé la corbeille. Puis-je encore récupérer la photo ?', a: 'Peut-être, si son espace sur le téléphone n’a pas encore été réutilisé. Arrêtez de prendre des photos et analysez le téléphone avec une appli de récupération dès que possible.' },
+  ]}
+>
+  <p>Dès que vous touchez Supprimer, la photo semble avoir disparu. En général, ce n’est pas le cas. Presque tous les téléphones Android et applis photo déplacent d’abord les éléments supprimés dans une corbeille et les y gardent des semaines. Vérifier prend deux minutes et ne demande rien d’installer.</p>
+
+  <h2 id="why">1. Pourquoi presque rien n’est supprimé d’un coup</h2>
+  <p>Les téléphones et les applis savent qu’on supprime parfois par erreur, alors ils ont ajouté un filet de sécurité. Depuis Android 11, le système lui-même peut garder les médias supprimés dans une corbeille, et les galeries, Google Photos et les gestionnaires de fichiers ont chacun la leur. Le hic : chacune a son nom et son délai.</p>
+
+  <h2 id="where">2. Où regarder sur votre téléphone</h2>
+  <p>Vérifiez-les dans cet ordre. Les noms des menus varient un peu selon le fabricant et la version de l’appli.</p>
+  <div class="table-scroll not-prose">
+    <table class="w-full border-collapse text-sm">
+      <thead>
+        <tr>
+          <th class="border border-outline bg-surface-variant px-3 py-2 text-start">Où</th>
+          <th class="border border-outline bg-surface-variant px-3 py-2 text-start">Comment l’ouvrir</th>
+          <th class="border border-outline bg-surface-variant px-3 py-2 text-start">Durée de conservation</th>
+        </tr>
+      </thead>
+      <tbody>
+        {places.map(([w, h, t]) => (
+          <tr><td class="border border-outline px-3 py-2 font-semibold">{w}</td><td class="border border-outline px-3 py-2">{h}</td><td class="border border-outline px-3 py-2">{t}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>Les délais changent de temps en temps (Google Photos a raccourci sa Corbeille en 2026) : fiez-vous au compteur de jours affiché dans la corbeille plutôt qu’à une liste, celle-ci comprise.</p>
+  <p>Vérifiez aussi :</p>
+  <ul>
+    <li><strong>La discussion d’où vient la photo</strong>, si quelqu’un vous l’a envoyée ou si vous l’avez envoyée.</li>
+    <li><strong>Vos autres appareils</strong> connectés au même compte cloud, comme une tablette ou un ordinateur.</li>
+  </ul>
+
+  <h2 id="restore">3. Restaurer depuis une corbeille</h2>
+  <ol>
+    <li>Ouvrez la corbeille.</li>
+    <li>Appuyez longuement sur la photo ou le fichier pour le sélectionner. Sélectionnez-en d’autres si besoin.</li>
+    <li>Touchez <strong>Restaurer</strong>. L’élément retrouve sa place, en général son album ou dossier d’origine.</li>
+  </ol>
+  <p>Pendant que vous y êtes, ne touchez pas <strong>Vider</strong> ni <strong>Supprimer définitivement</strong>.</p>
+
+  <h2 id="empty">4. Si la corbeille est vide</h2>
+  <p>Si l’élément n’est dans aucune corbeille, il est peut-être encore dans le stockage du téléphone, jusqu’à ce que quelque chose de nouveau soit enregistré par-dessus. La rapidité compte maintenant :</p>
+  <ol>
+    <li>Arrêtez de prendre des photos et des vidéos, et mettez en pause téléchargements et mises à jour.</li>
+    <li>Analysez le téléphone avec une appli de récupération. Undeleter cherche dans la corbeille du système, les corbeilles laissées par d’autres applis, les dossiers cachés et les copies d’aperçu, sans root.</li>
+    <li>Parcourez ce qu’il trouve et restaurez ce dont vous avez besoin.</li>
+  </ol>
+  <GuideCta campaign={campaign} heading="Corbeille vide ? Analysez le téléphone" text="Undeleter vérifie les endroits qu’une corbeille ne vous montre pas. Gratuit à télécharger et pour analyser." />
+  <p>Le pas à pas complet se trouve dans <a href={L('/guides/recover-deleted-photos-android-no-root/')}>Comment récupérer des photos supprimées sur Android sans root</a>.</p>
+
+  <h2 id="later">5. Rendez la prochaine erreur facile à réparer</h2>
+  <ul>
+    <li><strong>Laissez la corbeille activée.</strong> Certaines galeries permettent de désactiver la Corbeille dans les réglages. Gardez-la activée.</li>
+    <li><strong>Sauvegardez vos photos</strong> sur un service de cloud.</li>
+    <li><strong>Activez <a href={L('/features/photo-guard/')}>Photo Guard</a></strong> dans Undeleter. Il garde sa propre copie privée de chaque nouvelle photo : même une photo supprimée de toutes les corbeilles peut être restaurée tant que la copie existe.</li>
+  </ul>
+</GuideLayout>

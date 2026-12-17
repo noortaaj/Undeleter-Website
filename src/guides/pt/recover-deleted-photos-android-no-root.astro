@@ -1,0 +1,99 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideCta from '../../components/GuideCta.astro';
+import PhoneShot from '../../components/PhoneShot.astro';
+import { shotsFor } from '../../lib/shots';
+import { SITE } from '../../lib/site';
+import { lurl } from '../../i18n';
+
+const slug = 'recover-deleted-photos-android-no-root';
+const campaign = `guide-${slug}`;
+const L = (p: string) => lurl('pt', p);
+const SHOTS = shotsFor('pt');
+---
+<GuideLayout
+  slug={slug}
+  quickAnswer="Confira primeiro o álbum Excluídos recentemente ou a Lixeira da galeria e a Lixeira do Google Fotos: a maioria das fotos apagadas ainda está lá. Se não estiver, pare de tirar fotos e verifique o celular com um app de recuperação que funcione sem root, como o Undeleter. Ele encontra fotos que ficaram em lixeiras, pastas de apps, pastas ocultas e cópias de prévia."
+  toc={[
+    ['stop', 'Não use a câmera por enquanto'],
+    ['trash', 'Confira primeiro as lixeiras'],
+    ['other-copies', 'Procure outras cópias'],
+    ['scan', 'Verifique o celular sem root'],
+    ['expect', 'O que esperar de uma verificação'],
+    ['prevent', 'Nunca mais perca uma foto nova'],
+  ]}
+  faq={[
+    { q: 'Dá para recuperar fotos apagadas no Android sem root?', a: 'Muitas vezes sim. Muitas fotos apagadas ainda estão em uma lixeira, na pasta de outro app ou nas cópias de prévia do celular, e um app consegue chegar a elas sem root. Fotos cujo espaço foi substituído não podem ser recuperadas por nenhum app, com ou sem root.' },
+    { q: 'Por quanto tempo as fotos apagadas ficam no celular Android?', a: 'Na lixeira da galeria ou do Google Fotos, normalmente até 30 dias; a tela da lixeira mostra os dias restantes de cada item. Depois disso, a foto só fica no armazenamento até o Android reutilizar o espaço, o que pode levar minutos ou semanas, dependendo do uso do celular.' },
+    { q: 'Por que só recuperei uma versão pequena da foto?', a: 'Quando o arquivo original sumiu, um app de recuperação às vezes ainda encontra a cópia menor que o celular guardava para as prévias. É melhor que nada, mas não tem a resolução completa. O Undeleter mostra a resolução de cada resultado para você saber.' },
+    { q: 'Preciso de um computador para recuperar fotos apagadas?', a: 'Não. Você pode conferir as lixeiras e verificar com um app direto no celular.' },
+  ]}
+>
+  <p>Apagar a foto errada é um dos erros mais comuns no celular, e a boa notícia é que uma foto apagada muitas vezes ainda não sumiu de verdade. Este guia mostra primeiro os lugares grátis para conferir, depois explica como verificar o celular em busca de fotos apagadas sem fazer root, e o que dá para esperar com honestidade.</p>
+
+  <h2 id="stop">1. Não use a câmera por enquanto</h2>
+  <p>Quando um arquivo é apagado, o Android marca o espaço dele como livre. Os dados da foto ficam ali até que algo novo seja salvo por cima. Cada foto, vídeo, download ou atualização de app pode ser o que a substitui.</p>
+  <ul>
+    <li>Não tire fotos nem grave vídeos até terminar.</li>
+    <li>Evite downloads grandes e atualizações de apps.</li>
+    <li>Não restaure o celular para as configurações de fábrica. Depois disso, a recuperação fica quase impossível.</li>
+  </ul>
+
+  <h2 id="trash">2. Confira primeiro as lixeiras</h2>
+  <p>A maioria dos celulares e apps de fotos não apaga uma foto na hora. Eles a movem para uma lixeira por um tempo. Conferir leva dois minutos e não custa nada:</p>
+  <ul>
+    <li><strong>Seu app de galeria.</strong> Procure um álbum chamado <em>Excluídos recentemente</em>, <em>Lixeira</em> ou <em>Recycle Bin</em>. Nos celulares Samsung, ele fica no menu da Galeria; veja o <a href={L('/guides/recover-deleted-photos-samsung/')}>guia para Samsung</a>.</li>
+    <li><strong>Google Fotos.</strong> Abra <em>Coleções</em> (ou <em>Biblioteca</em>), depois <em>Lixeira</em>. Cada item mostra quantos dias faltam para ser apagado de vez.</li>
+    <li><strong>Seu gerenciador de arquivos.</strong> O Files do Google e muitos outros têm sua própria Lixeira, que guarda os arquivos por 30 dias.</li>
+  </ul>
+  <p>Se a foto estiver lá, selecione e toque em <strong>Restaurar</strong>. Pronto. Há uma lista maior em <a href={L('/guides/check-recently-deleted-first/')}>Confira primeiro estas lixeiras</a>.</p>
+
+  <h2 id="other-copies">3. Procure outras cópias</h2>
+  <p>Antes de verificar, pense onde mais a foto pode estar:</p>
+  <ul>
+    <li><strong>Backup na nuvem.</strong> Se o backup do Google Fotos, OneDrive ou outro serviço estava ativado, a foto pode ainda estar na nuvem mesmo que tenha saído do celular. Confira o site ou o app do serviço, e a lixeira dele.</li>
+    <li><strong>Conversas.</strong> Se você enviou ou recebeu a foto em um app de mensagens, abra a conversa; ela pode ainda estar lá para salvar de novo.</li>
+    <li><strong>Outras pessoas e aparelhos.</strong> Alguém que aparece na foto, um tablet ou um computador sincronizado pode ter uma cópia.</li>
+  </ul>
+
+  <h2 id="scan">4. Verifique o celular sem root</h2>
+  <p>Se a foto não estiver em nenhuma lixeira nem backup, um app de recuperação pode procurar o que ainda resta no celular. Não precisa fazer root. O root é arriscado, pode anular a garantia e não é necessário para chegar aos lugares onde as fotos apagadas mais costumam ficar:</p>
+  <ul>
+    <li>a lixeira do sistema e as lixeiras que outros apps mantêm no armazenamento,</li>
+    <li>arquivos e pastas ocultos que a galeria não mostra,</li>
+    <li>as cópias menores que o celular guarda para mostrar as prévias.</li>
+  </ul>
+
+  <h3>Como verificar com o Undeleter</h3>
+  <div class="not-prose my-6 grid items-start gap-6 sm:grid-cols-[1fr_12rem]">
+    <ol class="list-decimal space-y-2 ps-6">
+      <li>Instale o <strong>Undeleter</strong> pelo Google Play.</li>
+      <li>Abra o app e toque em <strong>Fotos</strong>. Permita o acesso ao armazenamento quando ele pedir; o app precisa disso para verificar o celular.</li>
+      <li>Deixe o app aberto durante a verificação. Ele lê a lixeira do sistema, procura nas lixeiras, indexa a galeria e busca mídias ocultas.</li>
+      <li>Veja os resultados. Cada foto mostra a resolução e o tamanho. Abra qualquer foto para conferir.</li>
+      <li>Selecione as fotos que quiser e toque em <strong>Restaurar</strong>. Elas são salvas de novo no celular, reunidas em <strong>Recuperados</strong>.</li>
+    </ol>
+    <div class="mx-auto w-full max-w-[12rem]">
+      <PhoneShot src={SHOTS.preview} alt="Recuperação de fotos do Undeleter com fotos apagadas encontradas em lixeiras e pastas de apps, prontas para restaurar" />
+    </div>
+  </div>
+  <p>O Undeleter funciona no Android 7 ou superior, não precisa de conta e verifica offline: suas fotos nunca saem do celular. O app é grátis para baixar e verificar, e você pode restaurar depois de um anúncio curto ou com o Premium.</p>
+  <GuideCta campaign={campaign} heading="Procure suas fotos apagadas agora" />
+  <p>Se a verificação rápida não encontrar, a <a href={L('/features/deep-scan/')}>busca profunda</a> vai mais longe, incluindo arquivos salvos com o nome errado e cartões SD. A busca profunda é grátis; restaurar os resultados dela faz parte do Premium.</p>
+
+  <h2 id="expect">5. O que esperar de uma verificação</h2>
+  <p>Preferimos ser honestos a prometer demais:</p>
+  <ul>
+    <li><strong>Fotos apagadas recentemente</strong> têm mais chances, principalmente se você usou pouco o celular desde então.</li>
+    <li><strong>Alguns resultados são cópias pequenas de prévia</strong>, não a foto inteira. Confira a resolução antes de restaurar.</li>
+    <li><strong>Fotos substituídas não voltam.</strong> Se o espaço foi reutilizado, nenhum app consegue recuperar a foto, não importa o que prometa.</li>
+    <li><strong>Fotos de muito tempo atrás ou de antes de uma redefinição</strong> dificilmente vão aparecer.</li>
+  </ul>
+
+  <h2 id="prevent">6. Nunca mais perca uma foto nova</h2>
+  <p>Duas coisas evitam que isso aconteça de novo:</p>
+  <ul>
+    <li><strong>Ative o backup na nuvem</strong> das fotos, para existir uma cópia fora do celular.</li>
+    <li><strong>Ative o <a href={L('/features/photo-guard/')}>Photo Guard</a></strong> no Undeleter (aba Proteger). Ele guarda no celular uma cópia privada de cada foto nova por {SITE.photoGuardDaysFree} dias ({SITE.photoGuardDaysPremium} com o Premium), então, se uma for apagada da galeria, você a restaura em segundos.</li>
+  </ul>
+</GuideLayout>

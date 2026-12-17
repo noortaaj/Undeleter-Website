@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import icon from '../assets/app-icon.png';
 import PlayButton from './PlayButton.astro';
+import { langOf, t } from '../i18n';
 
 /** The in-article box that offers the app at the point in a guide where it becomes the next step. */
 interface Props {
@@ -9,11 +10,8 @@ interface Props {
   heading?: string;
   text?: string;
 }
-const {
-  campaign,
-  heading = 'Scan your phone with Undeleter',
-  text = 'Free to download and scan. No root, no account, and your files never leave your phone.',
-} = Astro.props;
+const ui = t(langOf(Astro.url)).ui;
+const { campaign, heading = ui.guideCtaHeading, text = ui.guideCtaText } = Astro.props;
 ---
 <aside class="not-prose card my-8 flex flex-col gap-4 p-5 sm:flex-row sm:items-center">
   <Image src={icon} alt="" width={56} height={56} densities={[1, 2, 3]} class="size-14 shrink-0 rounded-2xl" loading="lazy" />

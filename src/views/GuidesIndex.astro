@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { guidesFor } from '../lib/guides';
+import { langOf, lurl, t } from '../i18n';
+
+const lang = langOf(Astro.url);
+const d = t(lang);
+const p = d.pages.guides;
+const GUIDES = guidesFor(lang);
+const L = (path: string) => lurl(lang, path);
+
+const campaign = 'guides';
+const siteUrl = new URL(import.meta.env.BASE_URL, Astro.site).toString();
+const list = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: GUIDES.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(L(`/guides/${g.slug}/`), siteUrl).toString(), name: g.h1 })),
+};
+---
+<BaseLayout title={p.title} description={p.description} campaign={campaign}>
+  <JsonLd slot="head" data={list} />
+  <section class="brand-glow">
+    <div class="container-ud py-10 md:py-16">
+      <Breadcrumbs trail={[{ path: '/' }, { name: d.ui.nav.guides, path: '/guides/' }]} />
+      <h1 class="mt-6 text-4xl sm:text-5xl">{p.h1}</h1>
+      <p class="mt-5 max-w-2xl text-lg text-muted">{p.lede}</p>
+    </div>
+  </section>
+
+  <div class="container-ud grid gap-5 py-12 sm:grid-cols-2 lg:grid-cols-3">
+    {GUIDES.map((g) => (
+      <a href={L(`/guides/${g.slug}/`)} class="card flex h-full flex-col gap-3 p-6 text-text no-underline transition-transform hover:-translate-y-0.5 hover:border-accent">
+        <span class="flex size-11 items-center justify-center rounded-2xl bg-accent-tint text-accent"><Icon name={g.icon} /></span>
+        <h2 class="text-lg">{g.h1}</h2>
+        <p class="text-sm text-muted">{g.card}</p>
+        <span class="mt-auto pt-2 text-xs text-muted">{d.ui.minRead(g.minutes)}</span>
+      </a>
+    ))}
+  </div>
+
+  <CtaBand campaign={campaign} />
+</BaseLayout>

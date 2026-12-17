@@ -1,0 +1,99 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideCta from '../../components/GuideCta.astro';
+import PhoneShot from '../../components/PhoneShot.astro';
+import { shotsFor } from '../../lib/shots';
+import { SITE } from '../../lib/site';
+import { lurl } from '../../i18n';
+
+const slug = 'recover-deleted-photos-android-no-root';
+const campaign = `guide-${slug}`;
+const L = (p: string) => lurl('it', p);
+const SHOTS = shotsFor('it');
+---
+<GuideLayout
+  slug={slug}
+  quickAnswer="Controlla prima l’album Eliminati di recente o il Cestino della galleria e il Cestino di Google Foto: la maggior parte delle foto cancellate è ancora lì. Se non c’è, smetti di scattare foto e scansiona il telefono con un’app di recupero che funziona senza root, come Undeleter. Trova le foto rimaste nei cestini, nelle cartelle delle app, nelle cartelle nascoste e nelle copie di anteprima."
+  toc={[
+    ['stop', 'Per ora non usare la fotocamera'],
+    ['trash', 'Controlla prima i cestini'],
+    ['other-copies', 'Cerca altre copie'],
+    ['scan', 'Scansiona il telefono senza root'],
+    ['expect', 'Cosa aspettarsi da una scansione'],
+    ['prevent', 'Non perdere mai più una nuova foto'],
+  ]}
+  faq={[
+    { q: 'Si possono recuperare foto cancellate su Android senza root?', a: 'Spesso sì. Molte foto cancellate sono ancora in un cestino, nella cartella di un’altra app o nelle copie di anteprima del telefono, e un’app può raggiungerle senza root. Le foto il cui spazio è stato sovrascritto non possono essere recuperate da nessuna app, con o senza root.' },
+    { q: 'Per quanto tempo restano le foto cancellate su un telefono Android?', a: 'Nel cestino della galleria o di Google Foto, di solito fino a 30 giorni; la schermata del cestino mostra i giorni rimasti per ogni elemento. Dopo, la foto resta nella memoria solo finché Android non ne riutilizza lo spazio, il che può richiedere minuti o settimane a seconda di quanto usi il telefono.' },
+    { q: 'Perché ho recuperato solo una versione piccola della mia foto?', a: 'Quando il file originale non c’è più, un’app di recupero a volte trova ancora la copia più piccola che il telefono teneva per le anteprime. Meglio di niente, ma non è a piena risoluzione. Undeleter mostra la risoluzione di ogni risultato, così lo sai.' },
+    { q: 'Serve un computer per recuperare le foto cancellate?', a: 'No. Puoi controllare i cestini e scansionare con un’app direttamente dal telefono.' },
+  ]}
+>
+  <p>Cancellare la foto sbagliata è uno degli errori più comuni con il telefono, e la buona notizia è che una foto cancellata spesso non è ancora sparita davvero. Questa guida ti accompagna prima nei posti gratuiti da controllare, poi spiega come scansionare il telefono senza fare il root, e cosa puoi aspettarti onestamente.</p>
+
+  <h2 id="stop">1. Per ora non usare la fotocamera</h2>
+  <p>Quando un file viene cancellato, Android segna il suo spazio come libero. I dati della foto restano lì finché non ci viene salvato sopra qualcosa di nuovo. Ogni nuova foto, video, download o aggiornamento di app potrebbe sovrascriverla.</p>
+  <ul>
+    <li>Non scattare nuove foto né girare video finché non hai finito.</li>
+    <li>Evita download grandi e aggiornamenti delle app.</li>
+    <li>Non ripristinare il telefono ai dati di fabbrica. Dopo un ripristino, il recupero è quasi impossibile.</li>
+  </ul>
+
+  <h2 id="trash">2. Controlla prima i cestini</h2>
+  <p>La maggior parte dei telefoni e delle app di foto non elimina subito una foto. La sposta per un po’ in un cestino. Controllare richiede due minuti e non costa nulla:</p>
+  <ul>
+    <li><strong>L’app della galleria.</strong> Cerca un album chiamato <em>Eliminati di recente</em>, <em>Cestino</em> o <em>Recycle Bin</em>. Sui telefoni Samsung è nel menu della Galleria; vedi la <a href={L('/guides/recover-deleted-photos-samsung/')}>guida Samsung</a>.</li>
+    <li><strong>Google Foto.</strong> Apri <em>Raccolte</em> (o <em>Libreria</em>), poi <em>Cestino</em>. Ogni elemento mostra quanti giorni restano prima della cancellazione definitiva.</li>
+    <li><strong>Il gestore di file.</strong> Files di Google e molti altri gestori hanno un proprio Cestino che conserva i file per 30 giorni.</li>
+  </ul>
+  <p>Se la foto è lì, selezionala e tocca <strong>Ripristina</strong>. Fatto. Un elenco più completo è in <a href={L('/guides/check-recently-deleted-first/')}>Controlla prima questi cestini</a>.</p>
+
+  <h2 id="other-copies">3. Cerca altre copie</h2>
+  <p>Prima di scansionare, pensa a dove altro potrebbe essere la foto:</p>
+  <ul>
+    <li><strong>Backup nel cloud.</strong> Se era attivo il backup su Google Foto, OneDrive o un altro servizio, la foto potrebbe essere ancora nel cloud anche se non è più sul telefono. Controlla il sito o l’app del servizio, e anche il suo cestino.</li>
+    <li><strong>Chat.</strong> Se hai inviato o ricevuto la foto in un’app di messaggistica, apri quella chat: la foto potrebbe essere ancora lì da salvare.</li>
+    <li><strong>Altre persone e dispositivi.</strong> Qualcuno presente nella foto, un tablet o un computer sincronizzato potrebbe averne una copia.</li>
+  </ul>
+
+  <h2 id="scan">4. Scansiona il telefono senza root</h2>
+  <p>Se la foto non è in nessun cestino né backup, un’app di recupero può cercare ciò che resta sul telefono. Non serve fare il root. Il root è rischioso, può far decadere la garanzia e non è necessario per raggiungere i posti dove le foto cancellate restano più spesso:</p>
+  <ul>
+    <li>il cestino di sistema e i cestini che altre app tengono nella memoria,</li>
+    <li>file e cartelle nascosti che la galleria non mostra,</li>
+    <li>le copie più piccole che il telefono conserva per mostrare le anteprime.</li>
+  </ul>
+
+  <h3>Come scansionare con Undeleter</h3>
+  <div class="not-prose my-6 grid items-start gap-6 sm:grid-cols-[1fr_12rem]">
+    <ol class="list-decimal space-y-2 ps-6">
+      <li>Installa <strong>Undeleter</strong> da Google Play.</li>
+      <li>Aprilo e tocca <strong>Foto</strong>. Consenti l’accesso alla memoria quando te lo chiede; all’app serve per scansionare il telefono.</li>
+      <li>Tieni l’app aperta durante la scansione. Legge il cestino di sistema, cerca nei cestini, indicizza la galleria e cerca i contenuti nascosti.</li>
+      <li>Sfoglia i risultati. Ogni foto mostra risoluzione e dimensione. Apri qualsiasi foto per controllarla.</li>
+      <li>Seleziona le foto che vuoi e tocca <strong>Ripristina</strong>. Vengono salvate di nuovo sul telefono, raccolte in <strong>Recuperati</strong>.</li>
+    </ol>
+    <div class="mx-auto w-full max-w-[12rem]">
+      <PhoneShot src={SHOTS.preview} alt="Recupero foto di Undeleter con foto cancellate trovate nei cestini e nelle cartelle delle app, pronte da ripristinare" />
+    </div>
+  </div>
+  <p>Undeleter funziona su Android 7 e successivi, non richiede account e scansiona offline: le tue foto non lasciano mai il telefono. L’app è gratis da scaricare e per la scansione, e puoi ripristinare dopo una breve pubblicità o con Premium.</p>
+  <GuideCta campaign={campaign} heading="Cerca subito le foto cancellate" />
+  <p>Se la scansione rapida non la trova, la <a href={L('/features/deep-scan/')}>scansione approfondita</a> cerca più a fondo, anche tra i file salvati con il nome sbagliato e sulle schede SD. La scansione approfondita è gratuita; il ripristino dei suoi risultati fa parte di Premium.</p>
+
+  <h2 id="expect">5. Cosa aspettarsi da una scansione</h2>
+  <p>Preferiamo essere onesti piuttosto che promettere troppo:</p>
+  <ul>
+    <li><strong>Le foto cancellate di recente</strong> hanno le migliori possibilità, soprattutto se da allora hai usato poco il telefono.</li>
+    <li><strong>Alcuni risultati sono piccole copie di anteprima</strong>, non la foto intera. Controlla la risoluzione prima di ripristinare.</li>
+    <li><strong>Le foto sovrascritte non tornano.</strong> Se lo spazio è stato riutilizzato, nessuna app può recuperare la foto, qualunque cosa prometta.</li>
+    <li><strong>Le foto di molto tempo fa o di prima di un ripristino</strong> difficilmente compariranno.</li>
+  </ul>
+
+  <h2 id="prevent">6. Non perdere mai più una nuova foto</h2>
+  <p>Due cose evitano che ti succeda di nuovo:</p>
+  <ul>
+    <li><strong>Attiva il backup nel cloud</strong> delle foto, così esiste una copia fuori dal telefono.</li>
+    <li><strong>Attiva <a href={L('/features/photo-guard/')}>Photo Guard</a></strong> in Undeleter (scheda Proteggi). Conserva sul telefono una copia privata di ogni nuova foto per {SITE.photoGuardDaysFree} giorni ({SITE.photoGuardDaysPremium} con Premium): se una viene cancellata dalla galleria, la ripristini in pochi secondi.</li>
+  </ul>
+</GuideLayout>

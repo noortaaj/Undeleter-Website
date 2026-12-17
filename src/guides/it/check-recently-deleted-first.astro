@@ -1,0 +1,89 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideCta from '../../components/GuideCta.astro';
+import { lurl } from '../../i18n';
+
+const slug = 'check-recently-deleted-first';
+const campaign = `guide-${slug}`;
+const L = (p: string) => lurl('it', p);
+
+const places: [string, string, string][] = [
+  ['App Galleria', 'Menu o Album, poi Eliminati di recente, Cestino o Recycle Bin', 'Spesso 30 giorni; l’album di solito mostra i giorni rimasti'],
+  ['Galleria Samsung', 'Menu (tre linee), poi Cestino', '30 giorni'],
+  ['Google Foto', 'Raccolte o Libreria, poi Cestino', 'Indicato su ogni elemento; ora fino a 30 giorni'],
+  ['Files di Google', 'Menu, poi Cestino', '30 giorni'],
+  ['Archivio (Samsung)', 'Menu, poi Cestino', 'Indicato nell’app'],
+  ['OneDrive, Dropbox, Google Drive', 'L’app o il sito, poi Cestino', 'Dipende dal servizio e dal tuo piano'],
+];
+---
+<GuideLayout
+  slug={slug}
+  quickAnswer="Prima di installare qualsiasi cosa, apri l’album Eliminati di recente o il Cestino della galleria, il Cestino di Google Foto e quello del gestore di file. La maggior parte dei telefoni conserva lì foto e file cancellati per circa 30 giorni, e ripristinarli richiede un tocco."
+  toc={[
+    ['why', 'Perché quasi niente viene cancellato subito'],
+    ['where', 'Dove guardare sul telefono'],
+    ['restore', 'Come ripristinare da un cestino'],
+    ['empty', 'Se il cestino è vuoto'],
+    ['later', 'Rendi facile rimediare al prossimo errore'],
+  ]}
+  faq={[
+    { q: 'Dove si trova Eliminati di recente su Android?', a: 'Dipende dall’app della galleria. Cerca nel menu o nella scheda Album una cartella chiamata Eliminati di recente, Cestino o Recycle Bin. In Google Foto si trova in Raccolte o Libreria, poi Cestino.' },
+    { q: 'Per quanto tempo Android tiene le foto cancellate nel cestino?', a: 'Di solito circa 30 giorni, ma ogni app ha la sua regola. La schermata del cestino di solito mostra quanti giorni restano a ogni elemento prima della cancellazione definitiva.' },
+    { q: 'Ho svuotato il cestino. Posso ancora recuperare la foto?', a: 'Forse, se il suo spazio sul telefono non è ancora stato riutilizzato. Smetti di scattare foto e scansiona il telefono con un’app di recupero il prima possibile.' },
+  ]}
+>
+  <p>Appena tocchi Elimina, la foto sembra sparita. Di solito non è così. Quasi tutti i telefoni Android e le app di foto spostano prima gli elementi cancellati in un cestino e li tengono lì per settimane. Controllare richiede due minuti e non serve installare nulla.</p>
+
+  <h2 id="why">1. Perché quasi niente viene cancellato subito</h2>
+  <p>Telefoni e app sanno che si cancella per sbaglio, quindi hanno aggiunto una rete di sicurezza. Da Android 11 il sistema stesso può tenere i contenuti cancellati in un cestino, e gallerie, Google Foto e gestori di file hanno ciascuno il proprio. Il problema: ognuno ha un nome e una scadenza diversi.</p>
+
+  <h2 id="where">2. Dove guardare sul telefono</h2>
+  <p>Controllali in questo ordine. I nomi dei menu cambiano un po’ a seconda del produttore e della versione dell’app.</p>
+  <div class="table-scroll not-prose">
+    <table class="w-full border-collapse text-sm">
+      <thead>
+        <tr>
+          <th class="border border-outline bg-surface-variant px-3 py-2 text-start">Dove</th>
+          <th class="border border-outline bg-surface-variant px-3 py-2 text-start">Come aprirlo</th>
+          <th class="border border-outline bg-surface-variant px-3 py-2 text-start">Per quanto conserva gli elementi</th>
+        </tr>
+      </thead>
+      <tbody>
+        {places.map(([w, h, t]) => (
+          <tr><td class="border border-outline px-3 py-2 font-semibold">{w}</td><td class="border border-outline px-3 py-2">{h}</td><td class="border border-outline px-3 py-2">{t}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>Le scadenze cambiano di tanto in tanto (Google Foto ha accorciato il suo Cestino nel 2026), quindi fidati del contatore dei giorni nel cestino più che di qualsiasi elenco, compreso questo.</p>
+  <p>Controlla anche:</p>
+  <ul>
+    <li><strong>La chat da cui viene la foto</strong>, se qualcuno te l’ha inviata o se l’hai inviata tu.</li>
+    <li><strong>Altri dispositivi</strong> collegati allo stesso account cloud, come un tablet o un computer.</li>
+  </ul>
+
+  <h2 id="restore">3. Come ripristinare da un cestino</h2>
+  <ol>
+    <li>Apri il cestino.</li>
+    <li>Tieni premuto sulla foto o sul file per selezionarlo. Selezionane altri se serve.</li>
+    <li>Tocca <strong>Ripristina</strong>. Torna dov’era, di solito nell’album o nella cartella originale.</li>
+  </ol>
+  <p>Mentre sei lì, non toccare <strong>Svuota</strong> né <strong>Elimina definitivamente</strong>.</p>
+
+  <h2 id="empty">4. Se il cestino è vuoto</h2>
+  <p>Se l’elemento non è in nessun cestino, potrebbe essere ancora nella memoria del telefono finché non ci viene salvato sopra qualcosa di nuovo. Adesso conta la velocità:</p>
+  <ol>
+    <li>Smetti di scattare foto e girare video, e metti in pausa download e aggiornamenti.</li>
+    <li>Scansiona il telefono con un’app di recupero. Undeleter cerca nel cestino di sistema, nei cestini lasciati da altre app, nelle cartelle nascoste e nelle copie di anteprima, senza root.</li>
+    <li>Sfoglia ciò che trova e ripristina quello che ti serve.</li>
+  </ol>
+  <GuideCta campaign={campaign} heading="Cestino vuoto? Scansiona il telefono" text="Undeleter controlla i posti che un cestino non ti mostra. Gratis da scaricare e per la scansione." />
+  <p>Trovi la procedura completa in <a href={L('/guides/recover-deleted-photos-android-no-root/')}>Come recuperare foto cancellate su Android senza root</a>.</p>
+
+  <h2 id="later">5. Rendi facile rimediare al prossimo errore</h2>
+  <ul>
+    <li><strong>Lascia attivo il cestino.</strong> Alcune gallerie permettono di disattivare il Cestino nelle impostazioni. Tienilo attivo.</li>
+    <li><strong>Fai il backup delle foto</strong> su un servizio cloud.</li>
+    <li><strong>Attiva <a href={L('/features/photo-guard/')}>Photo Guard</a></strong> in Undeleter. Conserva una propria copia privata di ogni nuova foto, così anche una foto cancellata da tutti i cestini si può ripristinare finché la copia esiste.</li>
+  </ul>
+</GuideLayout>

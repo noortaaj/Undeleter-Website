@@ -1,0 +1,70 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideCta from '../../components/GuideCta.astro';
+import { lurl } from '../../i18n';
+
+const slug = 'recover-deleted-videos-android';
+const campaign = `guide-${slug}`;
+const L = (p: string) => lurl('pt', p);
+---
+<GuideLayout
+  slug={slug}
+  quickAnswer="Pare agora de gravar e baixar, porque vídeos são substituídos rápido. Depois confira a lixeira da galeria, a Lixeira do Google Fotos e a do gerenciador de arquivos. Se o vídeo não estiver lá, verifique o celular com um app de recuperação como o Undeleter, assista ao que ele encontrar e restaure os vídeos de que precisa."
+  toc={[
+    ['why-fast', 'Por que com vídeos é preciso correr'],
+    ['trash', 'Confira as lixeiras'],
+    ['cloud', 'Confira backups e conversas'],
+    ['scan', 'Verifique o celular em busca de vídeos apagados'],
+    ['sd', 'Vídeos em um cartão SD'],
+    ['partial', 'Se um vídeo não abrir'],
+  ]}
+  faq={[
+    { q: 'Dá para recuperar um vídeo apagado no Android?', a: 'Muitas vezes sim, se ele ainda estiver em uma lixeira ou se o espaço dele no celular não tiver sido reutilizado. Verifique o quanto antes: vídeos são grandes, então arquivos novos substituem o espaço deles mais rápido que o das fotos.' },
+    { q: 'Para onde vão os vídeos apagados no Android?', a: 'Normalmente primeiro para uma lixeira: o álbum Excluídos recentemente ou a Lixeira da galeria, a Lixeira do Google Fotos ou a do gerenciador de arquivos. Depois disso, o vídeo só fica no armazenamento até que algo novo seja salvo por cima.' },
+    { q: 'Posso assistir a um vídeo recuperado antes de salvar?', a: 'No Undeleter, sim. Você pode reproduzir cada vídeo dos resultados antes de restaurar.' },
+    { q: 'Por que o vídeo recuperado não abre?', a: 'Se parte do vídeo foi substituída antes da verificação, o arquivo pode estar incompleto. Nenhum app consegue reconstruir a parte que falta; é por isso que verificar cedo faz tanta diferença.' },
+  ]}
+>
+  <p>Apagou o clipe errado ou levou um vídeo junto ao liberar espaço? Vídeos muitas vezes podem ser recuperados, mas é preciso agir mais rápido do que com fotos. Este guia explica por quê, onde procurar primeiro e como verificar o celular em busca de vídeos apagados e ocultos.</p>
+
+  <h2 id="why-fast">1. Por que com vídeos é preciso correr</h2>
+  <p>Um arquivo apagado fica no armazenamento até o Android reutilizar o espaço dele. Um vídeo ocupa muito espaço, então é bem mais provável que os próximos arquivos o substituam em parte. Até recuperá-lo:</p>
+  <ul>
+    <li>não grave vídeos novos nem tire fotos em sequência,</li>
+    <li>pause downloads grandes, mapas offline e atualizações de apps,</li>
+    <li>não mova arquivos grandes nem restaure o celular.</li>
+  </ul>
+
+  <h2 id="trash">2. Confira as lixeiras</h2>
+  <p>A maioria dos vídeos apagados vai primeiro para uma lixeira, de onde dá para restaurar com um toque:</p>
+  <ul>
+    <li><strong>Galeria:</strong> o álbum <em>Excluídos recentemente</em>, <em>Lixeira</em> ou <em>Recycle Bin</em>.</li>
+    <li><strong>Google Fotos:</strong> <em>Coleções</em> ou <em>Biblioteca</em>, depois <em>Lixeira</em>. Cada item mostra os dias restantes.</li>
+    <li><strong>Gerenciador de arquivos:</strong> o Files do Google e o Meus Arquivos da Samsung têm lixeira própria.</li>
+    <li><strong>Apps de edição de vídeo</strong> costumam guardar rascunhos e exportações em pastas ou projetos próprios.</li>
+  </ul>
+  <p>Veja <a href={L('/guides/check-recently-deleted-first/')}>todas as lixeiras para conferir</a> e onde fica cada uma.</p>
+
+  <h2 id="cloud">3. Confira backups e conversas</h2>
+  <p>Se o vídeo tinha backup, pode ainda estar no seu serviço de nuvem (e na lixeira dele). Se você compartilhou o vídeo em uma conversa, talvez dê para baixá-lo de novo dali. Um vídeo que alguém enviou para você pode ainda estar com quem enviou.</p>
+
+  <h2 id="scan">4. Verifique o celular em busca de vídeos apagados</h2>
+  <p>Se nada disso funcionar, verifique o celular. Não precisa de root. O Undeleter procura na lixeira do sistema, nas lixeiras e pastas ocultas que os apps deixam e nas pastas ocultas que a galeria não mostra.</p>
+  <ol>
+    <li>Instale o <strong>Undeleter</strong> pelo Google Play e abra o app.</li>
+    <li>Toque em <strong>Vídeos</strong> e permita o acesso ao armazenamento.</li>
+    <li>Deixe o app aberto até a verificação terminar.</li>
+    <li><strong>Assista</strong> aos vídeos encontrados para conferir.</li>
+    <li>Selecione os que quiser e toque em <strong>Restaurar</strong>. Eles são salvos de novo no celular, reunidos em <strong>Recuperados</strong>.</li>
+  </ol>
+  <p>O Undeleter encontra MP4, MOV, 3GP, MKV e outros formatos comuns. Ele funciona offline e nunca envia seus vídeos.</p>
+  <GuideCta campaign={campaign} heading="Procure seus vídeos apagados agora" text="Assista a cada vídeo antes de restaurar. Sem root, sem conta, e nada é enviado." />
+
+  <h2 id="sd">5. Vídeos em um cartão SD</h2>
+  <p>Se o vídeo estava em um cartão de memória, use a <a href={L('/features/deep-scan/')}>busca profunda</a> e adicione o cartão quando ela perguntar qual armazenamento verificar. A busca profunda também encontra vídeos salvos com o nome errado ou sem extensão. A verificação é grátis; restaurar os resultados da busca profunda faz parte do Premium.</p>
+  <p>Não salve nada novo no cartão até verificá-lo.</p>
+
+  <h2 id="partial">6. Se um vídeo não abrir</h2>
+  <p>Um vídeo recuperado que para antes da hora ou não abre provavelmente foi substituído em parte antes da verificação. Infelizmente nenhum app consegue reconstruir a parte que falta. Tente primeiro outras cópias: a nuvem, uma conversa ou quem filmou com você.</p>
+  <p>Para o futuro, ative o <a href={L('/features/photo-guard/')}>Photo Guard</a> na aba Proteger do Undeleter, com a opção de <strong>vídeos</strong> ligada. Ele guarda uma cópia privada de cada vídeo novo, então um vídeo apagado pode ser restaurado na hora.</p>
+</GuideLayout>

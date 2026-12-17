@@ -1,0 +1,88 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideCta from '../../components/GuideCta.astro';
+import PhoneShot from '../../components/PhoneShot.astro';
+import { shotsFor } from '../../lib/shots';
+import { lurl } from '../../i18n';
+
+const slug = 'recover-deleted-files-and-media-android';
+const campaign = `guide-${slug}`;
+const L = (p: string) => lurl('es', p);
+const SHOTS = shotsFor('es');
+const cell = 'border border-outline px-3 py-2';
+const head = 'border border-outline bg-surface-variant px-3 py-2 text-start';
+---
+<GuideLayout
+  slug={slug}
+  quickAnswer="Revisa primero la Papelera de tu gestor de archivos y cualquier nube de la que viniera el archivo. Si no está, analiza el móvil con una app de recuperación que busque todos los tipos de archivo a la vez, incluidos los guardados con un nombre equivocado. En Undeleter es el análisis profundo, que abarca fotos, videos, audio y documentos en la memoria interna y en tarjetas SD."
+  toc={[
+    ['where', 'Adónde van los archivos borrados en Android'],
+    ['trash', 'Revisa la papelera y el origen'],
+    ['types', 'Dónde se esconde cada tipo de archivo'],
+    ['deep-scan', 'Analiza todos los tipos de archivo a la vez'],
+    ['renamed', 'Archivos guardados con un nombre equivocado'],
+    ['limits', 'Qué no se puede recuperar'],
+  ]}
+  faq={[
+    { q: '¿Puedo recuperar un PDF o un documento de Word borrado en Android?', a: 'A menudo sí, si sigue en una papelera o si su espacio no se ha reutilizado. Revisa la Papelera de tu gestor de archivos y la app o la nube de la que venía, y luego analiza con una herramienta que busque documentos, como el análisis profundo de Undeleter.' },
+    { q: '¿Puedo recuperar notas de voz y grabaciones borradas?', a: 'Sí, si siguen en el almacenamiento. Las grabaciones y las notas de voz son archivos de audio; el análisis profundo las busca junto con la música y otros audios.' },
+    { q: '¿Una app de recuperación puede devolver mensajes o contactos borrados?', a: 'Undeleter no. Recupera archivos: fotos, videos, audio y documentos. Los mensajes y los contactos están en las bases de datos de las apps o en tu cuenta, así que revisa la copia de seguridad de esa app o tu cuenta de Google.' },
+    { q: '¿El análisis profundo es gratis?', a: 'Hacer un análisis profundo en Undeleter es gratis, así puedes ver lo que encuentra. Restaurar sus resultados forma parte de Premium.' },
+  ]}
+>
+  <p>Las fotos se llevan casi toda la atención, pero la gente también pierde documentos, notas de voz, grabaciones y música. Los pasos son parecidos, con una diferencia: estos archivos suelen guardarse en carpetas de apps o con nombres que no dicen lo que son. Así puedes encontrarlos.</p>
+
+  <h2 id="where">1. Adónde van los archivos borrados en Android</h2>
+  <p>En Android 11 y versiones posteriores, muchos archivos borrados van primero a una papelera del sistema. Los gestores de archivos y muchas apps también tienen la suya. Cuando un archivo sale por fin de la papelera, su espacio se marca como libre y los datos siguen ahí hasta que se guarda algo nuevo encima. Así que hay dos oportunidades: la papelera y el propio almacenamiento.</p>
+  <p>Igual que con las fotos, usa el móvil lo menos posible hasta terminar, sobre todo para descargas y actualizaciones.</p>
+
+  <h2 id="trash">2. Revisa la papelera y el origen</h2>
+  <ul>
+    <li><strong>Papelera del gestor de archivos.</strong> Files de Google guarda los archivos borrados en su Papelera durante 30 días. Mis Archivos de Samsung y otros gestores también tienen una Papelera.</li>
+    <li><strong>La app de la que venía el archivo.</strong> Un adjunto de correo se puede volver a descargar desde el correo. Un documento de un chat se puede volver a guardar desde el chat.</li>
+    <li><strong>Almacenamiento en la nube.</strong> Si el archivo estaba sincronizado con Google Drive, OneDrive o Dropbox, revisa el servicio y su papelera.</li>
+    <li><strong>Apps de grabación.</strong> Algunas apps de grabadora de voz tienen su propia lista de eliminados recientemente.</li>
+  </ul>
+
+  <h2 id="types">3. Dónde se esconde cada tipo de archivo</h2>
+  <div class="table-scroll not-prose">
+    <table class="w-full border-collapse text-sm">
+      <thead><tr><th class={head}>Tipo de archivo</th><th class={head}>Formatos habituales</th><th class={head}>Suele guardarse en</th></tr></thead>
+      <tbody>
+        <tr><td class={cell}>Documentos</td><td class={cell}>PDF, Word, Excel, PowerPoint, texto</td><td class={cell}>Download, Documents y las carpetas de las apps que los abrieron</td></tr>
+        <tr><td class={cell}>Notas de voz y grabaciones</td><td class={cell}>M4A, MP3, AAC, OGG, AMR y otros</td><td class={cell}>Recordings, Music y las carpetas de las apps de mensajería y de grabación</td></tr>
+        <tr><td class={cell}>Música</td><td class={cell}>MP3, M4A, FLAC y otros</td><td class={cell}>Music, Download</td></tr>
+        <tr><td class={cell}>Fotos y videos</td><td class={cell}>JPG, PNG, HEIC, WebP, MP4, MOV, MKV</td><td class={cell}>DCIM, Pictures, Movies y carpetas de apps</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Para fotos y videos por separado, mira la <a href={L('/guides/recover-deleted-photos-android-no-root/')}>guía de fotos</a> y la <a href={L('/guides/recover-deleted-videos-android/')}>guía de videos</a>.</p>
+
+  <h2 id="deep-scan">4. Analiza todos los tipos de archivo a la vez</h2>
+  <p>Si no sabes seguro dónde estaba un archivo o de qué tipo era, analízalo todo. El <a href={L('/features/deep-scan/')}>análisis profundo</a> de Undeleter busca fotos, videos, audio y documentos de una sola vez, y puede incluir una tarjeta SD o una memoria USB.</p>
+  <div class="not-prose my-6 grid items-start gap-6 sm:grid-cols-[1fr_12rem]">
+    <ol class="list-decimal space-y-2 ps-6">
+      <li>Instala <strong>Undeleter</strong> desde Google Play y abre la pestaña <strong>A fondo</strong>.</li>
+      <li>En <strong>Elige qué analizar</strong>, marca los tipos de archivo o déjalos todos activados. Deja activados los <strong>Archivos renombrados</strong>.</li>
+      <li>Añade una tarjeta SD o una memoria USB si el archivo estaba en una.</li>
+      <li>Toca <strong>Iniciar</strong> y deja la app abierta.</li>
+      <li>Revisa los resultados por tipo y restaura lo que necesites.</li>
+    </ol>
+    <div class="mx-auto w-full max-w-[12rem]">
+      <PhoneShot src={SHOTS['deep-scan']} alt="Análisis profundo de Undeleter: elige fotos, videos, audio y documentos, con archivos renombrados y el análisis semanal activados" />
+    </div>
+  </div>
+  <p>El análisis profundo es gratis, así ves primero lo que encuentra. Restaurar sus resultados forma parte de Premium. Si solo necesitas documentos o audio, los análisis rápidos de <strong>Documentos</strong> y <strong>Audio</strong> de la pestaña Inicio pueden restaurar en la versión gratuita, tras un anuncio breve.</p>
+  <GuideCta campaign={campaign} heading="Encuentra documentos y audios borrados" text="El análisis profundo cubre todos los tipos de archivo, los renombrados y las tarjetas SD. Gratis, sin conexión y sin root." />
+
+  <h2 id="renamed">5. Archivos guardados con un nombre equivocado</h2>
+  <p>Algunas apps guardan archivos con nombres raros o sin extensión, por ejemplo una nota de voz llamada <code>1702934.tmp</code>. Un explorador de archivos normal no la reconoce. Con <strong>Archivos renombrados</strong> activado, el análisis profundo abre esos archivos para ver qué son en realidad, así no se te escapa un documento o una grabación por culpa de su nombre.</p>
+
+  <h2 id="limits">6. Qué no se puede recuperar</h2>
+  <ul>
+    <li><strong>Archivos sobrescritos.</strong> Cuando el espacio se reutiliza, el archivo desaparece para cualquier app.</li>
+    <li><strong>Mensajes, contactos y registros de llamadas.</strong> No son archivos que se puedan buscar con un análisis. Usa la copia de seguridad de la app o tu cuenta de Google.</li>
+    <li><strong>Archivos que solo estaban en la nube.</strong> Revisa la papelera del servicio; un análisis del móvil no puede verlos.</li>
+  </ul>
+  <p>Para detectar pronto los próximos borrados, activa el <strong>análisis semanal</strong> en la pestaña A fondo. Te avisa cuando aparecen fotos, videos o audios borrados recientemente.</p>
+</GuideLayout>

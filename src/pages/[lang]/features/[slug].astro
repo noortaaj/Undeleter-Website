@@ -1,0 +1,11 @@
+---
+import Feature from '../../../views/Feature.astro';
+import { PREFIXED_LANGS } from '../../../i18n';
+import { FEATURE_SLUGS } from '../../../lib/content';
+
+export function getStaticPaths() {
+  return PREFIXED_LANGS.flatMap((lang) => FEATURE_SLUGS.map((slug) => ({ params: { lang, slug } })));
+}
+const { slug } = Astro.params;
+---
+<Feature slug={slug!} />

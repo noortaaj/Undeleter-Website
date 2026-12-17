@@ -1,37 +1,63 @@
 ---
 import { FOOTER_LINKS, NAV, SITE } from '../lib/site';
-import { url } from '../lib/urls';
+import { ENGLISH_ONLY_PATHS, LOCALES, alternates, langOf, lurl, pagePath, t } from '../i18n';
 import PlayButton from './PlayButton.astro';
 
 interface Props { campaign: string }
 const { campaign } = Astro.props;
+const lang = langOf(Astro.url);
+const ui = t(lang).ui;
 const year = new Date().getFullYear();
+
+// The language menu links to this same page in each language. English-only pages (the legal texts)
+// link to each language's home page instead.
+const here = pagePath(Astro.url.pathname);
+const englishOnly = ENGLISH_ONLY_PATHS.includes(here) || here.startsWith('/404');
+const languages = (englishOnly ? alternates('/') : alternates(here)).map((a) => ({ ...a, ...LOCALES[a.lang] }));
 ---
 <footer class="mt-20 border-t border-outline bg-surface">
-  <div class="container-ud grid gap-10 py-12 md:grid-cols-[2fr_1fr_1fr]">
+  <div class="container-ud grid gap-10 py-12 md:grid-cols-[2fr_1fr_1fr_1fr]">
     <div>
       <p class="text-lg font-bold">{SITE.name}</p>
-      <p class="mt-2 max-w-sm text-sm text-muted">
-        Recover deleted photos, videos, audio and documents on Android. No root, no account, and your files stay on your phone.
-      </p>
+      <p class="mt-2 max-w-sm text-sm text-muted">{ui.footerBlurb}</p>
       <PlayButton campaign={campaign} placement="footer" size="sm" class="mt-5" />
     </div>
-    <nav aria-label="Site">
-      <p class="text-sm font-semibold">Explore</p>
+    <nav aria-label={ui.explore}>
+      <p class="text-sm font-semibold">{ui.explore}</p>
       <ul class="mt-3 space-y-2 text-sm">
-        {NAV.map((l) => <li><a href={url(l.href)} class="text-muted no-underline hover:text-accent">{l.label}</a></li>)}
+        {NAV.map((l) => <li><a href={lurl(lang, l.href)} class="text-muted no-underline hover:text-accent">{ui.nav[l.key]}</a></li>)}
       </ul>
     </nav>
-    <nav aria-label="Legal">
-      <p class="text-sm font-semibold">About</p>
+    <nav aria-label={ui.about}>
+      <p class="text-sm font-semibold">{ui.about}</p>
       <ul class="mt-3 space-y-2 text-sm">
-        {FOOTER_LINKS.map((l) => <li><a href={url(l.href)} class="text-muted no-underline hover:text-accent">{l.label}</a></li>)}
+        {FOOTER_LINKS.map((l) => {
+          const english = ENGLISH_ONLY_PATHS.includes(l.href) && lang !== 'en';
+          return (
+            <li>
+              <a href={lurl(lang, l.href)} class="text-muted no-underline hover:text-accent" hreflang={english ? 'en' : undefined}>{ui[l.key]}</a>
+              {english && ui.inEnglish && <span class="text-xs text-muted"> {ui.inEnglish}</span>}
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+    <nav aria-label={ui.language}>
+      <p class="text-sm font-semibold">{ui.language}</p>
+      <ul class="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm md:grid-cols-1">
+        {languages.map((l) => (
+          <li>
+            {l.lang === lang
+              ? <span class="font-semibold text-text" lang={l.htmlLang} aria-current="page">{l.name}</span>
+              : <a href={l.href} hreflang={l.hreflang} lang={l.htmlLang} class="text-muted no-underline hover:text-accent">{l.name}</a>}
+          </li>
+        ))}
       </ul>
     </nav>
   </div>
   <div class="border-t border-outline">
     <p class="container-ud py-5 text-xs text-muted">
-      © {year} {SITE.publisher}. Google Play is a trademark of Google LLC. Android is a trademark of Google LLC.
+      © {year} {SITE.publisher}. {ui.trademarks}
     </p>
   </div>
 </footer>

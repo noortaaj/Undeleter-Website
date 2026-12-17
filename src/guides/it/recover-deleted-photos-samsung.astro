@@ -1,0 +1,71 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideCta from '../../components/GuideCta.astro';
+import { lurl } from '../../i18n';
+
+const slug = 'recover-deleted-photos-samsung';
+const campaign = `guide-${slug}`;
+const L = (p: string) => lurl('it', p);
+---
+<GuideLayout
+  slug={slug}
+  quickAnswer="Apri l’app Galleria, tocca il menu (tre linee) e scegli Cestino: Samsung conserva lì le foto cancellate per 30 giorni. Poi controlla il cestino di Archivio, OneDrive se è attiva la sincronizzazione della Galleria, e Google Foto. Se la foto non è da nessuna parte, scansiona il telefono con un’app di recupero come Undeleter."
+  toc={[
+    ['gallery', 'Cestino della Galleria Samsung'],
+    ['my-files', 'Cestino di Archivio'],
+    ['cloud', 'OneDrive e Google Foto'],
+    ['scan', 'Scansiona il tuo Galaxy'],
+    ['sd', 'Foto su una scheda microSD'],
+    ['prevent', 'Evita che succeda di nuovo'],
+  ]}
+  faq={[
+    { q: 'Per quanto tempo Samsung conserva le foto cancellate?', a: 'Le foto cancellate nella Galleria Samsung restano nel Cestino per 30 giorni, poi vengono eliminate definitivamente.' },
+    { q: 'Dov’è il Cestino su un telefono Samsung?', a: 'Nell’app Galleria: tocca l’icona del menu (tre linee), poi Cestino. Anche Archivio ha un proprio cestino nel suo menu.' },
+    { q: 'Posso recuperare le foto dopo aver svuotato il Cestino Samsung?', a: 'A volte. Controlla OneDrive e Google Foto se uno dei due faceva il backup, poi scansiona il telefono con un’app di recupero il prima possibile, prima che nuove foto sovrascrivano lo spazio.' },
+    { q: 'Serve il root per recuperare le foto su un Galaxy?', a: 'No. Undeleter funziona senza root sui telefoni Samsung Galaxy con Android 7 o successivi.' },
+  ]}
+>
+  <p>I telefoni Samsung Galaxy offrono più reti di sicurezza della maggior parte degli altri, ma sono sparse tra diverse app. Controllale in questo ordine prima di provare altro.</p>
+
+  <h2 id="gallery">1. Cestino della Galleria Samsung</h2>
+  <p>Quando cancelli una foto nella Galleria Samsung, finisce nel Cestino della Galleria, dove resta 30 giorni.</p>
+  <ol>
+    <li>Apri la <strong>Galleria</strong>.</li>
+    <li>Tocca l’icona del <strong>menu</strong> (tre linee).</li>
+    <li>Tocca <strong>Cestino</strong>. A seconda del modello e della versione software, il nome può essere leggermente diverso.</li>
+    <li>Tocca <strong>Modifica</strong>, seleziona le foto e tocca <strong>Ripristina</strong>.</li>
+  </ol>
+  <p>Se non vedi il Cestino, forse è stato disattivato nelle impostazioni della Galleria. Attivalo per la prossima volta; non può restituire le foto cancellate mentre era disattivato.</p>
+
+  <h2 id="my-files">2. Cestino di Archivio</h2>
+  <p>Le foto cancellate dall’app <strong>Archivio</strong> invece che dalla Galleria possono finire nel cestino di Archivio. Apri Archivio, tocca il menu, poi <strong>Cestino</strong>, seleziona gli elementi e ripristinali.</p>
+
+  <h2 id="cloud">3. OneDrive e Google Foto</h2>
+  <ul>
+    <li><strong>OneDrive.</strong> Se hai attivato la sincronizzazione della Galleria con OneDrive, la foto potrebbe essere ancora in OneDrive o nel suo Cestino. Controlla l’app o il sito di OneDrive.</li>
+    <li><strong>Google Foto.</strong> Se usi anche Google Foto, apri <em>Raccolte</em> o <em>Libreria</em>, poi <em>Cestino</em>. Ogni elemento mostra quanti giorni gli restano.</li>
+  </ul>
+  <p>Ancora niente? Dai un’occhiata anche agli <a href={L('/guides/check-recently-deleted-first/')}>altri cestini di Android</a>.</p>
+
+  <h2 id="scan">4. Scansiona il tuo Galaxy</h2>
+  <p>Una foto uscita da tutti i cestini può essere ancora nella memoria del telefono finché non ci viene salvato sopra qualcosa di nuovo. Smetti di scattare foto, poi scansiona:</p>
+  <ol>
+    <li>Installa <strong>Undeleter</strong> da Google Play.</li>
+    <li>Tocca <strong>Foto</strong> e consenti l’<strong>accesso a tutti i file</strong> quando Android lo chiede. All’app serve per cercare nella memoria.</li>
+    <li>Attendi la fine della scansione. Legge il cestino di sistema, cerca nei cestini lasciati dalle app e cerca contenuti nascosti e copie di anteprima.</li>
+    <li>Controlla risoluzione e dimensione di ogni foto, apri quelle che vuoi e tocca <strong>Ripristina</strong>.</li>
+  </ol>
+  <p>Le foto ripristinate vengono salvate di nuovo sul telefono, raccolte in <strong>Recuperati</strong>, che compare anche nella Galleria. Undeleter funziona offline, non richiede root né account e non carica mai le tue foto.</p>
+  <GuideCta campaign={campaign} heading="Cestino vuoto? Scansiona il tuo Galaxy" />
+
+  <h2 id="sd">5. Foto su una scheda microSD</h2>
+  <p>Molti Galaxy salvano le foto su una scheda di memoria. Per quelle usa la <a href={L('/features/deep-scan/')}>scansione approfondita</a> e aggiungi la scheda quando chiede quale memoria scansionare. La scansione è gratuita; il ripristino dei risultati fa parte di Premium. Nel frattempo non salvare niente di nuovo sulla scheda.</p>
+
+  <h2 id="prevent">6. Evita che succeda di nuovo</h2>
+  <ul>
+    <li>Lascia attivo il <strong>Cestino</strong> della Galleria.</li>
+    <li>Fai il backup delle foto con OneDrive o Google Foto.</li>
+    <li>Attiva <a href={L('/features/photo-guard/')}>Photo Guard</a> nella scheda Proteggi di Undeleter, così ogni nuova foto ha una copia privata che puoi ripristinare anche dopo il Cestino.</li>
+  </ul>
+  <p class="text-sm text-muted">Samsung, Galaxy e One UI sono marchi di Samsung Electronics. Undeleter non è realizzato da Samsung né affiliato a Samsung.</p>
+</GuideLayout>

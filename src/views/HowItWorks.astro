@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PlayButton from '../components/PlayButton.astro';
+import PhoneShot from '../components/PhoneShot.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { shotsFor } from '../lib/shots';
+import { langOf, rich, t } from '../i18n';
+
+const lang = langOf(Astro.url);
+const d = t(lang);
+const p = d.pages.how;
+const SHOTS = shotsFor(lang);
+const campaign = 'how-it-works';
+---
+<BaseLayout title={p.title} description={p.description} campaign={campaign}>
+  <section class="brand-glow">
+    <div class="container-ud py-10 md:py-16">
+      <Breadcrumbs trail={[{ path: '/' }, { name: d.ui.nav.how, path: '/how-it-works/' }]} />
+      <h1 class="mt-6 max-w-3xl text-4xl sm:text-5xl">{p.h1}</h1>
+      <p class="mt-5 max-w-2xl text-lg text-muted">{p.lede}</p>
+    </div>
+  </section>
+
+  <article class="container-ud py-12">
+    <div class="grid gap-12 lg:grid-cols-[1fr_17rem]">
+      <div class="prose-ud min-w-0" set:html={rich(p.bodyHtml, lang)} />
+
+      <aside class="space-y-6">
+        <div class="mx-auto w-full max-w-[16rem] lg:sticky lg:top-24">
+          <PhoneShot src={SHOTS.preview} alt={p.shotAlt} />
+          <div class="mt-6 flex justify-center"><PlayButton campaign={campaign} placement="sidebar" /></div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="card mt-14 flex max-w-3xl gap-4 p-6">
+      <span class="text-accent"><Icon name="info" /></span>
+      <p class="text-muted" set:html={rich(p.tipHtml, lang)} />
+    </div>
+  </article>
+
+  <CtaBand campaign={campaign} />
+</BaseLayout>

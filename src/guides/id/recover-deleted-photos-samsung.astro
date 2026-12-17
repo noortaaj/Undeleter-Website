@@ -1,0 +1,71 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideCta from '../../components/GuideCta.astro';
+import { lurl } from '../../i18n';
+
+const slug = 'recover-deleted-photos-samsung';
+const campaign = `guide-${slug}`;
+const L = (p: string) => lurl('id', p);
+---
+<GuideLayout
+  slug={slug}
+  quickAnswer="Buka aplikasi Galeri, ketuk menu (tiga garis), lalu pilih Sampah: Samsung menyimpan foto yang terhapus di sana selama 30 hari. Lalu cek Sampah di File Saya, OneDrive kalau sinkronisasi Galeri aktif, dan Google Foto. Kalau fotonya tidak ada di mana pun, pindai HP dengan aplikasi pemulihan seperti Undeleter."
+  toc={[
+    ['gallery', 'Sampah di Galeri Samsung'],
+    ['my-files', 'Sampah di File Saya'],
+    ['cloud', 'OneDrive dan Google Foto'],
+    ['scan', 'Pindai Galaxy kamu'],
+    ['sd', 'Foto di kartu microSD'],
+    ['prevent', 'Cegah agar tidak terulang'],
+  ]}
+  faq={[
+    { q: 'Berapa lama Samsung menyimpan foto yang terhapus?', a: 'Foto yang dihapus di Galeri Samsung tetap di Sampah selama 30 hari, lalu dihapus permanen.' },
+    { q: 'Di mana Sampah di HP Samsung?', a: 'Di aplikasi Galeri: ketuk ikon menu (tiga garis), lalu Sampah. File Saya juga punya tempat sampah sendiri di menunya.' },
+    { q: 'Bisakah memulihkan foto setelah mengosongkan Sampah Samsung?', a: 'Kadang bisa. Cek OneDrive dan Google Foto kalau salah satunya mencadangkan foto, lalu pindai HP dengan aplikasi pemulihan secepat mungkin, sebelum foto baru menimpa ruangnya.' },
+    { q: 'Apakah perlu root untuk memulihkan foto di Galaxy?', a: 'Tidak. Undeleter berjalan tanpa root di HP Samsung Galaxy dengan Android 7 ke atas.' },
+  ]}
+>
+  <p>HP Samsung Galaxy punya lebih banyak jaring pengaman daripada kebanyakan HP, tapi tersebar di beberapa aplikasi. Cek dengan urutan ini sebelum mencoba cara lain.</p>
+
+  <h2 id="gallery">1. Sampah di Galeri Samsung</h2>
+  <p>Saat kamu menghapus foto di Galeri Samsung, foto masuk ke Sampah Galeri dan tetap di sana selama 30 hari.</p>
+  <ol>
+    <li>Buka <strong>Galeri</strong>.</li>
+    <li>Ketuk ikon <strong>menu</strong> (tiga garis).</li>
+    <li>Ketuk <strong>Sampah</strong>. Tergantung model dan versi software, namanya bisa sedikit berbeda.</li>
+    <li>Ketuk <strong>Edit</strong>, pilih fotonya, lalu ketuk <strong>Pulihkan</strong>.</li>
+  </ol>
+  <p>Kalau Sampah tidak terlihat, mungkin dimatikan di setelan Galeri. Aktifkan untuk lain kali; Sampah tidak bisa mengembalikan foto yang dihapus saat fitur itu mati.</p>
+
+  <h2 id="my-files">2. Sampah di File Saya</h2>
+  <p>Foto yang dihapus dari aplikasi <strong>File Saya</strong>, bukan dari Galeri, bisa masuk ke tempat sampah milik File Saya. Buka File Saya, ketuk menu, lalu <strong>Sampah</strong>, pilih item, dan pulihkan.</p>
+
+  <h2 id="cloud">3. OneDrive dan Google Foto</h2>
+  <ul>
+    <li><strong>OneDrive.</strong> Kalau kamu mengaktifkan sinkronisasi Galeri dengan OneDrive, fotomu mungkin masih ada di OneDrive atau di Recycle Bin-nya. Cek aplikasi atau situs OneDrive.</li>
+    <li><strong>Google Foto.</strong> Kalau kamu juga memakai Google Foto, buka <em>Koleksi</em>, lalu <em>Sampah</em>. Setiap item menampilkan sisa harinya.</li>
+  </ul>
+  <p>Masih belum ketemu? Lihat juga <a href={L('/guides/check-recently-deleted-first/')}>tempat sampah lain di Android</a>.</p>
+
+  <h2 id="scan">4. Pindai Galaxy kamu</h2>
+  <p>Foto yang sudah keluar dari semua tempat sampah mungkin masih ada di penyimpanan HP sampai ada data baru yang disimpan di atasnya. Berhenti mengambil foto, lalu pindai:</p>
+  <ol>
+    <li>Instal <strong>Undeleter</strong> dari Google Play.</li>
+    <li>Ketuk <strong>Gambar</strong> dan izinkan <strong>akses ke semua file</strong> saat Android meminta. Aplikasi butuh akses ini untuk mencari di penyimpanan.</li>
+    <li>Tunggu pemindaian selesai. Aplikasi membaca tempat sampah sistem, mencari di tempat sampah yang ditinggalkan aplikasi, serta mencari media tersembunyi dan salinan pratinjau.</li>
+    <li>Cek resolusi dan ukuran setiap foto, buka yang kamu mau, lalu ketuk <strong>Pulihkan</strong>.</li>
+  </ol>
+  <p>Foto yang dipulihkan disimpan lagi ke HP, terkumpul di <strong>Dipulihkan</strong>, yang juga muncul di Galeri. Undeleter berjalan offline, tidak butuh root maupun akun, dan tidak pernah mengunggah foto kamu.</p>
+  <GuideCta campaign={campaign} heading="Sampah kosong? Pindai Galaxy kamu" />
+
+  <h2 id="sd">5. Foto di kartu microSD</h2>
+  <p>Banyak Galaxy menyimpan foto di kartu memori. Untuk foto seperti itu, gunakan <a href={L('/features/deep-scan/')}>Pemindaian Mendalam</a> dan tambahkan kartunya saat ditanya penyimpanan mana yang akan dipindai. Memindai gratis; memulihkan hasilnya termasuk dalam Premium. Sementara itu, jangan simpan apa pun yang baru ke kartu.</p>
+
+  <h2 id="prevent">6. Cegah agar tidak terulang</h2>
+  <ul>
+    <li>Biarkan <strong>Sampah</strong> di Galeri tetap aktif.</li>
+    <li>Cadangkan foto dengan OneDrive atau Google Foto.</li>
+    <li>Aktifkan <a href={L('/features/photo-guard/')}>Photo Guard</a> di tab Lindungi Undeleter, supaya setiap foto baru punya salinan pribadi yang tetap bisa dipulihkan bahkan setelah keluar dari Sampah.</li>
+  </ul>
+  <p class="text-sm text-muted">Samsung, Galaxy, dan One UI adalah merek dagang Samsung Electronics. Undeleter tidak dibuat oleh Samsung dan tidak berafiliasi dengan Samsung.</p>
+</GuideLayout>

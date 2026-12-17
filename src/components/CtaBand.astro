@@ -1,16 +1,14 @@
 ---
 import PlayButton from './PlayButton.astro';
+import { langOf, t } from '../i18n';
 
 interface Props {
   campaign: string;
   heading?: string;
   text?: string;
 }
-const {
-  campaign,
-  heading = 'Deleted something just now? Scan before it gets overwritten.',
-  text = 'The sooner you scan, the better the chance. Undeleter is free to download and scan, works without root and keeps your files on your phone.',
-} = Astro.props;
+const ui = t(langOf(Astro.url)).ui;
+const { campaign, heading = ui.ctaHeading, text = ui.ctaText } = Astro.props;
 ---
 <section class="container-ud my-16">
   <div class="brand-glow card overflow-hidden px-6 py-10 text-center sm:px-12">

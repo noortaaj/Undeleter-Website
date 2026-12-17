@@ -1,0 +1,89 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideCta from '../../components/GuideCta.astro';
+import { lurl } from '../../i18n';
+
+const slug = 'check-recently-deleted-first';
+const campaign = `guide-${slug}`;
+const L = (p: string) => lurl('es', p);
+
+const places: [string, string, string][] = [
+  ['App de galería', 'Menú o Álbumes, luego Eliminados recientemente, Papelera o Papelera de reciclaje', 'A menudo 30 días; el álbum suele mostrar los días que quedan'],
+  ['Galería de Samsung', 'Menú (tres líneas), luego Papelera', '30 días'],
+  ['Google Fotos', 'Colecciones o Biblioteca, luego Papelera', 'Se muestra en cada elemento; ahora hasta 30 días'],
+  ['Files de Google', 'Menú, luego Papelera', '30 días'],
+  ['Mis Archivos de Samsung', 'Menú, luego Papelera', 'Se muestra en la app'],
+  ['OneDrive, Dropbox, Google Drive', 'La app o la web, luego Papelera o Papelera de reciclaje', 'Depende del servicio y de tu plan'],
+];
+---
+<GuideLayout
+  slug={slug}
+  quickAnswer="Antes de instalar nada, abre el álbum Eliminados recientemente o la Papelera de tu galería, la Papelera de Google Fotos y la Papelera de tu gestor de archivos. La mayoría de los móviles guardan ahí las fotos y archivos borrados unos 30 días, y restaurarlos cuesta un toque."
+  toc={[
+    ['why', 'Por qué casi ningún borrado es definitivo'],
+    ['where', 'Dónde buscar en tu móvil'],
+    ['restore', 'Cómo restaurar desde una papelera'],
+    ['empty', 'Si la papelera está vacía'],
+    ['later', 'Haz que el próximo error sea fácil de deshacer'],
+  ]}
+  faq={[
+    { q: '¿Dónde está Eliminados recientemente en Android?', a: 'Depende de tu app de galería. Busca en el menú o en la pestaña Álbumes de la galería una carpeta llamada Eliminados recientemente, Papelera o Papelera de reciclaje. En Google Fotos está en Colecciones o Biblioteca, y luego Papelera.' },
+    { q: '¿Cuánto tiempo guarda Android las fotos borradas en la papelera?', a: 'Normalmente unos 30 días, pero cada app tiene su propia regla. La pantalla de la papelera suele mostrar cuántos días le quedan a cada elemento antes de borrarse para siempre.' },
+    { q: 'He vaciado la papelera. ¿Todavía puedo recuperar la foto?', a: 'Es posible, si su espacio en el móvil aún no se ha reutilizado. Deja de hacer fotos y analiza el móvil con una app de recuperación lo antes posible.' },
+  ]}
+>
+  <p>Parece que la foto ha desaparecido en cuanto tocas Eliminar. Normalmente no es así. Casi todos los móviles Android y las apps de fotos mueven primero los elementos borrados a una papelera y los guardan ahí durante semanas. Comprobarlo lleva dos minutos y no necesitas instalar nada.</p>
+
+  <h2 id="why">1. Por qué casi ningún borrado es definitivo</h2>
+  <p>Los móviles y las apps saben que la gente borra cosas por error, así que añadieron una red de seguridad. En Android 11 y versiones posteriores el propio sistema puede guardar los archivos multimedia borrados en una papelera, y las galerías, Google Fotos y los gestores de archivos tienen cada uno la suya. El problema: cada una tiene su propio nombre y su propio plazo.</p>
+
+  <h2 id="where">2. Dónde buscar en tu móvil</h2>
+  <p>Revísalas en este orden. Los nombres de los menús cambian un poco según el fabricante y la versión de la app.</p>
+  <div class="table-scroll not-prose">
+    <table class="w-full border-collapse text-sm">
+      <thead>
+        <tr>
+          <th class="border border-outline bg-surface-variant px-3 py-2 text-start">Dónde</th>
+          <th class="border border-outline bg-surface-variant px-3 py-2 text-start">Cómo abrirla</th>
+          <th class="border border-outline bg-surface-variant px-3 py-2 text-start">Cuánto tiempo guarda los elementos</th>
+        </tr>
+      </thead>
+      <tbody>
+        {places.map(([w, h, t]) => (
+          <tr><td class="border border-outline px-3 py-2 font-semibold">{w}</td><td class="border border-outline px-3 py-2">{h}</td><td class="border border-outline px-3 py-2">{t}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>Los plazos cambian de vez en cuando (Google Fotos acortó su Papelera en 2026), así que fíate del contador de días que muestra la papelera antes que de cualquier lista, incluida esta.</p>
+  <p>Revisa también:</p>
+  <ul>
+    <li><strong>El chat de donde sacaste la foto</strong>, si alguien te la envió o tú se la enviaste a alguien.</li>
+    <li><strong>Otros dispositivos</strong> con la misma cuenta en la nube, como una tableta o un ordenador.</li>
+  </ul>
+
+  <h2 id="restore">3. Cómo restaurar desde una papelera</h2>
+  <ol>
+    <li>Abre la papelera.</li>
+    <li>Mantén pulsada la foto o el archivo para seleccionarlo. Selecciona más si lo necesitas.</li>
+    <li>Toca <strong>Restaurar</strong>. Vuelve a donde estaba, normalmente a su álbum o carpeta original.</li>
+  </ol>
+  <p>Mientras estés ahí, no toques <strong>Vaciar</strong> ni <strong>Eliminar definitivamente</strong>.</p>
+
+  <h2 id="empty">4. Si la papelera está vacía</h2>
+  <p>Si el elemento no está en ninguna papelera, puede que siga en el almacenamiento del móvil hasta que algo nuevo se guarde encima. Ahora la rapidez importa:</p>
+  <ol>
+    <li>Deja de hacer fotos y videos, y pausa las descargas y las actualizaciones.</li>
+    <li>Analiza el móvil con una app de recuperación. Undeleter busca en la papelera del sistema, en las papeleras que dejan otras apps, en carpetas ocultas y en copias de vista previa, sin root.</li>
+    <li>Revisa lo que encuentra y restaura lo que necesites.</li>
+  </ol>
+  <GuideCta campaign={campaign} heading="¿Papelera vacía? Analiza el móvil" text="Undeleter revisa los lugares que una papelera no te enseña. Gratis para descargar y analizar." />
+  <p>Tienes el paso a paso completo en <a href={L('/guides/recover-deleted-photos-android-no-root/')}>Cómo recuperar fotos borradas en Android sin root</a>.</p>
+
+  <h2 id="later">5. Haz que el próximo error sea fácil de deshacer</h2>
+  <ul>
+    <li><strong>Deja la papelera activada.</strong> Algunas galerías permiten desactivar la Papelera en los ajustes. Déjala activada.</li>
+    <li><strong>Haz copia de seguridad de tus fotos</strong> en un servicio en la nube.</li>
+    <li><strong>Activa <a href={L('/features/photo-guard/')}>Photo Guard</a></strong> en Undeleter. Guarda su propia copia privada de cada foto nueva, así que incluso una foto borrada de todas las papeleras se puede restaurar mientras dure la copia.</li>
+  </ul>
+</GuideLayout>

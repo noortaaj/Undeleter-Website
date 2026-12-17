@@ -1,0 +1,88 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideCta from '../../components/GuideCta.astro';
+import PhoneShot from '../../components/PhoneShot.astro';
+import { shotsFor } from '../../lib/shots';
+import { lurl } from '../../i18n';
+
+const slug = 'recover-deleted-files-and-media-android';
+const campaign = `guide-${slug}`;
+const L = (p: string) => lurl('it', p);
+const SHOTS = shotsFor('it');
+const cell = 'border border-outline px-3 py-2';
+const head = 'border border-outline bg-surface-variant px-3 py-2 text-start';
+---
+<GuideLayout
+  slug={slug}
+  quickAnswer="Controlla prima il Cestino del gestore di file e qualsiasi archivio cloud da cui veniva il file. Se non c’è, scansiona il telefono con un’app di recupero che cerchi tutti i tipi di file insieme, compresi quelli salvati con il nome sbagliato. In Undeleter è la scansione approfondita: foto, video, audio e documenti, nella memoria interna e sulle schede SD."
+  toc={[
+    ['where', 'Dove vanno i file cancellati su Android'],
+    ['trash', 'Controlla il cestino e la fonte'],
+    ['types', 'Dove si nasconde ogni tipo di file'],
+    ['deep-scan', 'Scansiona tutti i tipi di file insieme'],
+    ['renamed', 'File salvati con il nome sbagliato'],
+    ['limits', 'Cosa non si può recuperare'],
+  ]}
+  faq={[
+    { q: 'Posso recuperare un PDF o un documento Word cancellato su Android?', a: 'Spesso sì, se è ancora in un cestino o se il suo spazio non è stato riutilizzato. Controlla il Cestino del gestore di file e l’app o il cloud da cui veniva, poi scansiona con uno strumento che cerchi i documenti, come la scansione approfondita di Undeleter.' },
+    { q: 'Posso recuperare messaggi vocali e registrazioni cancellati?', a: 'Sì, se sono ancora nella memoria. Registrazioni e messaggi vocali sono file audio; la scansione approfondita li cerca insieme a musica e altri audio.' },
+    { q: 'Un’app di recupero può restituire messaggi o contatti cancellati?', a: 'Undeleter no. Recupera file: foto, video, audio e documenti. Messaggi e contatti stanno nei database delle app o nel tuo account, quindi controlla il backup di quell’app o il tuo account Google.' },
+    { q: 'La scansione approfondita è gratuita?', a: 'Avviare una scansione approfondita in Undeleter è gratis, così vedi cosa trova. Il ripristino dei risultati fa parte di Premium.' },
+  ]}
+>
+  <p>Le foto ricevono quasi tutta l’attenzione, ma si perdono anche documenti, messaggi vocali, registrazioni e musica. I passaggi sono simili, con una differenza: questi file stanno spesso in cartelle delle app o hanno nomi che non dicono cosa sono. Ecco come trovarli.</p>
+
+  <h2 id="where">1. Dove vanno i file cancellati su Android</h2>
+  <p>Da Android 11 molti file cancellati finiscono prima in un cestino di sistema. Anche i gestori di file e molte app hanno il proprio. Quando un file lascia finalmente il cestino, il suo spazio viene segnato come libero e i dati restano finché non ci viene salvato sopra qualcosa di nuovo. Quindi hai due possibilità: il cestino e la memoria stessa.</p>
+  <p>Come per le foto, usa il telefono il meno possibile finché non hai finito, soprattutto per download e aggiornamenti.</p>
+
+  <h2 id="trash">2. Controlla il cestino e la fonte</h2>
+  <ul>
+    <li><strong>Cestino del gestore di file.</strong> Files di Google tiene i file cancellati nel Cestino per 30 giorni. Anche Archivio di Samsung e altri gestori hanno un Cestino.</li>
+    <li><strong>L’app da cui viene il file.</strong> Un allegato si può riscaricare dall’e-mail. Un documento ricevuto in chat si può salvare di nuovo dalla chat.</li>
+    <li><strong>Archivio cloud.</strong> Se il file era sincronizzato con Google Drive, OneDrive o Dropbox, controlla il servizio e il suo cestino.</li>
+    <li><strong>App di registrazione.</strong> Alcune app registratore hanno un proprio elenco di elementi eliminati di recente.</li>
+  </ul>
+
+  <h2 id="types">3. Dove si nasconde ogni tipo di file</h2>
+  <div class="table-scroll not-prose">
+    <table class="w-full border-collapse text-sm">
+      <thead><tr><th class={head}>Tipo di file</th><th class={head}>Formati comuni</th><th class={head}>Di solito salvato in</th></tr></thead>
+      <tbody>
+        <tr><td class={cell}>Documenti</td><td class={cell}>PDF, Word, Excel, PowerPoint, testo</td><td class={cell}>Download, Documents e le cartelle delle app che li hanno aperti</td></tr>
+        <tr><td class={cell}>Messaggi vocali e registrazioni</td><td class={cell}>M4A, MP3, AAC, OGG, AMR e altri</td><td class={cell}>Recordings, Music e le cartelle delle app di messaggistica e registrazione</td></tr>
+        <tr><td class={cell}>Musica</td><td class={cell}>MP3, M4A, FLAC e altri</td><td class={cell}>Music, Download</td></tr>
+        <tr><td class={cell}>Foto e video</td><td class={cell}>JPG, PNG, HEIC, WebP, MP4, MOV, MKV</td><td class={cell}>DCIM, Pictures, Movies e cartelle delle app</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Per foto e video da soli, vedi la <a href={L('/guides/recover-deleted-photos-android-no-root/')}>guida alle foto</a> e la <a href={L('/guides/recover-deleted-videos-android/')}>guida ai video</a>.</p>
+
+  <h2 id="deep-scan">4. Scansiona tutti i tipi di file insieme</h2>
+  <p>Se non sai con certezza dove fosse un file o di che tipo fosse, cerca tutto. La <a href={L('/features/deep-scan/')}>scansione approfondita</a> di Undeleter cerca foto, video, audio e documenti in un solo passaggio e può includere una scheda SD o una chiavetta USB.</p>
+  <div class="not-prose my-6 grid items-start gap-6 sm:grid-cols-[1fr_12rem]">
+    <ol class="list-decimal space-y-2 ps-6">
+      <li>Installa <strong>Undeleter</strong> da Google Play e apri la scheda <strong>Profonda</strong>.</li>
+      <li>In <strong>Scegli cosa scansionare</strong> seleziona i tipi di file o lasciali tutti attivi. Lascia attivi i <strong>File rinominati</strong>.</li>
+      <li>Aggiungi una scheda SD o una chiavetta USB se il file era lì.</li>
+      <li>Tocca <strong>Avvia</strong> e tieni l’app aperta.</li>
+      <li>Sfoglia i risultati per tipo e ripristina ciò che ti serve.</li>
+    </ol>
+    <div class="mx-auto w-full max-w-[12rem]">
+      <PhoneShot src={SHOTS['deep-scan']} alt="Scansione approfondita di Undeleter: scelta tra foto, video, audio e documenti, con file rinominati e scansione settimanale attivati" />
+    </div>
+  </div>
+  <p>La scansione approfondita è gratuita, così vedi prima cosa trova. Il ripristino dei risultati fa parte di Premium. Se ti servono solo documenti o audio, le scansioni rapide <strong>Documenti</strong> e <strong>Audio</strong> nella scheda Home possono ripristinare anche nella versione gratuita, dopo una breve pubblicità.</p>
+  <GuideCta campaign={campaign} heading="Trova documenti e audio cancellati" text="La scansione approfondita copre ogni tipo di file, i file rinominati e le schede SD. Gratuita, offline e senza root." />
+
+  <h2 id="renamed">5. File salvati con il nome sbagliato</h2>
+  <p>Alcune app salvano i file con nomi strani o senza estensione, per esempio un messaggio vocale chiamato <code>1702934.tmp</code>. Un normale esplora file non lo riconosce. Con i <strong>File rinominati</strong> attivi, la scansione approfondita apre questi file per capire cosa sono davvero, così non perdi un documento o una registrazione per colpa del nome.</p>
+
+  <h2 id="limits">6. Cosa non si può recuperare</h2>
+  <ul>
+    <li><strong>File sovrascritti.</strong> Quando lo spazio viene riutilizzato, il file è perso per qualsiasi app.</li>
+    <li><strong>Messaggi, contatti e registro chiamate.</strong> Non sono file che si possano cercare con una scansione. Usa il backup dell’app o il tuo account Google.</li>
+    <li><strong>File che erano solo nel cloud.</strong> Controlla il cestino del servizio; una scansione del telefono non può vederli.</li>
+  </ul>
+  <p>Per accorgerti presto delle prossime cancellazioni, attiva la <strong>scansione settimanale</strong> nella scheda Profonda. Ti avvisa quando compaiono foto, video o audio cancellati di recente.</p>
+</GuideLayout>

@@ -1,0 +1,71 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideCta from '../../components/GuideCta.astro';
+import { lurl } from '../../i18n';
+
+const slug = 'recover-deleted-photos-samsung';
+const campaign = `guide-${slug}`;
+const L = (p: string) => lurl('fr', p);
+---
+<GuideLayout
+  slug={slug}
+  quickAnswer="Ouvrez l’appli Galerie, touchez le menu (trois traits) et choisissez Corbeille : Samsung y garde les photos supprimées 30 jours. Vérifiez ensuite la corbeille de Mes fichiers, OneDrive si la synchronisation de la Galerie est activée, et Google Photos. Si la photo n’est nulle part, analysez le téléphone avec une appli de récupération comme Undeleter."
+  toc={[
+    ['gallery', 'Corbeille de la Galerie Samsung'],
+    ['my-files', 'Corbeille de Mes fichiers'],
+    ['cloud', 'OneDrive et Google Photos'],
+    ['scan', 'Analysez votre Galaxy'],
+    ['sd', 'Photos sur une carte microSD'],
+    ['prevent', 'Évitez que cela se reproduise'],
+  ]}
+  faq={[
+    { q: 'Combien de temps Samsung garde-t-il les photos supprimées ?', a: 'Les photos supprimées dans la Galerie Samsung restent 30 jours dans sa Corbeille, puis sont supprimées définitivement.' },
+    { q: 'Où est la Corbeille sur un téléphone Samsung ?', a: 'Dans l’appli Galerie : touchez l’icône de menu (trois traits), puis Corbeille. Mes fichiers a aussi sa propre corbeille dans son menu.' },
+    { q: 'Puis-je récupérer des photos après avoir vidé la Corbeille Samsung ?', a: 'Parfois. Vérifiez OneDrive et Google Photos si l’un des deux faisait la sauvegarde, puis analysez le téléphone avec une appli de récupération dès que possible, avant que de nouvelles photos n’écrasent l’espace.' },
+    { q: 'Faut-il le root pour récupérer des photos sur un Galaxy ?', a: 'Non. Undeleter fonctionne sans root sur les téléphones Samsung Galaxy sous Android 7 ou plus.' },
+  ]}
+>
+  <p>Les téléphones Samsung Galaxy offrent plus de filets de sécurité que la plupart, mais ils sont répartis entre plusieurs applis. Vérifiez-les dans cet ordre avant d’essayer autre chose.</p>
+
+  <h2 id="gallery">1. Corbeille de la Galerie Samsung</h2>
+  <p>Quand vous supprimez une photo dans la Galerie Samsung, elle va dans la Corbeille de la Galerie, où elle reste 30 jours.</p>
+  <ol>
+    <li>Ouvrez la <strong>Galerie</strong>.</li>
+    <li>Touchez l’icône de <strong>menu</strong> (trois traits).</li>
+    <li>Touchez <strong>Corbeille</strong>. Selon le modèle et la version du logiciel, le nom peut varier légèrement.</li>
+    <li>Touchez <strong>Modifier</strong>, sélectionnez les photos et touchez <strong>Restaurer</strong>.</li>
+  </ol>
+  <p>Si vous ne voyez pas de Corbeille, elle a peut-être été désactivée dans les réglages de la Galerie. Activez-la pour la prochaine fois ; elle ne rendra pas les photos supprimées pendant qu’elle était désactivée.</p>
+
+  <h2 id="my-files">2. Corbeille de Mes fichiers</h2>
+  <p>Les photos supprimées depuis l’appli <strong>Mes fichiers</strong> plutôt que depuis la Galerie peuvent atterrir dans la corbeille propre à Mes fichiers. Ouvrez Mes fichiers, touchez le menu, puis <strong>Corbeille</strong>, sélectionnez les éléments et restaurez-les.</p>
+
+  <h2 id="cloud">3. OneDrive et Google Photos</h2>
+  <ul>
+    <li><strong>OneDrive.</strong> Si vous avez activé la synchronisation de la Galerie avec OneDrive, votre photo est peut-être encore dans OneDrive ou dans sa propre Corbeille. Vérifiez l’appli ou le site OneDrive.</li>
+    <li><strong>Google Photos.</strong> Si vous utilisez aussi Google Photos, ouvrez <em>Collections</em> ou <em>Bibliothèque</em>, puis <em>Corbeille</em>. Chaque élément indique combien de jours il lui reste.</li>
+  </ul>
+  <p>Toujours rien ? Jetez aussi un œil aux <a href={L('/guides/check-recently-deleted-first/')}>autres corbeilles d’Android</a>.</p>
+
+  <h2 id="scan">4. Analysez votre Galaxy</h2>
+  <p>Une photo qui a quitté toutes les corbeilles peut encore être dans le stockage du téléphone, jusqu’à ce que quelque chose de nouveau soit enregistré par-dessus. Arrêtez de prendre des photos, puis analysez :</p>
+  <ol>
+    <li>Installez <strong>Undeleter</strong> depuis Google Play.</li>
+    <li>Touchez <strong>Photos</strong> et autorisez l’<strong>accès à tous les fichiers</strong> quand Android le demande. L’appli en a besoin pour parcourir votre stockage.</li>
+    <li>Attendez la fin de l’analyse. Elle lit la corbeille du système, cherche dans les corbeilles laissées par les applis et cherche les médias cachés et les copies d’aperçu.</li>
+    <li>Vérifiez la résolution et la taille de chaque photo, ouvrez celles que vous voulez et touchez <strong>Restaurer</strong>.</li>
+  </ol>
+  <p>Les photos restaurées sont enregistrées à nouveau sur le téléphone, regroupées dans <strong>Récupérés</strong>, qui apparaît aussi dans votre Galerie. Undeleter fonctionne hors ligne, ne demande ni root ni compte et n’envoie jamais vos photos en ligne.</p>
+  <GuideCta campaign={campaign} heading="Corbeille vide ? Analysez votre Galaxy" />
+
+  <h2 id="sd">5. Photos sur une carte microSD</h2>
+  <p>Beaucoup de Galaxy enregistrent les photos sur une carte mémoire. Pour celles-ci, utilisez l’<a href={L('/features/deep-scan/')}>analyse approfondie</a> et ajoutez la carte quand elle demande quel stockage analyser. L’analyse est gratuite ; la restauration de ses résultats fait partie de Premium. En attendant, n’enregistrez rien de nouveau sur la carte.</p>
+
+  <h2 id="prevent">6. Évitez que cela se reproduise</h2>
+  <ul>
+    <li>Laissez la <strong>Corbeille</strong> de la Galerie activée.</li>
+    <li>Sauvegardez vos photos avec OneDrive ou Google Photos.</li>
+    <li>Activez <a href={L('/features/photo-guard/')}>Photo Guard</a> dans l’onglet Protéger d’Undeleter, pour que chaque nouvelle photo ait une copie privée restaurable même après la Corbeille.</li>
+  </ul>
+  <p class="text-sm text-muted">Samsung, Galaxy et One UI sont des marques de Samsung Electronics. Undeleter n’est pas développé par Samsung et n’y est pas affilié.</p>
+</GuideLayout>

@@ -1,0 +1,88 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideCta from '../../components/GuideCta.astro';
+import PhoneShot from '../../components/PhoneShot.astro';
+import { shotsFor } from '../../lib/shots';
+import { lurl } from '../../i18n';
+
+const slug = 'recover-deleted-files-and-media-android';
+const campaign = `guide-${slug}`;
+const L = (p: string) => lurl('fr', p);
+const SHOTS = shotsFor('fr');
+const cell = 'border border-outline px-3 py-2';
+const head = 'border border-outline bg-surface-variant px-3 py-2 text-start';
+---
+<GuideLayout
+  slug={slug}
+  quickAnswer="Vérifiez d’abord la Corbeille de votre gestionnaire de fichiers et tout stockage cloud d’où venait le fichier. S’il n’y est pas, analysez le téléphone avec une appli de récupération qui cherche tous les types de fichiers à la fois, y compris ceux enregistrés sous un mauvais nom. Dans Undeleter, c’est l’analyse approfondie : photos, vidéos, audio et documents, sur le stockage interne et les cartes SD."
+  toc={[
+    ['where', 'Où vont les fichiers supprimés sur Android'],
+    ['trash', 'Vérifiez la corbeille et la source'],
+    ['types', 'Où se cache chaque type de fichier'],
+    ['deep-scan', 'Analysez tous les types de fichiers à la fois'],
+    ['renamed', 'Fichiers enregistrés sous un mauvais nom'],
+    ['limits', 'Ce qui ne peut pas être récupéré'],
+  ]}
+  faq={[
+    { q: 'Puis-je récupérer un PDF ou un document Word supprimé sur Android ?', a: 'Souvent, oui, s’il est encore dans une corbeille ou si son espace n’a pas été réutilisé. Vérifiez la Corbeille de votre gestionnaire de fichiers et l’appli ou le cloud d’où il venait, puis analysez avec un outil qui cherche les documents, comme l’analyse approfondie d’Undeleter.' },
+    { q: 'Puis-je récupérer des messages vocaux et des enregistrements supprimés ?', a: 'Oui, s’ils sont encore dans le stockage. Les enregistrements et messages vocaux sont des fichiers audio ; l’analyse approfondie les cherche avec la musique et les autres fichiers audio.' },
+    { q: 'Une appli de récupération peut-elle rendre des messages ou contacts supprimés ?', a: 'Pas Undeleter. Il récupère des fichiers : photos, vidéos, audio et documents. Les messages et contacts sont dans les bases de données des applis ou dans votre compte ; vérifiez la sauvegarde de l’appli concernée ou votre compte Google.' },
+    { q: 'L’analyse approfondie est-elle gratuite ?', a: 'Lancer une analyse approfondie dans Undeleter est gratuit, pour voir ce qu’elle trouve. La restauration de ses résultats fait partie de Premium.' },
+  ]}
+>
+  <p>Les photos attirent l’essentiel de l’attention, mais on perd aussi des documents, des messages vocaux, des enregistrements et de la musique. Les étapes sont proches, à une différence près : ces fichiers sont souvent rangés dans des dossiers d’applis ou portent des noms qui ne disent pas ce qu’ils sont. Voici comment les retrouver.</p>
+
+  <h2 id="where">1. Où vont les fichiers supprimés sur Android</h2>
+  <p>Depuis Android 11, beaucoup de fichiers supprimés vont d’abord dans une corbeille du système. Les gestionnaires de fichiers et de nombreuses applis ont aussi la leur. Quand un fichier quitte enfin la corbeille, son espace est marqué comme libre et les données restent jusqu’à ce que quelque chose de nouveau soit enregistré par-dessus. Vous avez donc deux chances : la corbeille, puis le stockage lui-même.</p>
+  <p>Comme pour les photos, utilisez le téléphone le moins possible avant d’avoir terminé, surtout pour les téléchargements et les mises à jour.</p>
+
+  <h2 id="trash">2. Vérifiez la corbeille et la source</h2>
+  <ul>
+    <li><strong>Corbeille du gestionnaire de fichiers.</strong> Files by Google garde les fichiers supprimés 30 jours dans sa Corbeille. Mes fichiers de Samsung et d’autres gestionnaires ont aussi une Corbeille.</li>
+    <li><strong>L’appli d’où vient le fichier.</strong> Une pièce jointe peut se télécharger à nouveau depuis l’e-mail. Un document reçu dans une discussion peut s’y enregistrer à nouveau.</li>
+    <li><strong>Stockage cloud.</strong> Si le fichier était synchronisé avec Google Drive, OneDrive ou Dropbox, vérifiez le service et sa corbeille.</li>
+    <li><strong>Applis d’enregistrement.</strong> Certaines applis de dictaphone ont leur propre liste d’éléments récemment supprimés.</li>
+  </ul>
+
+  <h2 id="types">3. Où se cache chaque type de fichier</h2>
+  <div class="table-scroll not-prose">
+    <table class="w-full border-collapse text-sm">
+      <thead><tr><th class={head}>Type de fichier</th><th class={head}>Formats courants</th><th class={head}>Souvent enregistré dans</th></tr></thead>
+      <tbody>
+        <tr><td class={cell}>Documents</td><td class={cell}>PDF, Word, Excel, PowerPoint, texte</td><td class={cell}>Download, Documents et les dossiers des applis qui les ont ouverts</td></tr>
+        <tr><td class={cell}>Messages vocaux et enregistrements</td><td class={cell}>M4A, MP3, AAC, OGG, AMR et autres</td><td class={cell}>Recordings, Music et les dossiers des messageries et applis d’enregistrement</td></tr>
+        <tr><td class={cell}>Musique</td><td class={cell}>MP3, M4A, FLAC et autres</td><td class={cell}>Music, Download</td></tr>
+        <tr><td class={cell}>Photos et vidéos</td><td class={cell}>JPG, PNG, HEIC, WebP, MP4, MOV, MKV</td><td class={cell}>DCIM, Pictures, Movies et dossiers d’applis</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Pour les photos et les vidéos seules, voir le <a href={L('/guides/recover-deleted-photos-android-no-root/')}>guide photos</a> et le <a href={L('/guides/recover-deleted-videos-android/')}>guide vidéos</a>.</p>
+
+  <h2 id="deep-scan">4. Analysez tous les types de fichiers à la fois</h2>
+  <p>Si vous ne savez pas exactement où était un fichier ni de quel type il était, cherchez tout. L’<a href={L('/features/deep-scan/')}>analyse approfondie</a> d’Undeleter cherche photos, vidéos, audio et documents en une passe, et peut inclure une carte SD ou une clé USB.</p>
+  <div class="not-prose my-6 grid items-start gap-6 sm:grid-cols-[1fr_12rem]">
+    <ol class="list-decimal space-y-2 ps-6">
+      <li>Installez <strong>Undeleter</strong> depuis Google Play et ouvrez l’onglet <strong>Approfondie</strong>.</li>
+      <li>Dans <strong>Choisissez quoi analyser</strong>, cochez les types de fichiers ou laissez-les tous. Laissez <strong>Fichiers renommés</strong> activé.</li>
+      <li>Ajoutez une carte SD ou une clé USB si le fichier s’y trouvait.</li>
+      <li>Touchez <strong>Lancer</strong> et gardez l’appli ouverte.</li>
+      <li>Parcourez les résultats par type et restaurez ce dont vous avez besoin.</li>
+    </ol>
+    <div class="mx-auto w-full max-w-[12rem]">
+      <PhoneShot src={SHOTS['deep-scan']} alt="Analyse approfondie dans Undeleter : choix entre photos, vidéos, audio et documents, avec les fichiers renommés et l’analyse hebdomadaire activés" />
+    </div>
+  </div>
+  <p>L’analyse approfondie est gratuite, pour voir d’abord ce qu’elle trouve. La restauration de ses résultats fait partie de Premium. Si vous n’avez besoin que de documents ou d’audio, les analyses rapides <strong>Documents</strong> et <strong>Audio</strong> de l’onglet Accueil peuvent restaurer dans la version gratuite, après une courte publicité.</p>
+  <GuideCta campaign={campaign} heading="Retrouvez documents et fichiers audio supprimés" text="L’analyse approfondie couvre tous les types de fichiers, les fichiers renommés et les cartes SD. Gratuite, hors ligne, sans root." />
+
+  <h2 id="renamed">5. Fichiers enregistrés sous un mauvais nom</h2>
+  <p>Certaines applis enregistrent des fichiers avec des noms étranges ou sans extension, par exemple un message vocal appelé <code>1702934.tmp</code>. Un explorateur de fichiers classique ne le reconnaît pas. Avec <strong>Fichiers renommés</strong> activé, l’analyse approfondie ouvre ces fichiers pour voir ce qu’ils sont vraiment, pour ne pas passer à côté d’un document ou d’un enregistrement à cause de son nom.</p>
+
+  <h2 id="limits">6. Ce qui ne peut pas être récupéré</h2>
+  <ul>
+    <li><strong>Les fichiers écrasés.</strong> Une fois l’espace réutilisé, le fichier a disparu pour toutes les applis.</li>
+    <li><strong>Les messages, contacts et journaux d’appels.</strong> Ce ne sont pas des fichiers qu’une analyse peut chercher. Utilisez la sauvegarde de l’appli ou votre compte Google.</li>
+    <li><strong>Les fichiers qui n’étaient que dans le cloud.</strong> Vérifiez la corbeille du service ; une analyse du téléphone ne peut pas les voir.</li>
+  </ul>
+  <p>Pour repérer tôt les prochaines suppressions, activez l’<strong>analyse hebdomadaire</strong> dans l’onglet Approfondie. Elle vous prévient quand des photos, vidéos ou fichiers audio récemment supprimés apparaissent.</p>
+</GuideLayout>
