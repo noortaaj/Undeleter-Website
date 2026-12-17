@@ -18,12 +18,21 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Show build settings
+        run: |
+          echo "SITE_URL=[$SITE_URL]"
+          echo "BASE_PATH=[$BASE_PATH]"
+          echo "PUBLIC_LAUNCHED=[$PUBLIC_LAUNCHED]"
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          BASE_PATH: ${{ vars.BASE_PATH }}
+          PUBLIC_LAUNCHED: ${{ vars.PUBLIC_LAUNCHED }}
       - run: npm run build
         env:
           PUBLIC_LAUNCHED: ${{ vars.PUBLIC_LAUNCHED }}
