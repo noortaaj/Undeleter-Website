@@ -45,12 +45,56 @@ Use Bitly only for links shared off the site (YouTube, TikTok, Reddit). Point th
 
 ## Launch checklist (undeleter.app)
 
-1. Buy `undeleter.app`. Point it at GitHub Pages (Settings > Pages > Custom domain; A records to GitHub's Pages IPs, or ALIAS/ANAME). Turn on "Enforce HTTPS" (.app requires HTTPS anyway).
-2. Open `https://undeleter.app/app-ads.txt` and check it shows the AdMob line.
-3. Set repository variable `PUBLIC_LAUNCHED=true` (and `PUBLIC_UMAMI_ID` once Umami is set up), then re-run the deploy.
-4. Google Search Console: add the domain property, verify via DNS, submit `https://undeleter.app/sitemap-index.xml`. Same in Bing Webmaster Tools.
-5. Only after step 2: change the website in Play Console's store listing to `https://undeleter.app`.
-6. If the privacy policy moves here, update its link in the app (`AppConstants.kt`) and in Play Console.
+Pre-launch checks passed on 17 December 2026 (Lighthouse, mobile, built with `PUBLIC_LAUNCHED=true`):
+100 performance, 100 accessibility, 100 best practices and 100 SEO on the home, feature, guide, FAQ and privacy pages.
+No sideways scrolling at 1.3x or 2x text on any page at 360px wide. Keyboard: skip link, focus rings, FAQ and menu all work.
+
+### A. Put the code on GitHub (once)
+
+1. On github.com, create an **empty public** repository (no README), e.g. `mobisavingtechnologies/undeleter-website`.
+   GitHub Pages is free only for public repositories on a free plan.
+2. Push this folder:
+   ```bash
+   git remote add origin https://github.com/<owner>/undeleter-website.git
+   git push -u origin main
+   ```
+3. Repository **Settings > Pages > Build and deployment > Source: GitHub Actions**.
+   The workflow in `.github/workflows/deploy.yml` runs on every push to `main`.
+
+Optional preview before the domain exists: set repository variables (Settings > Secrets and variables > Actions > Variables)
+`SITE_URL=https://<owner>.github.io` and `BASE_PATH=/undeleter-website`, then re-run the workflow.
+The site stays noindex while `PUBLIC_LAUNCHED` is unset. Delete both variables once the domain is connected.
+
+### B. Connect undeleter.app
+
+1. Buy `undeleter.app` at any registrar. (.app requires HTTPS; GitHub Pages provides the certificate.)
+2. GitHub: account or organisation **Settings > Pages > Verified domains**, add `undeleter.app` and create the TXT record it shows.
+   This stops anyone else claiming the domain on GitHub Pages.
+3. DNS at the registrar, for the apex `undeleter.app`:
+   - A: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - AAAA: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
+   - CNAME `www` to `<owner>.github.io`
+4. Repository **Settings > Pages > Custom domain**: `undeleter.app`. Wait for the DNS check, then tick **Enforce HTTPS**.
+5. Open `https://undeleter.app/app-ads.txt` and check it shows the AdMob line.
+
+### C. Go live
+
+1. Set the repository variable `PUBLIC_LAUNCHED=true` and re-run the deploy. Check that a page's source shows
+   `<meta name="robots" content="index, follow…">` and that `https://undeleter.app/robots.txt` allows crawling.
+2. Analytics: create a free Umami Cloud site for `undeleter.app`, put its website id in the variable `PUBLIC_UMAMI_ID`,
+   and re-run the deploy. (Privacy policy section 12 describes Umami, so do this step or edit that section.)
+3. Google Search Console: add a **Domain** property for `undeleter.app`, verify it with the DNS TXT record, and submit
+   `https://undeleter.app/sitemap-index.xml`. Bing Webmaster Tools: import the site from Search Console.
+4. Test the home page and one guide in Google's Rich Results Test now that the site is public.
+5. **Only after B5:** Play Console > Store presence > Store settings > Website: `https://undeleter.app`.
+   AdMob reads `app-ads.txt` from that website, so it must already be live there.
+6. Privacy policy: in the next app update, point the app (`AppConstants.kt`) and Play Console (App content > Privacy policy)
+   to `https://undeleter.app/privacy-policy/`. Keep the Blogspot copy until that update is out.
+
+### D. After launch
+
+- Weekly for the first month: Search Console (pages indexed, queries) and Play Console Acquisition reports (Tracked channels, UTM).
+- Add 2-4 guides a month (see `src/lib/guides.ts`). Update a guide's `updated` date whenever its steps change.
 
 ## Rules for content
 
