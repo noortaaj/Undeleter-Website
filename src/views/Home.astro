@@ -9,7 +9,7 @@ import CtaBand from '../components/CtaBand.astro';
 import JsonLd from '../components/JsonLd.astro';
 import { softwareApplication } from '../lib/schema';
 import { content } from '../lib/content';
-import { shotsFor } from '../lib/shots';
+import { featureGraphicFor, shotsFor } from '../lib/shots';
 import { LOCALES, langOf, lurl, t } from '../i18n';
 
 const lang = langOf(Astro.url);
@@ -53,7 +53,7 @@ const showcase = p.showcase.map((s, i) => ({ ...s, ...showcaseMeta[i] }));
         </ul>
       </div>
       <div class="mx-auto w-full min-w-0 max-w-[17rem]">
-        <PhoneShot src={SHOTS.preview} alt={p.heroAlt} priority />
+        <PhoneShot src={SHOTS.home} alt={p.heroAlt} priority />
       </div>
     </div>
   </section>
@@ -170,5 +170,5 @@ const showcase = p.showcase.map((s, i) => ({ ...s, ...showcaseMeta[i] }));
     <p class="mt-6"><a href={L('/faq/')} class="inline-flex items-center gap-1.5 font-semibold no-underline">{p.allQuestions} <Icon name="arrow-right" class="size-4" /></a></p>
   </div>
 
-  <CtaBand campaign={campaign} />
+  <CtaBand campaign={campaign} image={featureGraphicFor(lang)} imageAlt={p.bannerAlt} />
 </BaseLayout>

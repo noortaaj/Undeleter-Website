@@ -8,7 +8,7 @@ import Icon from '../components/Icon.astro';
 import { article } from '../lib/schema';
 import type { FaqItem } from '../lib/schema';
 import { guideBySlug, type GuideMeta } from '../lib/guides';
-import { SITE } from '../lib/site';
+import { ogImageFor } from '../lib/shots';
 import { LOCALES, langOf, lurl, t } from '../i18n';
 
 interface Props {
@@ -32,7 +32,7 @@ const related = g.related.map((s) => guideBySlug(s, lang)).filter((x): x is Guid
 const fmt = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString(LOCALES[lang].intl, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 <BaseLayout title={g.title} description={g.description} campaign={campaign} type="article">
-  <JsonLd slot="head" data={article(siteUrl, { title: g.h1, description: g.description, path: lurl(lang, path), published: g.published, updated: g.updated, image: SITE.ogImage, inLanguage: LOCALES[lang].htmlLang })} />
+  <JsonLd slot="head" data={article(siteUrl, { title: g.h1, description: g.description, path: lurl(lang, path), published: g.published, updated: g.updated, image: ogImageFor(lang), inLanguage: LOCALES[lang].htmlLang })} />
 
   <div class="container-ud py-10 md:py-14">
     <Breadcrumbs trail={[{ path: '/' }, { name: ui.nav.guides, path: '/guides/' }, { name: g.h1, path }]} />

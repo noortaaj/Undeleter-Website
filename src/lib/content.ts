@@ -6,7 +6,7 @@ import type { IconName } from '../components/Icon.astro';
 import { t, type Lang } from '../i18n';
 import type { Section } from '../i18n/en';
 
-export type ShotKey = 'preview' | 'deep-scan' | 'guard' | 'free-space' | 'files';
+export type ShotKey = 'home' | 'preview' | 'deep-scan' | 'guard' | 'free-space' | 'files';
 export type { Section };
 
 export interface Feature {
