@@ -1,0 +1,88 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideCta from '../../components/GuideCta.astro';
+import { url } from '../../lib/urls';
+
+const slug = 'check-recently-deleted-first';
+const campaign = `guide-${slug}`;
+
+const places: [string, string, string][] = [
+  ['Gallery app', 'Menu or Albums, then Recently deleted, Trash, Bin or Recycle bin', 'Often 30 days; the album usually shows the days left'],
+  ['Samsung Gallery', 'Menu (three lines), then Recycle bin or Trash', '30 days'],
+  ['Google Photos', 'Collections or Library, then Trash or Bin', 'Shown on each item; currently up to 30 days'],
+  ['Files by Google', 'Menu, then Trash', '30 days'],
+  ['Samsung My Files', 'Menu, then Trash or Recycle bin', 'Shown in the app'],
+  ['OneDrive, Dropbox, Google Drive', 'The app or website, then Recycle bin or Trash', 'Depends on the service and your plan'],
+];
+---
+<GuideLayout
+  slug={slug}
+  quickAnswer="Before installing anything, open your gallery's Recently deleted or Recycle bin album, the Google Photos Trash, and your file manager's Trash. Most phones keep deleted photos and files there for about 30 days, and restoring takes one tap."
+  toc={[
+    ['why', 'Why most deletions aren\'t final'],
+    ['where', 'Where to look on your phone'],
+    ['restore', 'How to restore from a trash folder'],
+    ['empty', 'If the trash is empty'],
+    ['later', 'Make the next mistake easy to undo'],
+  ]}
+  faq={[
+    { q: 'Where is Recently deleted on Android?', a: 'It depends on your gallery app. Look in the gallery\'s menu or Albums tab for Recently deleted, Trash, Bin or Recycle bin. In Google Photos it is under Collections or Library, then Trash.' },
+    { q: 'How long does Android keep deleted photos in the trash?', a: 'Usually around 30 days, but each app has its own rule. The trash screen normally shows how many days each item has left before it is deleted for good.' },
+    { q: 'I emptied the trash. Can I still get the photo back?', a: 'Possibly, if its space on the phone has not been reused yet. Stop taking photos and scan the phone with a recovery app as soon as you can.' },
+  ]}
+>
+  <p>It feels like the photo is gone the moment you tap Delete. Usually it isn't. Almost every Android phone and photo app moves deleted items into a trash folder first, and keeps them there for weeks. Checking takes two minutes, and you don't need to install anything.</p>
+
+  <h2 id="why">1. Why most deletions aren't final</h2>
+  <p>Phones and apps learned that people delete by mistake, so they added a safety net. On Android 11 and later the system itself can keep deleted media in a trash, and gallery apps, Google Photos and file managers each have their own. The catch: each one has its own name and its own time limit.</p>
+
+  <h2 id="where">2. Where to look on your phone</h2>
+  <p>Go through these in order. Menu names vary a little between phone makers and app versions.</p>
+  <div class="table-scroll not-prose">
+    <table class="w-full border-collapse text-sm">
+      <thead>
+        <tr>
+          <th class="border border-outline bg-surface-variant px-3 py-2 text-left">Where</th>
+          <th class="border border-outline bg-surface-variant px-3 py-2 text-left">How to open it</th>
+          <th class="border border-outline bg-surface-variant px-3 py-2 text-left">How long it keeps items</th>
+        </tr>
+      </thead>
+      <tbody>
+        {places.map(([w, h, t]) => (
+          <tr><td class="border border-outline px-3 py-2 font-semibold">{w}</td><td class="border border-outline px-3 py-2">{h}</td><td class="border border-outline px-3 py-2">{t}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>Time limits change from time to time (Google Photos shortened its Trash in 2026), so trust the days-left count on the trash screen over any list, including this one.</p>
+  <p>Also check:</p>
+  <ul>
+    <li><strong>The chat you got the photo from</strong>, if someone sent it to you or you sent it to someone.</li>
+    <li><strong>Other devices</strong> signed in to the same cloud account, such as a tablet or computer.</li>
+  </ul>
+
+  <h2 id="restore">3. How to restore from a trash folder</h2>
+  <ol>
+    <li>Open the trash folder.</li>
+    <li>Tap and hold the photo or file to select it. Select more if you need to.</li>
+    <li>Tap <strong>Restore</strong>. It goes back to where it was, usually its original album or folder.</li>
+  </ol>
+  <p>Don't tap <strong>Empty</strong> or <strong>Delete permanently</strong> while you're there.</p>
+
+  <h2 id="empty">4. If the trash is empty</h2>
+  <p>If the item isn't in any trash, it may still be on the phone's storage until something new is saved over it. Now speed matters:</p>
+  <ol>
+    <li>Stop taking photos and videos, and pause downloads and updates.</li>
+    <li>Scan the phone with a recovery app. Undeleter looks in the system trash, the trash folders other apps leave behind, hidden folders and preview copies, without root.</li>
+    <li>Preview what it finds and restore what you need.</li>
+  </ol>
+  <GuideCta campaign={campaign} heading="Trash empty? Scan the phone" text="Undeleter checks the places a trash folder doesn't show you. Free to download and scan." />
+  <p>The full walk-through is in <a href={url('/guides/recover-deleted-photos-android-no-root/')}>How to recover deleted photos on Android without root</a>.</p>
+
+  <h2 id="later">5. Make the next mistake easy to undo</h2>
+  <ul>
+    <li><strong>Keep the trash turned on.</strong> Some gallery apps let you turn the Recycle bin off in settings. Leave it on.</li>
+    <li><strong>Back up your photos</strong> to a cloud service.</li>
+    <li><strong>Turn on <a href={url('/features/photo-guard/')}>Photo Guard</a></strong> in Undeleter. It keeps its own private copy of each new photo, so even a photo deleted from every trash can be restored while the copy lasts.</li>
+  </ul>
+</GuideLayout>

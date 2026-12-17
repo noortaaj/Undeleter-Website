@@ -1,0 +1,84 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideCta from '../../components/GuideCta.astro';
+import PhoneShot from '../../components/PhoneShot.astro';
+import { SHOTS } from '../../lib/shots';
+import { url } from '../../lib/urls';
+
+const slug = 'recover-deleted-files-and-media-android';
+const campaign = `guide-${slug}`;
+---
+<GuideLayout
+  slug={slug}
+  quickAnswer="Check your file manager's Trash and any cloud drive the file came from first. If it isn't there, scan the phone with a recovery app that looks for every file type at once, including files saved under the wrong name. In Undeleter that is Deep Scan, which covers photos, videos, audio and documents on internal storage and SD cards."
+  toc={[
+    ['where', 'Where deleted files go on Android'],
+    ['trash', 'Check the trash and the source'],
+    ['types', 'Where each kind of file hides'],
+    ['deep-scan', 'Scan for every file type at once'],
+    ['renamed', 'Files saved under the wrong name'],
+    ['limits', 'What can\'t be recovered'],
+  ]}
+  faq={[
+    { q: 'Can I recover a deleted PDF or Word document on Android?', a: 'Often, if it is still in a trash folder or its space has not been reused. Check your file manager\'s Trash and the app or cloud drive it came from, then scan with a tool that looks for documents, such as Undeleter\'s Deep Scan.' },
+    { q: 'Can I recover deleted voice notes and recordings?', a: 'Yes, if they are still on the storage. Recordings and voice notes are audio files; Deep Scan looks for them along with music and other audio.' },
+    { q: 'Can a recovery app bring back deleted messages or contacts?', a: 'Not Undeleter. It recovers files: photos, videos, audio and documents. Messages and contacts live in app databases or your account, so check that app\'s own backup or your Google account instead.' },
+    { q: 'Is Deep Scan free?', a: 'Running a Deep Scan in Undeleter is free, so you can see what it finds. Restoring Deep Scan results is part of Premium.' },
+  ]}
+>
+  <p>Photos get most of the attention, but people lose documents, voice notes, recordings and music too. The steps are similar, with one difference: these files are often saved in app folders, or under names that don't say what they are. Here is how to find them.</p>
+
+  <h2 id="where">1. Where deleted files go on Android</h2>
+  <p>On Android 11 and later, many deletions first go to a system trash. File managers and many apps also keep their own trash. When a file finally leaves the trash, its space is marked as free, and the data stays there until something new is saved over it. So there are two chances: the trash, and the storage itself.</p>
+  <p>As with photos, use the phone as little as possible until you've finished, especially for downloads and updates.</p>
+
+  <h2 id="trash">2. Check the trash and the source</h2>
+  <ul>
+    <li><strong>File manager Trash.</strong> Files by Google keeps deleted files in its Trash for 30 days. Samsung My Files and other file managers have a Trash or Recycle bin too.</li>
+    <li><strong>The app the file came from.</strong> An email attachment can be downloaded again from the email. A document from a chat can be saved again from the chat.</li>
+    <li><strong>Cloud drives.</strong> If the file was synced with Google Drive, OneDrive or Dropbox, check the drive and its trash.</li>
+    <li><strong>Recorder apps.</strong> Some voice recorder apps keep a recently deleted list of their own.</li>
+  </ul>
+
+  <h2 id="types">3. Where each kind of file hides</h2>
+  <div class="table-scroll not-prose">
+    <table class="w-full border-collapse text-sm">
+      <thead><tr><th class="border border-outline bg-surface-variant px-3 py-2 text-left">File type</th><th class="border border-outline bg-surface-variant px-3 py-2 text-left">Common formats</th><th class="border border-outline bg-surface-variant px-3 py-2 text-left">Usually saved in</th></tr></thead>
+      <tbody>
+        <tr><td class="border border-outline px-3 py-2">Documents</td><td class="border border-outline px-3 py-2">PDF, Word, Excel, PowerPoint, text</td><td class="border border-outline px-3 py-2">Download, Documents, and the folders of the apps that opened them</td></tr>
+        <tr><td class="border border-outline px-3 py-2">Voice notes and recordings</td><td class="border border-outline px-3 py-2">M4A, MP3, AAC, OGG, AMR and others</td><td class="border border-outline px-3 py-2">Recordings, Music, and messaging and recorder app folders</td></tr>
+        <tr><td class="border border-outline px-3 py-2">Music</td><td class="border border-outline px-3 py-2">MP3, M4A, FLAC and others</td><td class="border border-outline px-3 py-2">Music, Download</td></tr>
+        <tr><td class="border border-outline px-3 py-2">Photos and videos</td><td class="border border-outline px-3 py-2">JPG, PNG, HEIC, WebP, MP4, MOV, MKV</td><td class="border border-outline px-3 py-2">DCIM, Pictures, Movies, and app folders</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>For photos and videos on their own, see the <a href={url('/guides/recover-deleted-photos-android-no-root/')}>photo guide</a> and the <a href={url('/guides/recover-deleted-videos-android/')}>video guide</a>.</p>
+
+  <h2 id="deep-scan">4. Scan for every file type at once</h2>
+  <p>When you're not sure where a file was or what kind it was, scan for everything. Undeleter's <a href={url('/features/deep-scan/')}>Deep Scan</a> looks for photos, videos, audio and documents in a single pass, and can include an SD card or USB drive.</p>
+  <div class="not-prose my-6 grid items-start gap-6 sm:grid-cols-[1fr_12rem]">
+    <ol class="list-decimal space-y-2 pl-6">
+      <li>Install <strong>Undeleter</strong> from Google Play and open the <strong>DeepScan</strong> tab.</li>
+      <li>Under <strong>Choose what to scan</strong>, pick the file types, or leave all of them on. Keep <strong>Renamed files</strong> on.</li>
+      <li>Add an SD card or USB drive if the file was on one.</li>
+      <li>Tap <strong>Start Deep Scan</strong> and keep the app open.</li>
+      <li>Preview the results by type and restore what you need.</li>
+    </ol>
+    <div class="mx-auto w-full max-w-[12rem]">
+      <PhoneShot src={SHOTS['deep-scan']} alt="Undeleter Deep Scan: choose photos, videos, audio and documents, with renamed files and the weekly scan switched on" />
+    </div>
+  </div>
+  <p>Deep Scan is free to run, so you can see what it finds first. Restoring Deep Scan results is part of Premium. If you only need documents or audio, the quick <strong>Documents</strong> and <strong>Audio</strong> scans on the Home tab can restore on the free version, after a short ad.</p>
+  <GuideCta campaign={campaign} heading="Find deleted documents and audio" text="Deep Scan covers every file type, renamed files and SD cards. Free to run, offline, no root." />
+
+  <h2 id="renamed">5. Files saved under the wrong name</h2>
+  <p>Some apps save files with odd names or no extension at all, for example a voice note called <code>1702934.tmp</code>. A normal file browser won't recognise it. With <strong>Renamed files</strong> on, Deep Scan opens such files to see what they really are, so a document or recording isn't missed because of its name.</p>
+
+  <h2 id="limits">6. What can't be recovered</h2>
+  <ul>
+    <li><strong>Overwritten files.</strong> Once the space is reused, the file is gone for every app.</li>
+    <li><strong>Messages, contacts and call logs.</strong> These aren't files you can scan for. Use the app's own backup or your Google account.</li>
+    <li><strong>Files that only existed in the cloud.</strong> Check the service's trash; a phone scan can't see them.</li>
+  </ul>
+  <p>To catch future deletions early, turn on the <strong>weekly scan</strong> in the DeepScan tab. It tells you when newly deleted photos, videos or audio turn up.</p>
+</GuideLayout>

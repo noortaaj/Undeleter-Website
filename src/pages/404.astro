@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PlayButton from '../components/PlayButton.astro';
+import { url } from '../lib/urls';
+---
+<BaseLayout title="Page not found" campaign="404" noindex>
+  <section class="container-ud py-24 text-center">
+    <p class="eyebrow">404</p>
+    <h1 class="mt-3 text-3xl sm:text-4xl">This page isn't here</h1>
+    <p class="mx-auto mt-4 max-w-md text-muted">It may have moved. Try the home page or the guides.</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href={url('/')} class="inline-flex min-h-12 items-center rounded-full border border-outline px-6 font-semibold text-text no-underline hover:bg-surface-variant">Home</a>
+      <a href={url('/guides/')} class="inline-flex min-h-12 items-center rounded-full border border-outline px-6 font-semibold text-text no-underline hover:bg-surface-variant">Guides</a>
+      <PlayButton campaign="404" placement="inline" />
+    </div>
+  </section>
+</BaseLayout>

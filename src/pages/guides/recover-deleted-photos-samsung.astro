@@ -1,0 +1,70 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideCta from '../../components/GuideCta.astro';
+import { url } from '../../lib/urls';
+
+const slug = 'recover-deleted-photos-samsung';
+const campaign = `guide-${slug}`;
+---
+<GuideLayout
+  slug={slug}
+  quickAnswer="Open the Gallery app, tap the menu (three lines) and choose Recycle bin or Trash: Samsung keeps deleted photos there for 30 days. Then check My Files' trash, OneDrive if Gallery sync is on, and Google Photos. If the photo isn't in any of them, scan the phone with a recovery app such as Undeleter."
+  toc={[
+    ['gallery', 'Samsung Gallery Recycle bin'],
+    ['my-files', 'My Files trash'],
+    ['cloud', 'OneDrive and Google Photos'],
+    ['scan', 'Scan your Galaxy phone'],
+    ['sd', 'Photos on a microSD card'],
+    ['prevent', 'Stop it happening again'],
+  ]}
+  faq={[
+    { q: 'How long does Samsung keep deleted photos?', a: 'Photos deleted in the Samsung Gallery app stay in its Recycle bin (called Trash on some models) for 30 days, then they are deleted for good.' },
+    { q: 'Where is the Recycle bin on a Samsung phone?', a: 'In the Gallery app: tap the menu icon (three lines), then Recycle bin or Trash. My Files has its own trash in its menu too.' },
+    { q: 'Can I recover photos after emptying the Samsung Recycle bin?', a: 'Sometimes. Check OneDrive and Google Photos if either was backing up, then scan the phone with a recovery app as soon as you can, before new photos overwrite the space.' },
+    { q: 'Do I need root to recover photos on a Galaxy phone?', a: 'No. Undeleter works without root on Samsung Galaxy phones running Android 7 or later.' },
+  ]}
+>
+  <p>Samsung Galaxy phones give you more safety nets than most, but they are spread across different apps. Go through them in this order before you try anything else.</p>
+
+  <h2 id="gallery">1. Samsung Gallery Recycle bin</h2>
+  <p>When you delete a photo in the Samsung Gallery app, it goes to the Gallery's Recycle bin, where it stays for 30 days.</p>
+  <ol>
+    <li>Open <strong>Gallery</strong>.</li>
+    <li>Tap the <strong>menu</strong> icon (three lines).</li>
+    <li>Tap <strong>Recycle bin</strong>. On some models and software versions it is called <strong>Trash</strong>.</li>
+    <li>Tap <strong>Edit</strong>, select the photos, and tap <strong>Restore</strong>.</li>
+  </ol>
+  <p>If you don't see a Recycle bin, it may have been turned off in Gallery settings. Turn it on for next time; it can't bring back photos deleted while it was off.</p>
+
+  <h2 id="my-files">2. My Files trash</h2>
+  <p>Photos deleted from the <strong>My Files</strong> app, rather than Gallery, can end up in My Files' own trash. Open My Files, tap the menu, then <strong>Trash</strong> or <strong>Recycle bin</strong>, select the items and restore them.</p>
+
+  <h2 id="cloud">3. OneDrive and Google Photos</h2>
+  <ul>
+    <li><strong>OneDrive.</strong> If you turned on Gallery sync with OneDrive, your photo may still be in OneDrive, or in OneDrive's own Recycle bin. Check the OneDrive app or website.</li>
+    <li><strong>Google Photos.</strong> If you use Google Photos too, open <em>Collections</em> or <em>Library</em>, then <em>Trash</em>. Each item shows how many days it has left.</li>
+  </ul>
+  <p>Still nothing? Have a look at the <a href={url('/guides/check-recently-deleted-first/')}>other trash folders on Android</a> as well.</p>
+
+  <h2 id="scan">4. Scan your Galaxy phone</h2>
+  <p>A photo that has left every trash folder can still be on the phone's storage until something new is saved over it. Stop taking photos, then scan:</p>
+  <ol>
+    <li>Install <strong>Undeleter</strong> from Google Play.</li>
+    <li>Tap <strong>Pictures</strong> and allow <strong>All files access</strong> when Android asks. The app needs it to look through your storage.</li>
+    <li>Wait for the scan. It reads the system trash, searches the trash folders apps leave behind, and looks for hidden media and preview copies.</li>
+    <li>Check each photo's resolution and size, open the ones you want, and tap <strong>Restore</strong>.</li>
+  </ol>
+  <p>Restored photos are saved back to the phone and kept together in <strong>Recovered</strong>, which also shows up in your Gallery. Undeleter works offline, needs no root and no account, and never uploads your photos.</p>
+  <GuideCta campaign={campaign} heading="Recycle bin empty? Scan your Galaxy" />
+
+  <h2 id="sd">5. Photos on a microSD card</h2>
+  <p>Many Galaxy phones save photos to a memory card. For those, use <a href={url('/features/deep-scan/')}>Deep Scan</a> and add the card when it asks which storage to scan. Deep Scan is free to run; restoring its results is part of Premium. Don't save anything new to the card in the meantime.</p>
+
+  <h2 id="prevent">6. Stop it happening again</h2>
+  <ul>
+    <li>Keep the Gallery <strong>Recycle bin</strong> turned on.</li>
+    <li>Back up photos with OneDrive or Google Photos.</li>
+    <li>Turn on <a href={url('/features/photo-guard/')}>Photo Guard</a> in Undeleter's Protect tab, so every new photo gets a private copy that you can restore even after it leaves the Recycle bin.</li>
+  </ul>
+  <p class="text-sm text-muted">Samsung, Galaxy and One UI are trademarks of Samsung Electronics. Undeleter is not made by or affiliated with Samsung.</p>
+</GuideLayout>

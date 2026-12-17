@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import icon from '../assets/app-icon.png';
+import PlayButton from './PlayButton.astro';
+import { SITE } from '../lib/site';
+
+interface Props { campaign: string }
+const { campaign } = Astro.props;
+---
+<!-- Phones only. The layout adds bottom padding of the same height so it never hides the footer. -->
+<div
+  class="fixed inset-x-0 bottom-0 z-40 border-t border-outline bg-surface/95 backdrop-blur md:hidden"
+  style="padding-bottom: env(safe-area-inset-bottom);"
+>
+  <div class="container-ud flex items-center gap-3 py-2.5">
+    <Image src={icon} alt="" width={40} height={40} densities={[1, 2, 3]} class="size-10 rounded-xl" loading="lazy" />
+    <div class="min-w-0 flex-1 leading-tight">
+      <p class="truncate text-sm font-semibold">{SITE.name}</p>
+      <p class="truncate text-xs text-muted">Free on Google Play · No root</p>
+    </div>
+    <PlayButton campaign={campaign} placement="sticky" size="sm" label="Install" />
+  </div>
+</div>

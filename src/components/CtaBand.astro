@@ -1,0 +1,23 @@
+---
+import PlayButton from './PlayButton.astro';
+
+interface Props {
+  campaign: string;
+  heading?: string;
+  text?: string;
+}
+const {
+  campaign,
+  heading = 'Deleted something just now? Scan before it gets overwritten.',
+  text = 'The sooner you scan, the better the chance. Undeleter is free to download and scan, works without root and keeps your files on your phone.',
+} = Astro.props;
+---
+<section class="container-ud my-16">
+  <div class="brand-glow card overflow-hidden px-6 py-10 text-center sm:px-12">
+    <h2 class="mx-auto max-w-2xl text-2xl sm:text-3xl">{heading}</h2>
+    <p class="mx-auto mt-3 max-w-xl text-muted">{text}</p>
+    <div class="mt-7 flex justify-center">
+      <PlayButton campaign={campaign} placement="cta-band" size="lg" />
+    </div>
+  </div>
+</section>

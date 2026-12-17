@@ -1,0 +1,91 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import JsonLd from '../components/JsonLd.astro';
+import Icon from '../components/Icon.astro';
+import { article } from '../lib/schema';
+import type { FaqItem } from '../lib/schema';
+import { guideBySlug, type GuideMeta } from '../lib/guides';
+import { url } from '../lib/urls';
+import { SITE } from '../lib/site';
+
+interface Props {
+  slug: string;
+  /** Short answer shown in a box at the top: what to do, in two or three sentences. */
+  quickAnswer: string;
+  /** In-page contents: [anchor id, label]. */
+  toc: [string, string][];
+  faq: FaqItem[];
+}
+const { slug, quickAnswer, toc, faq } = Astro.props;
+const g = guideBySlug(slug) as GuideMeta;
+if (!g) throw new Error(`Guide "${slug}" is not in src/lib/guides.ts`);
+
+const campaign = `guide-${slug}`;
+const path = `/guides/${slug}/`;
+const siteUrl = new URL(import.meta.env.BASE_URL, Astro.site).toString();
+const related = g.related.map(guideBySlug).filter((x): x is GuideMeta => !!x);
+const fmt = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<BaseLayout title={g.title} description={g.description} campaign={campaign} type="article">
+  <JsonLd slot="head" data={article(siteUrl, { title: g.h1, description: g.description, path: url(path), published: g.published, updated: g.updated, image: SITE.ogImage })} />
+
+  <div class="container-ud py-10 md:py-14">
+    <Breadcrumbs trail={[{ name: 'Home', path: '/' }, { name: 'Guides', path: '/guides/' }, { name: g.h1, path }]} />
+
+    <div class="mt-6 grid gap-12 lg:grid-cols-[minmax(0,1fr)_16rem]">
+      <article class="prose-ud min-w-0">
+        <h1 class="mb-4 text-3xl sm:text-4xl lg:text-5xl">{g.h1}</h1>
+        <p class="text-sm text-muted">
+          Updated <time datetime={g.updated}>{fmt(g.updated)}</time> · {g.minutes} min read · By the {SITE.name} team
+        </p>
+
+        <div class="not-prose my-8 rounded-[var(--radius-card)] border-l-4 border-accent bg-accent-tint p-5">
+          <p class="text-sm font-semibold uppercase tracking-wider text-accent">Quick answer</p>
+          <p class="mt-2">{quickAnswer}</p>
+        </div>
+
+        <nav aria-label="On this page" class="not-prose card mb-8 p-5 lg:hidden">
+          <p class="font-semibold">On this page</p>
+          <ol class="mt-2 list-decimal space-y-1 pl-5 text-sm">
+            {toc.map(([id, label]) => <li><a href={`#${id}`} class="no-underline hover:underline">{label}</a></li>)}
+          </ol>
+        </nav>
+
+        <slot />
+
+        <div class="not-prose mt-14">
+          <Faq items={faq} heading="Questions people also ask" />
+        </div>
+      </article>
+
+      <aside class="hidden lg:block">
+        <nav aria-label="On this page" class="sticky top-24">
+          <p class="text-sm font-semibold">On this page</p>
+          <ol class="mt-3 space-y-2 border-l border-outline text-sm">
+            {toc.map(([id, label]) => <li><a href={`#${id}`} class="-ml-px block border-l-2 border-transparent pl-3 text-muted no-underline hover:border-accent hover:text-accent">{label}</a></li>)}
+          </ol>
+        </nav>
+      </aside>
+    </div>
+  </div>
+
+  {related.length > 0 && (
+    <section class="container-ud py-8" aria-labelledby="related-guides">
+      <h2 id="related-guides" class="text-2xl">Related guides</h2>
+      <div class="mt-6 grid gap-5 sm:grid-cols-3">
+        {related.map((r) => (
+          <a href={url(`/guides/${r.slug}/`)} class="card flex h-full flex-col gap-2 p-5 text-text no-underline transition-transform hover:-translate-y-0.5 hover:border-accent">
+            <span class="text-accent"><Icon name={r.icon} /></span>
+            <span class="font-semibold">{r.h1}</span>
+            <span class="text-sm text-muted">{r.card}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <CtaBand campaign={campaign} />
+</BaseLayout>

@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FeatureCard from '../../components/FeatureCard.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { FEATURES, EXTRAS, FILE_TYPES } from '../../lib/content';
+import { url } from '../../lib/urls';
+
+const campaign = 'features';
+---
+<BaseLayout
+  title="Features: Photo, Video and File Recovery for Android"
+  description="Everything in Undeleter: photo and video recovery, Deep Scan for audio and documents, Photo Guard, duplicate finder, photo and video compressor, Trash and app lock."
+  campaign={campaign}
+>
+  <section class="brand-glow">
+    <div class="container-ud py-10 md:py-16">
+      <Breadcrumbs trail={[{ name: 'Home', path: '/' }, { name: 'Features', path: '/features/' }]} />
+      <h1 class="mt-6 max-w-3xl text-4xl sm:text-5xl">Everything Undeleter does</h1>
+      <p class="mt-5 max-w-2xl text-lg text-muted">Recover deleted photos, videos, audio and documents, protect new photos before they are lost, and free up space without risking your originals.</p>
+    </div>
+  </section>
+
+  <section class="container-ud py-12" aria-labelledby="recover-heading">
+    <h2 id="recover-heading" class="text-2xl">Recover and protect</h2>
+    <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {FEATURES.slice(0, 4).map((f) => <FeatureCard icon={f.icon} title={f.name} text={f.card} href={url(`/features/${f.slug}/`)} tone={f.tone} />)}
+    </div>
+
+    <h2 class="mt-14 text-2xl">Free up space</h2>
+    <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {FEATURES.slice(4).map((f) => <FeatureCard icon={f.icon} title={f.name} text={f.card} href={url(`/features/${f.slug}/`)} tone={f.tone} />)}
+    </div>
+
+    <h2 class="mt-14 text-2xl">Also in the app</h2>
+    <ul class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {EXTRAS.map((e) => (
+        <li class="card p-5">
+          <span class="text-accent"><Icon name={e.icon} /></span>
+          <p class="mt-3 font-semibold">{e.title}</p>
+          <p class="mt-1 text-sm text-muted">{e.text}</p>
+        </li>
+      ))}
+    </ul>
+
+    <h2 class="mt-14 text-2xl">File types</h2>
+    <ul class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {FILE_TYPES.map((t) => (
+        <li class="card flex gap-3 p-4">
+          <span class="text-accent"><Icon name={t.icon} /></span>
+          <div><p class="font-semibold">{t.label}</p><p class="text-sm text-muted">{t.formats}</p></div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <CtaBand campaign={campaign} />
+</BaseLayout>

@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import StickyCta from '../components/StickyCta.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { organization, website } from '../lib/schema';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+  type?: 'website' | 'article';
+  /** Tracking slug for every Play button on this page, e.g. "home". */
+  campaign: string;
+  /** Show the sticky install bar on phones (default true). */
+  stickyCta?: boolean;
+}
+
+const { campaign, stickyCta = true, ...head } = Astro.props;
+const siteUrl = new URL(import.meta.env.BASE_URL, Astro.site).toString();
+---
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <BaseHead {...head} />
+    <JsonLd data={[organization(siteUrl), website(siteUrl)]} />
+    <slot name="head" />
+  </head>
+  <body class:list={['min-h-dvh flex flex-col', stickyCta && 'pb-20 md:pb-0']}>
+    <Header campaign={campaign} />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <Footer campaign={campaign} />
+    {stickyCta && <StickyCta campaign={campaign} />}
+  </body>
+</html>

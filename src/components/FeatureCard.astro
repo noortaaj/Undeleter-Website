@@ -1,0 +1,30 @@
+---
+import Icon, { type IconName } from './Icon.astro';
+
+interface Props {
+  icon: IconName;
+  title: string;
+  text: string;
+  href?: string;
+  tone?: 'teal' | 'violet';
+}
+const { icon, title, text, href, tone = 'teal' } = Astro.props;
+const Tag = href ? 'a' : 'div';
+---
+<Tag
+  href={href}
+  class:list={[
+    'card flex h-full flex-col gap-3 p-5 text-text no-underline',
+    href && 'transition-transform hover:-translate-y-0.5 hover:border-accent',
+  ]}
+>
+  <span class:list={[
+    'flex size-11 items-center justify-center rounded-2xl',
+    tone === 'teal' ? 'bg-accent-tint text-accent' : 'bg-violet-tint text-violet',
+  ]}>
+    <Icon name={icon} />
+  </span>
+  <h3 class="text-lg">{title}</h3>
+  <p class="text-sm text-muted">{text}</p>
+  {href && <span class="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-accent">Learn more <Icon name="arrow-right" class="size-4" /></span>}
+</Tag>

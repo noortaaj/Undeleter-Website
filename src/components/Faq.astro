@@ -1,0 +1,31 @@
+---
+/**
+ * FAQ accordion with native <details> (no JavaScript) plus matching FAQPage JSON-LD.
+ * The markup's answers are exactly the visible answers, as Google requires.
+ */
+import JsonLd from './JsonLd.astro';
+import { faqPage, type FaqItem } from '../lib/schema';
+
+interface Props {
+  items: FaqItem[];
+  heading?: string;
+  /** Set false when a page already emits FAQPage markup for these items. */
+  schema?: boolean;
+}
+const { items, heading = 'Frequently asked questions', schema = true } = Astro.props;
+---
+<section aria-labelledby="faq-heading">
+  <h2 id="faq-heading" class="text-2xl sm:text-3xl">{heading}</h2>
+  <div class="mt-6 space-y-3">
+    {items.map((item) => (
+      <details class="card group p-0 open:shadow-card">
+        <summary class="flex cursor-pointer list-none items-start gap-4 px-5 py-4 font-semibold [&::-webkit-details-marker]:hidden">
+          <span class="flex-1">{item.q}</span>
+          <svg class="mt-1 size-5 shrink-0 text-muted transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+        </summary>
+        <div class="px-5 pb-5 text-muted"><p>{item.a}</p></div>
+      </details>
+    ))}
+  </div>
+</section>
+{schema && <JsonLd data={faqPage(items)} />}

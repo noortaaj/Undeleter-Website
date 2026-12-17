@@ -1,0 +1,14 @@
+---
+/**
+ * Cookieless page and click analytics (Umami). Loads only on the launched site with an id set,
+ * so local builds and previews never send data.
+ *
+ * Play buttons carry data-umami-event="play-click" with the page and placement, so Umami
+ * counts clicks to Google Play per page without any extra script.
+ */
+import { LAUNCHED, UMAMI_ID, UMAMI_SRC } from '../lib/site';
+const enabled = LAUNCHED && !!UMAMI_ID;
+---
+{enabled && (
+  <script is:inline defer src={UMAMI_SRC} data-website-id={UMAMI_ID} data-domains="undeleter.app" data-do-not-track="true"></script>
+)}

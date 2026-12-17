@@ -1,0 +1,76 @@
+---
+// Copied word for word from store-listing/legal/terms-of-service.html in the Android repo (effective
+// 12 December 2026), which is also published at mobisavingtechnologies.github.io/undeleter/terms.html.
+// Only change: Privacy Policy links point to this site's /privacy-policy/. Keep all copies in step.
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { url, PLAY_URL } from '../lib/urls';
+import { CONTACT_EMAIL } from '../lib/content';
+import { SITE } from '../lib/site';
+---
+<LegalLayout
+  title="Terms of Service"
+  heading="Undeleter Terms of Service"
+  description="The terms for using the Undeleter Android app and Undeleter Premium, published by MobiSaving Technologies."
+  path="/terms/"
+  meta={`Effective date: 12 December 2026. Applies to the Undeleter Android app (package ${SITE.packageName}), published on Google Play by MobiSaving Technologies.`}
+  campaign="terms"
+>
+  <p>By installing or using Undeleter ("the app") you agree to these terms. If you do not agree, please uninstall the app. "We" and "us" mean MobiSaving Technologies.</p>
+
+  <h2>What the app does</h2>
+  <p>Undeleter helps you find, recover, organise and clean up files on your own phone: it scans for photos, videos, audio and documents that may be recoverable, finds big and duplicate files, makes smaller copies of photos and videos, protects newly added files, keeps deleted files in an in-app Trash, and offers an optional app lock.</p>
+  <p>All processing happens on your device. The app does not upload your files to us or to anyone else.</p>
+
+  <h2>No guarantee of recovery</h2>
+  <p>Whether a deleted file can be recovered depends on your phone, its storage, its Android version and how much has been written to storage since the file was deleted. <strong>We cannot guarantee that any particular file will be found or recovered</strong>, or that a recovered file will be complete or undamaged. A scan that finds nothing is not a fault in the app.</p>
+
+  <h2>Your files</h2>
+  <ul>
+    <li>You are responsible for the files you choose to recover, delete, replace or optimise, and for keeping your own backups of anything important.</li>
+    <li>Files you delete in the app go to its Trash first. They are removed for good after the retention period shown in the app's settings (7 days by default), or sooner if you empty the Trash. <strong>Once a file has left the Trash, we cannot bring it back.</strong></li>
+    <li>Optimising a photo or video creates a new, smaller copy and does not change the original. The original only moves to the Trash if you choose to replace it.</li>
+    <li>Uninstalling the app deletes its Trash and settings.</li>
+    <li>Only use the app on devices and files you own or have permission to access. Do not use it to access other people's data without their permission or for any unlawful purpose.</li>
+  </ul>
+
+  <h2>Permissions</h2>
+  <p>To scan and manage files, the app asks for storage access ("All files access" on Android 11 and above). It uses this access only to provide its features on your device. You can withdraw the permission at any time in your phone's settings, but the features that need it will stop working.</p>
+
+  <h2>Undeleter Premium</h2>
+  <ul>
+    <li>Premium is offered as auto-renewing weekly, monthly and yearly subscriptions. The plans, prices and what Premium includes are shown in the app before you buy, and are charged by Google Play to your Google account.</li>
+    <li>Subscriptions renew automatically at the end of each period at the then-current price unless you cancel at least 24 hours before the renewal date.</li>
+    <li>You can cancel at any time in Google Play › Payments &amp; subscriptions › Subscriptions. Premium stays active until the end of the period you paid for. Uninstalling the app does not cancel a subscription.</li>
+    <li>If a free trial is offered, you are charged when the trial ends unless you cancel at least 24 hours before it ends.</li>
+    <li>Refunds are handled under <a href="https://support.google.com/googleplay/answer/2479637" rel="noopener">Google Play's refund policy</a>. Nothing in these terms limits any refund or withdrawal right you have under the consumer law of your country.</li>
+    <li>If a subscription price changes, Google Play will tell you in advance as its policies require.</li>
+    <li>To restore Premium on a new device, sign in with the same Google account and tap Restore purchase.</li>
+  </ul>
+
+  <h2>Ads</h2>
+  <p>The free version shows ads from Google AdMob, as described in the <a href={url('/privacy-policy/')}>Privacy Policy</a>. Where the law requires it, the app asks for your consent before personalised ads are shown, and you can change your choice later in the app's settings. Some results can be unlocked by choosing to watch a short ad. Premium removes all ads. We are not responsible for the content of ads or for the sites and apps they link to.</p>
+
+  <h2>Licence</h2>
+  <p>We give you a personal, non-exclusive, non-transferable licence to use the app on Android devices you own or control, in line with these terms and Google Play's terms. You must not copy, modify, resell, reverse engineer or redistribute the app, except where the law allows it regardless of these terms. The app, its name and design belong to us or our licensors.</p>
+
+  <h2>Updates</h2>
+  <p>We may update the app to fix problems, improve it, or meet legal or platform requirements, and we may add, change or remove features. We will not take away a Premium feature during a period you have already paid for without a reasonable alternative or a pro-rata refund where the law requires one.</p>
+
+  <h2>No warranty</h2>
+  <p>The app is provided "as is", without warranties of any kind. We do our best to keep it working, but we do not guarantee that it will be error-free, always available, or able to recover any particular file.</p>
+
+  <h2>Limitation of liability</h2>
+  <p>To the extent permitted by law, we are not liable for any indirect or consequential loss, or for loss of data, including files that are deleted, overwritten or not recovered, arising from your use of the app. Our total liability for any claim about the app is limited to what you paid for Premium in the 12 months before the claim.</p>
+  <p>Nothing in these terms limits liability that cannot be limited by law, or rights you have under consumer law that cannot be excluded. If you are a consumer, you keep the mandatory protections of the law of the country where you live and may bring a claim in your local courts.</p>
+
+  <h2>Ending your use</h2>
+  <p>You can stop using the app at any time by uninstalling it and cancelling any subscription in Google Play. We may end your access to Premium if you break these terms, for example by trying to get Premium without paying.</p>
+
+  <h2>Changes</h2>
+  <p>We may update these terms. If we do, we will update this page and its effective date. Continuing to use the app means you accept the updated terms.</p>
+
+  <h2>Contact</h2>
+  <p>MobiSaving Technologies · <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+
+  <p class="text-sm text-muted"><a href={url('/privacy-policy/')}>Privacy Policy</a> · <a href={PLAY_URL} rel="noopener">Undeleter on Google Play</a></p>
+</LegalLayout>

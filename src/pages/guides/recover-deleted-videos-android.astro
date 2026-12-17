@@ -1,0 +1,69 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideCta from '../../components/GuideCta.astro';
+import { url } from '../../lib/urls';
+
+const slug = 'recover-deleted-videos-android';
+const campaign = `guide-${slug}`;
+---
+<GuideLayout
+  slug={slug}
+  quickAnswer="Stop recording and downloading right away, because videos are overwritten fast. Then check your gallery's trash, Google Photos Trash and your file manager's trash. If the video isn't there, scan the phone with a recovery app such as Undeleter, play what it finds, and restore the clips you need."
+  toc={[
+    ['why-fast', 'Why deleted videos need speed'],
+    ['trash', 'Check the trash folders'],
+    ['cloud', 'Check backups and chats'],
+    ['scan', 'Scan the phone for deleted videos'],
+    ['sd', 'Videos on an SD card'],
+    ['partial', 'If a video won\'t play'],
+  ]}
+  faq={[
+    { q: 'Can a deleted video be recovered on Android?', a: 'Often, if it is still in a trash folder or its space on the phone has not been reused yet. Scan as soon as possible: videos are large, so new files overwrite the space they used more quickly than for photos.' },
+    { q: 'Where do deleted videos go on Android?', a: 'Usually to a trash folder first: your gallery\'s Recently deleted or Recycle bin album, the Google Photos Trash, or your file manager\'s Trash. After that, the video stays on the storage only until something new is saved over it.' },
+    { q: 'Can I watch a recovered video before saving it?', a: 'In Undeleter, yes. You can play each video in the results before you restore it.' },
+    { q: 'Why does my recovered video not play?', a: 'If part of the video was overwritten before you scanned, the file may be incomplete. No app can rebuild the missing part, which is why scanning early matters.' },
+  ]}
+>
+  <p>Deleted the wrong clip, or cleared space and took a video with it? Videos can often be recovered, but they need you to act faster than photos. This guide explains why, where to look first, and how to scan your phone for deleted and hidden videos.</p>
+
+  <h2 id="why-fast">1. Why deleted videos need speed</h2>
+  <p>A deleted file stays on the phone's storage until Android reuses its space. A video takes up a lot of space, so it is far more likely to be partly overwritten by the next things you save. Until you have recovered it:</p>
+  <ul>
+    <li>don't record new videos or take burst photos,</li>
+    <li>pause big downloads, offline maps and app updates,</li>
+    <li>don't move large files around or reset the phone.</li>
+  </ul>
+
+  <h2 id="trash">2. Check the trash folders</h2>
+  <p>Most video deletions go to a trash folder first, where you can restore them in a tap:</p>
+  <ul>
+    <li><strong>Gallery:</strong> the <em>Recently deleted</em>, <em>Trash</em> or <em>Recycle bin</em> album.</li>
+    <li><strong>Google Photos:</strong> <em>Collections</em> or <em>Library</em>, then <em>Trash</em>. Each item shows how many days are left.</li>
+    <li><strong>File manager:</strong> Files by Google and Samsung My Files have their own trash.</li>
+    <li><strong>Video editing apps</strong> often keep drafts and exports in their own folders or projects.</li>
+  </ul>
+  <p>See <a href={url('/guides/check-recently-deleted-first/')}>all the trash folders to check</a> for where each one is.</p>
+
+  <h2 id="cloud">3. Check backups and chats</h2>
+  <p>If the video was backed up, it may still be in your cloud service (and in that service's own trash). If you shared it in a chat, the chat may still have it to download again. A video someone sent you may still be with the sender.</p>
+
+  <h2 id="scan">4. Scan the phone for deleted videos</h2>
+  <p>If none of that works, scan the phone. You don't need root. Undeleter looks in the system trash, in the trash and hidden folders apps leave behind, and in hidden folders your gallery doesn't show.</p>
+  <ol>
+    <li>Install <strong>Undeleter</strong> from Google Play and open it.</li>
+    <li>Tap <strong>Videos</strong> and allow storage access.</li>
+    <li>Keep the app open until the scan finishes.</li>
+    <li><strong>Play</strong> the videos it finds to check them.</li>
+    <li>Select the ones you want and tap <strong>Restore</strong>. They are saved back to your phone, together in <strong>Recovered</strong>.</li>
+  </ol>
+  <p>Undeleter finds MP4, MOV, 3GP, MKV and other common formats. It works offline and never uploads your videos.</p>
+  <GuideCta campaign={campaign} heading="Scan for deleted videos now" text="Play each video before you restore it. No root, no account, and nothing is uploaded." />
+
+  <h2 id="sd">5. Videos on an SD card</h2>
+  <p>If the video was on a memory card, use <a href={url('/features/deep-scan/')}>Deep Scan</a> and add the card when it asks which storage to scan. Deep Scan also finds videos saved under the wrong name or with no extension. It is free to run; restoring Deep Scan results is part of Premium.</p>
+  <p>Avoid saving anything new to the card until you have scanned it.</p>
+
+  <h2 id="partial">6. If a video won't play</h2>
+  <p>A recovered video that stops early or won't open was probably partly overwritten before the scan. Sadly no app can rebuild the missing part. Try other copies first: the cloud, a chat, or whoever filmed it with you.</p>
+  <p>For the future, turn on <a href={url('/features/photo-guard/')}>Photo Guard</a> in Undeleter's Protect tab with <strong>Include videos</strong> switched on. It keeps a private copy of each new video, so a deleted one can be restored straight away.</p>
+</GuideLayout>

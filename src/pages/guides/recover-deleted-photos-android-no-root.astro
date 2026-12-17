@@ -1,0 +1,97 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideCta from '../../components/GuideCta.astro';
+import PhoneShot from '../../components/PhoneShot.astro';
+import { SHOTS } from '../../lib/shots';
+import { url } from '../../lib/urls';
+import { SITE } from '../../lib/site';
+
+const slug = 'recover-deleted-photos-android-no-root';
+const campaign = `guide-${slug}`;
+---
+<GuideLayout
+  slug={slug}
+  quickAnswer="First check your gallery's Recently deleted or Recycle bin album and the Google Photos Trash: most deleted photos are still there. If they aren't, stop taking new photos and scan the phone with a recovery app that works without root, such as Undeleter. It finds photos left in trash folders, app folders, hidden folders and preview copies."
+  toc={[
+    ['stop', 'Stop using the camera for now'],
+    ['trash', 'Check the trash folders first'],
+    ['other-copies', 'Look for other copies'],
+    ['scan', 'Scan your phone without root'],
+    ['expect', 'What to expect from a scan'],
+    ['prevent', 'Never lose a new photo again'],
+  ]}
+  faq={[
+    { q: 'Can you recover deleted photos on Android without root?', a: 'Often, yes. Many deleted photos are still in a trash folder, in another app\'s folder or in your phone\'s preview copies, and an app can reach those without root. Photos whose space has been overwritten cannot be recovered by any app, rooted or not.' },
+    { q: 'How long do deleted photos stay on an Android phone?', a: 'In a gallery or Google Photos trash, usually up to 30 days; the trash screen shows how many days each item has left. After that, a photo stays on the storage only until Android reuses its space, which can be minutes or weeks depending on how much you use the phone.' },
+    { q: 'Why did I only get a small version of my photo back?', a: 'When the original file is gone, a recovery app can sometimes still find the smaller copy your phone saved to show previews. It is better than nothing, but it is not full resolution. Undeleter shows the resolution of each result so you can tell.' },
+    { q: 'Do I need a computer to recover deleted photos?', a: 'No. You can check the trash folders and scan with an app on the phone itself.' },
+  ]}
+>
+  <p>Deleting the wrong photo is one of the most common phone mistakes, and the good news is that a deleted photo is often not really gone yet. This guide takes you through the free places to check first, then how to scan your phone for deleted photos without rooting it, and what you can honestly expect.</p>
+
+  <h2 id="stop">1. Stop using the camera for now</h2>
+  <p>When a file is deleted, Android marks its space as free. The photo's data stays there until something new is saved over it. Every new photo, video, download or app update could be the thing that overwrites it.</p>
+  <ul>
+    <li>Don't take new photos or videos until you have finished.</li>
+    <li>Avoid big downloads and app updates.</li>
+    <li>Don't factory reset the phone. A reset makes recovery almost impossible.</li>
+  </ul>
+
+  <h2 id="trash">2. Check the trash folders first</h2>
+  <p>Most phones and photo apps don't delete a photo straight away. They move it to a trash folder for a while. This takes two minutes and costs nothing:</p>
+  <ul>
+    <li><strong>Your gallery app.</strong> Look for an album called <em>Recently deleted</em>, <em>Trash</em>, <em>Bin</em> or <em>Recycle bin</em>. On Samsung phones it is in the Gallery menu; see the <a href={url('/guides/recover-deleted-photos-samsung/')}>Samsung guide</a>.</li>
+    <li><strong>Google Photos.</strong> Open <em>Collections</em> (or <em>Library</em>), then <em>Trash</em> or <em>Bin</em>. Each item shows how many days it has left before it is deleted for good.</li>
+    <li><strong>Your file manager.</strong> Files by Google and many other file managers have their own Trash, which keeps files for 30 days.</li>
+  </ul>
+  <p>If the photo is there, select it and tap <strong>Restore</strong>. You're done. There is a longer list of places in <a href={url('/guides/check-recently-deleted-first/')}>Check these trash folders first</a>.</p>
+
+  <h2 id="other-copies">3. Look for other copies</h2>
+  <p>Before scanning, think about where else the photo might be:</p>
+  <ul>
+    <li><strong>Cloud backup.</strong> If backup was on in Google Photos, OneDrive or another service, the photo may still be in the cloud even though it is gone from the phone. Check the service's website or app, and its own trash.</li>
+    <li><strong>Chats.</strong> If you sent or received the photo in a messaging app, open that chat; the photo may still be there to save again.</li>
+    <li><strong>Other people and devices.</strong> A friend in the photo, a tablet or a computer you synced with may have a copy.</li>
+  </ul>
+
+  <h2 id="scan">4. Scan your phone without root</h2>
+  <p>If the photo isn't in any trash or backup, a recovery app can look for what is still on the phone. You don't need to root the phone. Rooting is risky, can void your warranty, and is not needed to reach the places deleted photos are most often left behind:</p>
+  <ul>
+    <li>the system trash and the trash folders other apps keep on your storage,</li>
+    <li>hidden files and folders that your gallery doesn't show,</li>
+    <li>the smaller copies your phone saves to show photo previews.</li>
+  </ul>
+
+  <h3>How to scan with Undeleter</h3>
+  <div class="not-prose my-6 grid items-start gap-6 sm:grid-cols-[1fr_12rem]">
+    <ol class="list-decimal space-y-2 pl-6">
+      <li>Install <strong>Undeleter</strong> from Google Play.</li>
+      <li>Open it and tap <strong>Pictures</strong>. Allow storage access when asked; the app needs it to look through your phone.</li>
+      <li>Keep the app open while it scans. It reads the system trash, searches trash folders, indexes your gallery and looks for hidden media.</li>
+      <li>Browse the results. Each photo shows its resolution and size. Open any photo to check it.</li>
+      <li>Select the photos you want and tap <strong>Restore</strong>. They are saved back to your phone and kept together in <strong>Recovered</strong>.</li>
+    </ol>
+    <div class="mx-auto w-full max-w-[12rem]">
+      <PhoneShot src={SHOTS.preview} alt="Undeleter Smart Image Restore showing deleted photos found in trash folders and app folders, ready to restore" />
+    </div>
+  </div>
+  <p>Undeleter works on Android 7 and later, needs no account, and scans offline: your photos never leave your phone. The app is free to download and scan, and you can restore after a short ad or with Premium.</p>
+  <GuideCta campaign={campaign} heading="Scan for deleted photos now" />
+  <p>If the quick scan doesn't find it, a <a href={url('/features/deep-scan/')}>Deep Scan</a> looks further, including files saved under the wrong name and SD cards. Deep Scan is free to run; restoring its results is part of Premium.</p>
+
+  <h2 id="expect">5. What to expect from a scan</h2>
+  <p>We'd rather be honest than promise too much:</p>
+  <ul>
+    <li><strong>Recently deleted photos</strong> have the best chance, especially if you haven't used the phone much since.</li>
+    <li><strong>Some results are smaller preview copies</strong>, not the full photo. Check the resolution before you restore.</li>
+    <li><strong>Overwritten photos can't come back.</strong> If the space has been reused, no app can recover the photo, whatever it claims.</li>
+    <li><strong>Photos from long ago or from before a factory reset</strong> are very unlikely to be found.</li>
+  </ul>
+
+  <h2 id="prevent">6. Never lose a new photo again</h2>
+  <p>Two things make sure this doesn't happen twice:</p>
+  <ul>
+    <li><strong>Turn on cloud backup</strong> for your photos, so a copy exists off the phone.</li>
+    <li><strong>Turn on <a href={url('/features/photo-guard/')}>Photo Guard</a></strong> in Undeleter (the Protect tab). It keeps a private copy of every new photo on your phone for {SITE.photoGuardDaysFree} days ({SITE.photoGuardDaysPremium} with Premium), so if one is deleted from your gallery, you can restore it in seconds.</li>
+  </ul>
+</GuideLayout>
